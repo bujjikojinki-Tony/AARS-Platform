@@ -1,0 +1,19 @@
+{
+  "verified_at_local_time": "2026-12-01T09:50:00+08:00",
+  "archive": "AARS_OMB_003_DEVELOPMENT_CANDIDATE_20261130.zip",
+  "unpack": "PASS",
+  "tree": "CANDIDATE_MANIFEST.json + omb/{src,tests,scripts,design,docs,evidence,frozen_payload}",
+  "regression_on_unpacked": {
+    "tests": 344,
+    "passed": 344,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "runtime_seconds": 25.70
+  },
+  "manifests_regenerated": [
+    "omb/SOURCE_MANIFEST.json",
+    "omb/VERSIONS.json"
+  ],
+  "conclusion": "PACKAGED_CANDIDATE_REPRODUCIBLE"
+}

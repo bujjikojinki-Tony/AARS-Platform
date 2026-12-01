@@ -1,0 +1,27 @@
+{
+  "pushed_at_local_time": "2026-12-01T09:45:00+08:00",
+  "repository": "bujjikojinki-Tony/AARS-Platform",
+  "branch": "review/omb-003e-20261127",
+  "previous_head": "63d0a3af85f13171611ab7b2e9575dd0fbe98da5",
+  "new_head": "d76bd732404342f60d3a2159676040a5b0d22f7d",
+  "commit_message": "Add operator-presence approval and close OMB-003 with BLOCKED freeze",
+  "files_changed": 93,
+  "insertions": 6589,
+  "deletions": 198,
+  "key_files_verified_on_remote": [
+    "omb/src/aars_task_manager/operator_presence.py",
+    "omb/tests/test_operator_presence.py",
+    "omb/tests/test_operator_presence_bridge.py",
+    "omb/scripts/operator_presence_signer.swift",
+    "omb/scripts/operator_presence_fixture_app.swift",
+    "omb/scripts/run_operator_presence_fixture.command",
+    "omb/evidence/003e/OMB_003_FINAL_CLOSEOUT_20261130.md",
+    "omb/evidence/003e/OMB_003_NETWORK_BOUNDARY_20261130.json",
+    "omb/evidence/003e/GATE_EVIDENCE_INDEX_20261130.json",
+    "omb/SOURCE_MANIFEST.json",
+    "omb/VERSIONS.json"
+  ],
+  "secret_scan": "PASS_NO_CREDENTIALS",
+  "main_branch": "UNTOUCHED",
+  "github_publication": "PASS"
+}
