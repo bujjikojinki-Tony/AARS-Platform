@@ -245,6 +245,27 @@ def verify_history(db, task, events, revisions):
             raise TaskError('INTEGRITY_FAILURE')
 
 
+def current_link_summaries(db, task, now, graph, links):
+    usable = grant_usable(db, graph, now)
+    revoked = revocation(db, task.workspace_id)
+    current = []
+    for row in links:
+        effective = row['use_state']
+        if effective == 'USABLE_FIXTURE' and not usable:
+            effective = 'REVOKED' if revoked else 'REVIEW_REQUIRED'
+        current.append({'link_id': row['link_id'], 'snapshot_id': row['snapshot_id'],
+                        'effective_use_state': effective})
+    return current
+
+
+def read_summary(db, task, now):
+    links = latest_links(link_versions(db, task))
+    if len(links) > 16:
+        raise TaskError('RESPONSE_TOO_LARGE')
+    current = current_link_summaries(db, task, now, verified_graph(db, task.workspace_id), links) if links else []
+    return {'evidence_set_hash': evidence_digest(links), 'current': current}
+
+
 def trace(db, task, now):
     graph = verified_graph(db, task.workspace_id)
     result = []
@@ -260,15 +281,10 @@ def trace(db, task, now):
         record = json.loads(object_row['canonical_json'])
         provenance = {'evidence_object_id': object_row['object_id'], 'observation_ids': record['observation_ids'],
             'core_provenance': record['provenance'], 'archive_entry': FIXTURE_ARCHIVE_ENTRY}
-    current = []
-    revoked = revocation(db, task.workspace_id)
-    for row in latest_links(result):
-        effective = row['use_state']
-        if effective == 'USABLE_FIXTURE' and not grant_usable(db, graph, now):
-            effective = 'REVOKED' if revoked else 'REVIEW_REQUIRED'
-        current.append({'link_id': row['link_id'], 'snapshot_id': row['snapshot_id'], 'effective_use_state': effective})
-    return {'task_id': task.task_id, 'version': task.version, 'history': result, 'current': current,
+    links = latest_links(result)
+    return {'task_id': task.task_id, 'version': task.version, 'history': result,
+            'current': current_link_summaries(db, task, now, graph, links) if links else [],
             'source': None if not graph or not result else {'artifact_sha256': graph['artifact_hash'],
                 'graph_digest': graph['graph_digest'], 'grant_hash': graph['grant_hash'], 'expires_at': graph['expires_at'],
                 'source_verification': 'FIXTURE_VERIFIED', 'license_basis': LICENSE_BASIS},
-            'evidence_set_hash': evidence_digest(latest_links(result)), 'provenance': provenance, 'execution_authorized': False}
+            'evidence_set_hash': evidence_digest(links), 'provenance': provenance, 'execution_authorized': False}

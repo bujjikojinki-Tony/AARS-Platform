@@ -1,0 +1,37 @@
+{
+  "work_package": "OMB-003A",
+  "authority": "DESIGN_ONLY",
+  "design_delivery": "COMPLETE",
+  "design_review": "CONDITIONAL_DESIGN_REVIEW_COMPLETE",
+  "baseline_byte_verification": "PASS",
+  "baseline_commit_verification": "PENDING_NOT_AVAILABLE",
+  "historical_regression": {
+    "passed": 32,
+    "failed": 0
+  },
+  "new_tests": {
+    "specified": 80,
+    "executed": 0,
+    "status": "PLANNED_NOT_EXECUTED"
+  },
+  "ready_for_implementation": false,
+  "decision": "DESIGN_DELIVERED_BASELINE_PROVENANCE_PENDING_IMPLEMENTATION_HOLD",
+  "open_findings": [
+    "F-01 commit provenance",
+    "F-02 human-presence broker platform gate before 003D"
+  ],
+  "phase_status": {
+    "OMB-003B": "HOLD",
+    "OMB-003C": "HOLD",
+    "OMB-003D": "HOLD",
+    "OMB-003E": "HOLD",
+    "OMB-003F": "HOLD",
+    "OMB-003G": "HOLD"
+  },
+  "functional_code_changed": false,
+  "baseline_environment_modified": false,
+  "commit_created": false,
+  "implementation_authorization_granted": false,
+  "task_manager_database_created": false,
+  "temporary_historical_test_databases_only": true
+}

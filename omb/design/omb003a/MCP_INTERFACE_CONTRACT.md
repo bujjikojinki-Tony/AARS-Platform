@@ -7,7 +7,7 @@
 |工具|参数要点|语义|
 |---|---|---|
 |aars_task_create_v1|idempotency_key,title,description,purpose|创建DRAFT，owner取可信绑定，无任意owner注入|
-|aars_task_get_v1|task_id|返回摘要/当前version/usage_state，不内联完整Evidence|
+|aars_task_get_v1|task_id，include_evidence（可选布尔值）|返回摘要/当前version/usage_state。显式请求时增加 Evidence 指纹和有效状态，不内联完整 Evidence。|
 |aars_task_list_v1|cursor?,limit≤50,state?|按可见范围、稳定task_id排序分页；游标含版本和过滤hash，篡改拒绝|
 |aars_task_update_v1|task_id,expected_version,idempotency_key,patch|仅DRAFT，白名单title/description/priority/due_at；不接受任意JSON patch路径|
 |aars_task_transition_v1|task_id,expected_version,idempotency_key,action,reason?,attempt_id?,fencing_token?|只允许Bot动作start/pause/fail/cancel；状态机决定权限，不能传目标state|
@@ -33,6 +33,8 @@
 ## 返回结构定稿
 
 MCP_RESULT_SCHEMA.json优先于前文简化样例。create/get/update/transition/lease/link/review统一返回data={task:完整规范化Task,attempt:当前Attempt或null,review:ReviewRequest或null,link:本次Link或null}；TaskView不包含签名receipt或原始nonce。list返回data={tasks:TaskSummary[],next_cursor:string|null}；events返回data={events:EventSummary[],next_after_seq:integer|null}。页内严格字节限额；同状态变更仍返回新的version。分页只读请求replayed=false。
+
+`aars_task_get_v1` 接受可选的 `include_evidence: true`。当前任务的读权限与完整性校验通过后，响应增加 `data.evidence_summary`，包含 `evidence_set_hash` 和最多 16 个当前关联。各关联仅返回 `link_id`、`snapshot_id`、`effective_use_state`。没有关联时返回空列表和零指纹，超限按现有响应大小约束拒绝。指纹对应已持久化的证据集合，有效状态反映查询时已知的授权期限或撤销情况。省略选项或传入 `false` 时，响应保留原结构。
 
 review中的nonce_hash仅是不可逆核对值，不可替代nonce或授权；签名/receipt不通过这些工具提供。错误允许码以MCP_RESULT_SCHEMA.json枚举为准，其中NOT_FOUND_OR_FORBIDDEN同时用于不存在和无权限；避免向未授权调用者暴露current_version。
 

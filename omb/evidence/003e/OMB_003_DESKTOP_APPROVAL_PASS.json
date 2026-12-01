@@ -1,0 +1,15 @@
+{
+  "status": "PASS_SYNTHETIC_DESKTOP_APPROVAL",
+  "observed_local_time": "2026-11-30T09:01:42.097474+08:00",
+  "source_report_sha256": "235096b3020f4b8d229d7975a363bc87b2d0c1bc77103ec1f71c52094f295251",
+  "frozen_inputs_verified": 4,
+  "scope": "DISPOSABLE_SYNTHETIC_REVIEW",
+  "result": "APPROVE_RESULT",
+  "task_state": "COMPLETED",
+  "decisions": 1,
+  "production_enrollment": "NOT_RUN",
+  "desktop_reject": "PENDING",
+  "desktop_cancel": "PENDING",
+  "production_bot_isolation": "PENDING",
+  "formal_freeze": "BLOCKED"
+}

@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+umask 077
+export PYTHONPATH=/Users/maolei/Documents/Codex/2026-11-25/aars-pdip-v0-4-3-pwb/work/omb002fix/source/src
+export AARS_OMB_DB=/Users/maolei/Documents/Codex/2026-11-25/aars-pdip-v0-4-3-pwb/work/omb002fix/runtime/evidence.sqlite
+exec /Users/maolei/Documents/Codex/2026-11-25/aars-pdip-v0-4-3-pwb/work/omb002fix/venv/bin/python -m aars_omb.server

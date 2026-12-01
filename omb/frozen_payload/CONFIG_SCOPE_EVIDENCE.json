@@ -1,0 +1,51 @@
+{
+  "time_utc": "2026-11-26T08:50:16.137574+00:00",
+  "changed_paths": [
+    "mcpServers.aars-local.bot"
+  ],
+  "previous_scope": {
+    "present": false
+  },
+  "new_bot": "24315c7b-efc0-4cdb-bca4-62bb0c62f9e7",
+  "config_sha256_after": "68b90b42f1fd02a224459fb446df348cca746b9322c9ab25723c79b3d391a8c8",
+  "all_other_structured_settings_unchanged": true,
+  "verification_note": "Prior script asserted structural equality excluding bot before process inspection was denied.",
+  "credentials_exported": false,
+  "disk_scope_status": "APPLIED",
+  "runtime_scope_status": "PASS",
+  "old_backend_pid": 20916,
+  "signal_sent": false,
+  "restart_blocker": "OS process-control permission denied (EPERM)",
+  "restart_completed_by": "USER_CONFIRMED_AND_PID_CHANGE_VERIFIED",
+  "new_backend_pid": 38472,
+  "scope_verification": [
+    {
+      "bot_id": "24315c7b-efc0-4cdb-bca4-62bb0c62f9e7",
+      "aars_listed": true,
+      "aars_on": true
+    },
+    {
+      "bot_id": "a71a7810-cd3e-401e-a4c1-565a4790a89e",
+      "aars_listed": false,
+      "aars_on": false
+    },
+    {
+      "bot_id": "068072ce-56d2-4d24-8ba1-53383f238a54",
+      "aars_listed": false,
+      "aars_on": false
+    },
+    {
+      "bot_id": "6fd0e1b3-d9c7-4c99-bbf9-7d4bc53f2aa3",
+      "aars_listed": false,
+      "aars_on": false
+    },
+    {
+      "bot_id": "73bc71da-4bc4-49af-8125-b70c11f4b50d",
+      "aars_listed": false,
+      "aars_on": false
+    }
+  ],
+  "backend_pid_changed": true,
+  "bot_ids_preserved": true,
+  "listener": "COMMAND     PID   USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME\nOpenMausB 38472 maolei  105u  IPv4 0xe5e6441711a27e11      0t0  TCP 127.0.0.1:8799 (LISTEN)\n"
+}

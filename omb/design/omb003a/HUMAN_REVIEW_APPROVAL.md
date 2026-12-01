@@ -2,6 +2,8 @@
 
 Bot可生成ReviewRequest或文字建议，不能生成有效ApprovalDecision，也没有MCP approve工具。仅隐藏工具名称或检查actor="human"不足以阻止自批；同UID普通CLI、共享secret、JSON批准文件也不足。
 
+**2026-11-29 修订。** [本人在场审批设计修订](OPERATOR_PRESENCE_BASELINE.md) 取代本文件涉及 Apple 代码签名身份及正式签名 XPC 的准入要求。其余收据和业务约束仍适用。
+
 设计选定独立操作者审批界面+本机在场签名broker。签名密钥由macOS Secure Enclave创建的P-256 Keychain key持有；私钥操作要求privateKeyUsage与userPresence，禁用可复用的认证上下文/生物认证缓存。只固定公钥/签名验证标识进入Task服务；不用Ed25519冒充Secure Enclave原生能力，不导出私钥，不自动降级为软件密钥或无人值守token。官方依据：[Secure Enclave密钥](https://developer.apple.com/documentation/security/protecting-keys-with-the-secure-enclave.md)、[userPresence](https://developer.apple.com/documentation/security/secaccesscontrolcreateflags/userpresence)。这是待验证的设计，不宣称当前已实现或Mac硬件/GUI桥接已验收。
 
 每个决定步骤：

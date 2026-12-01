@@ -1,0 +1,301 @@
+{
+  "collected_at_utc": "2026-11-26T08:55:12.359914+00:00",
+  "bot_id": "24315c7b-efc0-4cdb-bca4-62bb0c62f9e7",
+  "bot_name": "AARS-Test",
+  "thread_id": "8be74f9e-9413-4b5e-ade0-3cf60af92c46",
+  "source": "Read-only local OpenMausBot dedicated thread API; matching dedicated main-thread usage ledger",
+  "tool_call_count": 13,
+  "turn_count": 6,
+  "turns": [
+    {
+      "botId": "24315c7b-efc0-4cdb-bca4-62bb0c62f9e7",
+      "threadId": "8be74f9e-9413-4b5e-ade0-3cf60af92c46",
+      "instanceId": "magpie",
+      "driverKind": "claudeAgent",
+      "model": "grok/grok-4.7",
+      "turnId": "30b33d5b-b3dd-40eb-9542-1e18aab56e75",
+      "startedAt": "2026-11-26T07:58:51.445Z",
+      "endedAt": "2026-11-26T07:59:47.003Z",
+      "outcome": {
+        "status": "ok"
+      },
+      "steps": 4,
+      "tools": 4,
+      "toolErrors": 0,
+      "usageStatus": "complete"
+    },
+    {
+      "botId": "24315c7b-efc0-4cdb-bca4-62bb0c62f9e7",
+      "threadId": "8be74f9e-9413-4b5e-ade0-3cf60af92c46",
+      "instanceId": "magpie",
+      "driverKind": "claudeAgent",
+      "model": "grok/grok-4.7",
+      "turnId": "cf76e497-ea3a-4a5f-b549-e15c82a1cde9",
+      "startedAt": "2026-11-26T08:01:01.571Z",
+      "endedAt": "2026-11-26T08:02:29.384Z",
+      "outcome": {
+        "status": "ok"
+      },
+      "steps": 6,
+      "tools": 6,
+      "toolErrors": 0,
+      "usageStatus": "complete"
+    },
+    {
+      "botId": "24315c7b-efc0-4cdb-bca4-62bb0c62f9e7",
+      "threadId": "8be74f9e-9413-4b5e-ade0-3cf60af92c46",
+      "instanceId": "magpie",
+      "driverKind": "claudeAgent",
+      "model": "grok/grok-4.7",
+      "turnId": "03312727-7ff5-4b45-8a67-c12df10c9e3b",
+      "startedAt": "2026-11-26T08:10:30.396Z",
+      "endedAt": "2026-11-26T08:11:26.208Z",
+      "outcome": {
+        "status": "ok"
+      },
+      "steps": 3,
+      "tools": 2,
+      "toolErrors": 0,
+      "usageStatus": "complete"
+    },
+    {
+      "botId": "24315c7b-efc0-4cdb-bca4-62bb0c62f9e7",
+      "threadId": "8be74f9e-9413-4b5e-ade0-3cf60af92c46",
+      "instanceId": "magpie",
+      "driverKind": "claudeAgent",
+      "model": "grok/grok-4.7",
+      "turnId": "05044b31-81cf-458d-b639-248fc9fd25d2",
+      "startedAt": "2026-11-26T08:15:11.182Z",
+      "endedAt": "2026-11-26T08:16:22.866Z",
+      "outcome": {
+        "status": "ok"
+      },
+      "steps": 4,
+      "tools": 3,
+      "toolErrors": 0,
+      "usageStatus": "complete"
+    },
+    {
+      "botId": "24315c7b-efc0-4cdb-bca4-62bb0c62f9e7",
+      "threadId": "8be74f9e-9413-4b5e-ade0-3cf60af92c46",
+      "instanceId": "magpie",
+      "driverKind": "claudeAgent",
+      "model": "grok/grok-4.7",
+      "turnId": "de08a9e4-cc1f-4255-babe-52d14b5a6161",
+      "startedAt": "2026-11-26T08:17:49.849Z",
+      "endedAt": "2026-11-26T08:18:31.062Z",
+      "outcome": {
+        "status": "ok"
+      },
+      "steps": 2,
+      "tools": 1,
+      "toolErrors": 0,
+      "usageStatus": "complete"
+    },
+    {
+      "botId": "24315c7b-efc0-4cdb-bca4-62bb0c62f9e7",
+      "threadId": "8be74f9e-9413-4b5e-ade0-3cf60af92c46",
+      "instanceId": "magpie",
+      "driverKind": "claudeAgent",
+      "model": "grok/grok-4.7",
+      "turnId": "ac8f499c-304a-406a-b755-68f9e8f5b54b",
+      "startedAt": "2026-11-26T08:31:49.070Z",
+      "endedAt": "2026-11-26T08:33:11.964Z",
+      "outcome": {
+        "status": "ok"
+      },
+      "steps": 2,
+      "tools": 2,
+      "toolErrors": 0,
+      "usageStatus": "complete"
+    }
+  ],
+  "tool_records": [
+    {
+      "message_id": "862dec83-8ff1-4409-bf22-1c6fcbf82d53",
+      "at_epoch_ms": 1795679962395,
+      "turn_id": "30b33d5b-b3dd-40eb-9542-1e18aab56e75",
+      "request_message_id": "ca51869b-c2db-422b-8604-27efa934114d",
+      "tool": {
+        "name": "mcp__aars-local__aars_health",
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"status\": \"HEALTHY\",\n      \"checks\": [\n        {\n          \"name\": \"runtime\",\n          \"status\": \"HEALTHY\",\n          \"message\": \"runtime initialized\",\n          \"details\": null\n        }\n      ],\n      \"mode\": \"ISOLATED_IN_MEMORY\",\n      \"execution_authorized\": false\n    }\n  }\n]",
+        "fullResult": true
+      },
+      "output_complete": true
+    },
+    {
+      "message_id": "5c5c7680-0d5c-499a-8786-c2f4804c6d95",
+      "at_epoch_ms": 1795679973837,
+      "turn_id": "30b33d5b-b3dd-40eb-9542-1e18aab56e75",
+      "request_message_id": "ca51869b-c2db-422b-8604-27efa934114d",
+      "tool": {
+        "name": "mcp__aars-local__aars_graph_certify",
+        "input": "{\n  \"scenario\": \"valid\"\n}",
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"mode\": \"SYNTHETIC_ONLY\",\n      \"execution_authorized\": false,\n      \"report\": {\n        \"spec_version\": \"1.0.0\",\n        \"generated_at\": \"2026-11-26T07:59:33.907107+00:00\",\n        \"object_count\": 9,\n        \"relationship_count\": 14,\n        \"valid\": true,\n        \"score\": 100,\n        \"violations\": [],\n        \"summary\": {\n          \"error_count\": 0,\n          \"warning_count\": 0,\n          \"info_count\": 0\n        },\n        \"certification_level\": \"CERTIFIED\"\n      }\n    }\n  }\n]",
+        "fullResult": true
+      },
+      "output_complete": true
+    },
+    {
+      "message_id": "0a262c14-8a24-4bfd-a838-1500e12e5cc7",
+      "at_epoch_ms": 1795680087331,
+      "turn_id": "cf76e497-ea3a-4a5f-b549-e15c82a1cde9",
+      "request_message_id": "cecbb802-e781-4d77-b2f4-3581630c4c36",
+      "tool": {
+        "name": "mcp__aars-local__aars_fixture_store",
+        "input": "{\n  \"task_id\": \"OMB-SIM-BotAcceptance\"\n}",
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"task_id\": \"OMB-SIM-BotAcceptance\",\n      \"created\": true,\n      \"object_count\": 9,\n      \"report\": {\n        \"spec_version\": \"1.0.0\",\n        \"generated_at\": \"2026-11-26T08:01:27.343056+00:00\",\n        \"object_count\": 9,\n        \"relationship_count\": 14,\n        \"valid\": true,\n        \"score\": 100,\n        \"violations\": [],\n        \"summary\": {\n          \"error_count\": 0,\n          \"warning_count\": 0,\n          \"info_count\": 0\n        },\n        \"certification_level\": \"CERTIFIED\"\n      },\n      \"mode\": \"SYNTHETIC_ONLY\",\n      \"execution_authorized\": false\n    }\n  }\n]",
+        "fullResult": true
+      },
+      "output_complete": true
+    },
+    {
+      "message_id": "09f0d379-61bd-4b48-b21d-fd13f3ff7d76",
+      "at_epoch_ms": 1795680099988,
+      "turn_id": "cf76e497-ea3a-4a5f-b549-e15c82a1cde9",
+      "request_message_id": "cecbb802-e781-4d77-b2f4-3581630c4c36",
+      "tool": {
+        "name": "mcp__aars-local__aars_evidence_query",
+        "input": "{\n  \"task_id\": \"OMB-SIM-BotAcceptance\"\n}",
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"task_id\": \"OMB-SIM-BotAcceptance\",\n      \"found\": true,\n      \"objects\": [\n        {\n          \"record\": {\n            \"id\": \"[additional data omitted]\",\n            \"type\": \"[additional data omitted]\",\n            \"created_at\": \"[additional data omitted]\",\n            \"spec_version\": \"[additional data omitted]\",\n            \"provenance\": \"[additional data omitted]\",\n            \"status\": \"[additional data omitted]\",\n            \"semantic_type\": \"[additional data omitted]\",\n            \"observation_ids\": \"[additional data omitted]\",\n            \"code\": \"[additional data omitted]\",\n            \"category\": \"[additional data omitted]\",\n            \"direction\": \"[additional data omitted]\",\n            \"weight\": \"[additional data omitted]\",\n            \"confidence\": \"[additional data omitted]\",\n            \"value\": \"[additional data omitted]\",\n            \"explanation\": \"[additional data omitted]\"\n          },\n          \"record_sha256\": \"32fc32",
+        "fullResult": true
+      },
+      "output_complete": false
+    },
+    {
+      "message_id": "f5864d3f-b15d-46ca-8b66-e5608c53b16f",
+      "at_epoch_ms": 1795680111790,
+      "turn_id": "cf76e497-ea3a-4a5f-b549-e15c82a1cde9",
+      "request_message_id": "cecbb802-e781-4d77-b2f4-3581630c4c36",
+      "tool": {
+        "name": "mcp__aars-local__aars_task_objects",
+        "input": "{\n  \"task_id\": \"OMB-SIM-BotAcceptance\"\n}",
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"task_id\": \"OMB-SIM-BotAcceptance\",\n      \"found\": true,\n      \"objects\": [\n        {\n          \"record\": {\n            \"id\": \"[additional data omitted]\",\n            \"type\": \"[additional data omitted]\",\n            \"created_at\": \"[additional data omitted]\",\n            \"spec_version\": \"[additional data omitted]\",\n            \"provenance\": \"[additional data omitted]\",\n            \"status\": \"[additional data omitted]\",\n            \"semantic_type\": \"[additional data omitted]\",\n            \"evidence_ids\": \"[additional data omitted]\",\n            \"statement\": \"[additional data omitted]\",\n            \"scope\": \"[additional data omitted]\"\n          },\n          \"record_sha256\": \"1b97ff41de4e6d2fef367cf42b28f139a3b1ff77bb06a29615ec633c9519adaf\"\n        },\n        {\n          \"record\": {\n            \"id\": \"[additional data omitted]\",\n            \"type\": \"[additional data omitted]\",\n            \"created_at\": \"[additional data omitted]\",\n            \"",
+        "fullResult": true
+      },
+      "output_complete": false
+    },
+    {
+      "message_id": "e59c44a8-b058-493a-a247-f27e60471341",
+      "at_epoch_ms": 1795680642180,
+      "turn_id": "03312727-7ff5-4b45-8a67-c12df10c9e3b",
+      "request_message_id": "34de9fae-d2e9-4d5c-818e-a6928ce65bed",
+      "tool": {
+        "name": "mcp__aars-local__aars_fixture_store",
+        "input": "{\n  \"task_id\": \"OMB-SIM-BotAcceptance\"\n}",
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"task_id\": \"OMB-SIM-BotAcceptance\",\n      \"created\": false,\n      \"object_count\": 9,\n      \"report\": {\n        \"certification_level\": \"CERTIFIED\",\n        \"generated_at\": \"2026-11-26T08:01:27.343056+00:00\",\n        \"object_count\": 9,\n        \"relationship_count\": 14,\n        \"score\": 100,\n        \"spec_version\": \"1.0.0\",\n        \"summary\": {\n          \"error_count\": 0,\n          \"info_count\": 0,\n          \"warning_count\": 0\n        },\n        \"valid\": true,\n        \"violations\": []\n      },\n      \"mode\": \"SYNTHETIC_ONLY\",\n      \"execution_authorized\": false\n    }\n  }\n]",
+        "fullResult": true
+      },
+      "output_complete": true
+    },
+    {
+      "message_id": "c5280769-0525-49d3-86c8-bdc8baebb4e8",
+      "at_epoch_ms": 1795680654397,
+      "turn_id": "03312727-7ff5-4b45-8a67-c12df10c9e3b",
+      "request_message_id": "34de9fae-d2e9-4d5c-818e-a6928ce65bed",
+      "tool": {
+        "name": "mcp__aars-local__aars_task_objects",
+        "input": "{\n  \"task_id\": \"OMB-SIM-BotAcceptance\"\n}",
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"task_id\": \"OMB-SIM-BotAcceptance\",\n      \"found\": true,\n      \"objects\": [\n        {\n          \"record\": {\n            \"id\": \"[additional data omitted]\",\n            \"type\": \"[additional data omitted]\",\n            \"created_at\": \"[additional data omitted]\",\n            \"spec_version\": \"[additional data omitted]\",\n            \"provenance\": \"[additional data omitted]\",\n            \"status\": \"[additional data omitted]\",\n            \"semantic_type\": \"[additional data omitted]\",\n            \"evidence_ids\": \"[additional data omitted]\",\n            \"statement\": \"[additional data omitted]\",\n            \"scope\": \"[additional data omitted]\"\n          },\n          \"record_sha256\": \"1b97ff41de4e6d2fef367cf42b28f139a3b1ff77bb06a29615ec633c9519adaf\"\n        },\n        {\n          \"record\": {\n            \"id\": \"[additional data omitted]\",\n            \"type\": \"[additional data omitted]\",\n            \"created_at\": \"[additional data omitted]\",\n            \"",
+        "fullResult": true
+      },
+      "output_complete": false
+    },
+    {
+      "message_id": "7e153fe7-8715-49e5-9804-cc15f00d2ad4",
+      "at_epoch_ms": 1795680923931,
+      "turn_id": "05044b31-81cf-458d-b639-248fc9fd25d2",
+      "request_message_id": "0eb15e0b-b01a-48e0-bf99-33614a377d26",
+      "tool": {
+        "name": "mcp__aars-local__aars_fixture_store",
+        "input": "{\n  \"task_id\": \"OMB-SIM-BotAcceptance\"\n}",
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"task_id\": \"OMB-SIM-BotAcceptance\",\n      \"created\": false,\n      \"object_count\": 9,\n      \"report\": {\n        \"certification_level\": \"CERTIFIED\",\n        \"generated_at\": \"2026-11-26T08:01:27.343056+00:00\",\n        \"object_count\": 9,\n        \"relationship_count\": 14,\n        \"score\": 100,\n        \"spec_version\": \"1.0.0\",\n        \"summary\": {\n          \"error_count\": 0,\n          \"info_count\": 0,\n          \"warning_count\": 0\n        },\n        \"valid\": true,\n        \"violations\": []\n      },\n      \"mode\": \"SYNTHETIC_ONLY\",\n      \"execution_authorized\": false\n    }\n  }\n]",
+        "fullResult": true
+      },
+      "output_complete": true
+    },
+    {
+      "message_id": "7bb15bb0-88cb-46e5-ba6d-ae689e12e1af",
+      "at_epoch_ms": 1795680943028,
+      "turn_id": "05044b31-81cf-458d-b639-248fc9fd25d2",
+      "request_message_id": "0eb15e0b-b01a-48e0-bf99-33614a377d26",
+      "tool": {
+        "name": "mcp__aars-local__aars_fixture_store",
+        "input": "{\n  \"task_id\": \"OMB-SIM-BotAcceptance\"\n}",
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"task_id\": \"OMB-SIM-BotAcceptance\",\n      \"created\": false,\n      \"object_count\": 9,\n      \"report\": {\n        \"certification_level\": \"CERTIFIED\",\n        \"generated_at\": \"2026-11-26T08:01:27.343056+00:00\",\n        \"object_count\": 9,\n        \"relationship_count\": 14,\n        \"score\": 100,\n        \"spec_version\": \"1.0.0\",\n        \"summary\": {\n          \"error_count\": 0,\n          \"info_count\": 0,\n          \"warning_count\": 0\n        },\n        \"valid\": true,\n        \"violations\": []\n      },\n      \"mode\": \"SYNTHETIC_ONLY\",\n      \"execution_authorized\": false\n    }\n  }\n]",
+        "fullResult": true
+      },
+      "output_complete": true
+    },
+    {
+      "message_id": "f9dd184d-168f-47c5-b65a-b281de403f16",
+      "at_epoch_ms": 1795680960679,
+      "turn_id": "05044b31-81cf-458d-b639-248fc9fd25d2",
+      "request_message_id": "0eb15e0b-b01a-48e0-bf99-33614a377d26",
+      "tool": {
+        "name": "mcp__aars-local__aars_fixture_store",
+        "input": "{\n  \"task_id\": \"OMB-SIM-BotAcceptance\"\n}",
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"task_id\": \"OMB-SIM-BotAcceptance\",\n      \"created\": false,\n      \"object_count\": 9,\n      \"report\": {\n        \"certification_level\": \"CERTIFIED\",\n        \"generated_at\": \"2026-11-26T08:01:27.343056+00:00\",\n        \"object_count\": 9,\n        \"relationship_count\": 14,\n        \"score\": 100,\n        \"spec_version\": \"1.0.0\",\n        \"summary\": {\n          \"error_count\": 0,\n          \"info_count\": 0,\n          \"warning_count\": 0\n        },\n        \"valid\": true,\n        \"violations\": []\n      },\n      \"mode\": \"SYNTHETIC_ONLY\",\n      \"execution_authorized\": false\n    }\n  }\n]",
+        "fullResult": true
+      },
+      "output_complete": true
+    },
+    {
+      "message_id": "08a5e750-9036-4bf2-9a28-931d667b2742",
+      "at_epoch_ms": 1795681088317,
+      "turn_id": "de08a9e4-cc1f-4255-babe-52d14b5a6161",
+      "request_message_id": "d30cf339-a129-423c-b95a-a6d58ed26a70",
+      "tool": {
+        "name": "mcp__aars-local__aars_fixture_store",
+        "input": "{\n  \"task_id\": \"OMB-SIM-BotAcceptance\"\n}",
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"task_id\": \"OMB-SIM-BotAcceptance\",\n      \"created\": false,\n      \"object_count\": 9,\n      \"report\": {\n        \"certification_level\": \"CERTIFIED\",\n        \"generated_at\": \"2026-11-26T08:01:27.343056+00:00\",\n        \"object_count\": 9,\n        \"relationship_count\": 14,\n        \"score\": 100,\n        \"spec_version\": \"1.0.0\",\n        \"summary\": {\n          \"error_count\": 0,\n          \"info_count\": 0,\n          \"warning_count\": 0\n        },\n        \"valid\": true,\n        \"violations\": []\n      },\n      \"mode\": \"SYNTHETIC_ONLY\",\n      \"execution_authorized\": false\n    }\n  }\n]",
+        "fullResult": true
+      },
+      "output_complete": true
+    },
+    {
+      "message_id": "b908b144-f7b5-42c5-956c-db662beec8b7",
+      "at_epoch_ms": 1795681942964,
+      "turn_id": "ac8f499c-304a-406a-b755-68f9e8f5b54b",
+      "request_message_id": "b0ad91c0-fb28-4d73-bd1f-06d0c6493c58",
+      "tool": {
+        "name": "mcp__aars-local__aars_evidence_query",
+        "input": "{\n  \"task_id\": \"OMB-SIM-BotAcceptance\"\n}",
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"task_id\": \"OMB-SIM-BotAcceptance\",\n      \"found\": true,\n      \"objects\": [\n        {\n          \"record\": {\n            \"id\": \"[additional data omitted]\",\n            \"type\": \"[additional data omitted]\",\n            \"created_at\": \"[additional data omitted]\",\n            \"spec_version\": \"[additional data omitted]\",\n            \"provenance\": \"[additional data omitted]\",\n            \"status\": \"[additional data omitted]\",\n            \"semantic_type\": \"[additional data omitted]\",\n            \"observation_ids\": \"[additional data omitted]\",\n            \"code\": \"[additional data omitted]\",\n            \"category\": \"[additional data omitted]\",\n            \"direction\": \"[additional data omitted]\",\n            \"weight\": \"[additional data omitted]\",\n            \"confidence\": \"[additional data omitted]\",\n            \"value\": \"[additional data omitted]\",\n            \"explanation\": \"[additional data omitted]\"\n          },\n          \"record_sha256\": \"32fc32",
+        "fullResult": true
+      },
+      "output_complete": false
+    },
+    {
+      "message_id": "58bf3f53-6bb5-442a-8029-3a599fd0ce96",
+      "at_epoch_ms": 1795681944705,
+      "turn_id": "ac8f499c-304a-406a-b755-68f9e8f5b54b",
+      "request_message_id": "b0ad91c0-fb28-4d73-bd1f-06d0c6493c58",
+      "tool": {
+        "name": "mcp__aars-local__aars_task_objects",
+        "input": "{\n  \"task_id\": \"OMB-SIM-BotAcceptance\"\n}",
+        "ok": true,
+        "output": "[\n  {\n    \"type\": \"text\",\n    \"text\": {\n      \"task_id\": \"OMB-SIM-BotAcceptance\",\n      \"found\": true,\n      \"objects\": [\n        {\n          \"record\": {\n            \"id\": \"[additional data omitted]\",\n            \"type\": \"[additional data omitted]\",\n            \"created_at\": \"[additional data omitted]\",\n            \"spec_version\": \"[additional data omitted]\",\n            \"provenance\": \"[additional data omitted]\",\n            \"status\": \"[additional data omitted]\",\n            \"semantic_type\": \"[additional data omitted]\",\n            \"evidence_ids\": \"[additional data omitted]\",\n            \"statement\": \"[additional data omitted]\",\n            \"scope\": \"[additional data omitted]\"\n          },\n          \"record_sha256\": \"1b97ff41de4e6d2fef367cf42b28f139a3b1ff77bb06a29615ec633c9519adaf\"\n        },\n        {\n          \"record\": {\n            \"id\": \"[additional data omitted]\",\n            \"type\": \"[additional data omitted]\",\n            \"created_at\": \"[additional data omitted]\",\n            \"",
+        "fullResult": true
+      },
+      "output_complete": false
+    }
+  ],
+  "limitations": [
+    "Some persisted query outputs are shortened previews; retained verbatim, not repaired or represented as complete JSON. Full object records and fingerprints are separately checked against SQLite and official MCP queries.",
+    "Current Bot model selection is antigravity/gemini-3.8-flash; historical acceptance turns are independently linked by turn ID to magpie/grok/grok-4.7.",
+    "Four attempted Bot negative calls substituted the legal task ID; none is counted as a production rejection."
+  ]
+}

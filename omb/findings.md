@@ -1,0 +1,6 @@
+# 约束
+
+原输入登记Commit 161d08556c4c7e84fa1489feb0026cd2c6a17200；原历史Commit不可核实且已接受来源例外。
+审批机制尚未实现，approve_plan/approve_result等必须APPROVAL_LOCKED；Evidence/MCP集成003C/D未获准。
+
+新环境需显式绝对PYTHONPATH供历史stdio子进程继承；统一测试入口已处理，未改冻结代码。单协调器OS锁+每次新boot+存活探测，避免client相互恢复或宿主退出后误授权；检测篡改进入quarantine。

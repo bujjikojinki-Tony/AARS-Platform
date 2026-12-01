@@ -1,0 +1,30 @@
+{
+  "recorded_at_utc": "2026-11-26T13:48:03.671211+00:00",
+  "authority_source": "User reply in this conversation to explicit source-identity exception question",
+  "user_statement": "接受",
+  "decision": "ACCEPTED_SOURCE_REGISTRATION_EXCEPTION",
+  "finding_id": "F-01",
+  "finding_disposition": "CLOSED_BY_ACCEPTED_EXCEPTION_NOT_HISTORICAL_VERIFICATION",
+  "accepted_original_archive_sha256": "c36b6ef5ec43f543d8f7e08867d7c23bb7ef04a369fc5e0d13eb314bf65bd7aa",
+  "accepted_post_freeze_registration_commit": "161d08556c4c7e84fa1489feb0026cd2c6a17200",
+  "accepted_registration_tree": "275ceff31bbe44ca1e220e1afa5bf0b371f40482",
+  "original_historical_commit": null,
+  "original_historical_commit_status": "NOT_AVAILABLE",
+  "payload_files_previously_verified": 69,
+  "recheck": {
+    "registration_commit_tree": "PASS",
+    "candidate_worktree_clean": true,
+    "source_archive_sha256": "PASS",
+    "git_bundle_sha256": "PASS"
+  },
+  "scope": "Use unchanged frozen archive hash plus verified post-freeze Git import as OMB-003A source-registration basis. Does not reconstruct original development history.",
+  "excluded_authorizations": [
+    "OMB-003B implementation",
+    "OMB-003C through OMB-003G",
+    "Production execution",
+    "Real-data authorization expansion",
+    "Remote publication"
+  ],
+  "acceptance_is_not_task_manager_runtime_approval": true,
+  "cryptographic_signature_provided_by_user": false
+}

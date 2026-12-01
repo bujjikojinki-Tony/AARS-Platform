@@ -1,0 +1,29 @@
+{
+  "scope": "Design delivery packaging checks, not functional/security assurance",
+  "markdown_files_fences_checked": [
+    "TASK_MANAGER_METAMODEL.md",
+    "REGRESSION_REPORT.md",
+    "TEST_MATRIX.md",
+    "DESIGN_VALIDATION_REPORT.md",
+    "SQLITE_DATABASE_DESIGN.md",
+    "DEPLOYMENT_ROLLBACK_AND_MAC_GATE.md",
+    "REVIEW_DECISION.md",
+    "TASK_STATE_MACHINE.md",
+    "BASELINE_VERIFICATION.md",
+    "RUNTIME_COMPATIBILITY.md",
+    "COMPONENT_AND_PHASE_ALLOCATION.md",
+    "README.md",
+    "TASK_EVIDENCE_LINKAGE.md",
+    "SOURCES_AND_ASSUMPTIONS.md",
+    "MCP_INTERFACE_CONTRACT.md",
+    "BOT_IDENTITY_AUTHORIZATION.md",
+    "HUMAN_REVIEW_APPROVAL.md",
+    "DESIGN_REVIEW.md",
+    "REQUIREMENTS_TRACEABILITY.md"
+  ],
+  "recognizable_credential_pattern_hits": [],
+  "task_manager_functional_code_included": false,
+  "task_manager_ddl_executed": false,
+  "new_feature_tests_executed": 0,
+  "zip_archive_content_hashes_verified": true
+}

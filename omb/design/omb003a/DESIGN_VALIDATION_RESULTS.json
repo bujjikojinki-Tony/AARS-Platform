@@ -1,0 +1,179 @@
+{
+  "time_utc": "2026-11-26T13:36:34.601688+00:00",
+  "scope": "Design artifact static consistency and historical evidence checks, NOT Task Manager functional tests",
+  "new_feature_tests_executed": 0,
+  "checks": [
+    {
+      "check": "TASK_MANAGER_SCHEMA.json meta-schema",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "check": "TASK_MANAGER_SCHEMA.json reference resolution",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "check": "MCP_RESULT_SCHEMA.json meta-schema",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "check": "MCP_RESULT_SCHEMA.json reference resolution",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "check": "MCP tool counts",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "check": "MCP no name collisions",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "check": "MCP no approval interface",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "check": "strict input aars_task_create_v1",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "check": "strict input aars_task_get_v1",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "check": "strict input aars_task_list_v1",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "check": "strict input aars_task_update_v1",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "check": "strict input aars_task_transition_v1",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "check": "strict input aars_task_lease_renew_v1",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "check": "strict input aars_task_evidence_link_v1",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "check": "strict input aars_task_review_request_v1",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "check": "strict input aars_task_events_v1",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "check": "Transition allowlist integrity",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "check": "No terminal outgoing transitions",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "check": "Unique source/action transition",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "check": "Approval roles operator-only",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "check": "80 unique planned mandatory cases",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "check": "Every test has precondition action oracle",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "check": "Mac-specific acceptance included",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "check": "All 10 WPs traced",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "check": "Traceability design files exist",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "check": "Implementation remains HOLD",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "check": "Only design deliverables",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "check": "Historical JUnit32/0",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "check": "Commit gap not concealed",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "check": "Illustrative Task shape accepted",
+      "status": "PASS",
+      "details": "Shape only; hashes/signatures/semantics are not verified by Schema and no task is written"
+    },
+    {
+      "check": "Illustrative Task rejects actor injection",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "check": "Illustrative Task rejects boolean version",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "check": "Frozen archive unchanged",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "check": "Frozen database still unchanged",
+      "status": "PASS",
+      "details": null
+    }
+  ],
+  "passed": 34,
+  "failed": 0
+}

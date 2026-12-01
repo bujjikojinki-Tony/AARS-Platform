@@ -1,0 +1,33 @@
+{
+  "checked_at": "2026-11-26",
+  "bot_id": "24315c7b-efc0-4cdb-bca4-62bb0c62f9e7",
+  "bot_name": "AARS-Test",
+  "current_model_selection": {
+    "instanceId": "antigravity",
+    "model": "gemini-3.8-flash"
+  },
+  "bot_count": 5,
+  "mcp_scope": [
+    {
+      "bot_id": "24315c7b-efc0-4cdb-bca4-62bb0c62f9e7",
+      "aars_on": true
+    },
+    {
+      "bot_id": "a71a7810-cd3e-401e-a4c1-565a4790a89e",
+      "aars_on": false
+    },
+    {
+      "bot_id": "068072ce-56d2-4d24-8ba1-53383f238a54",
+      "aars_on": false
+    },
+    {
+      "bot_id": "6fd0e1b3-d9c7-4c99-bbf9-7d4bc53f2aa3",
+      "aars_on": false
+    },
+    {
+      "bot_id": "73bc71da-4bc4-49af-8125-b70c11f4b50d",
+      "aars_on": false
+    }
+  ],
+  "listener": "COMMAND     PID   USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME\nOpenMausB 68758 maolei   99u  IPv4 0x48e00a56d8b37878      0t0  TCP 127.0.0.1:8799 (LISTEN)\n"
+}

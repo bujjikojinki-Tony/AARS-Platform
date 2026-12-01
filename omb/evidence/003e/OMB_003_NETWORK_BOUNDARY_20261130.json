@@ -1,0 +1,47 @@
+{
+  "checked_at_local_time": "2026-11-30T11:40:00+08:00",
+  "scope": "TM-MAC-07 local network boundary observation",
+  "verdict": "PASS_LOCAL_LOOPBACK_ONLY",
+  "aars_components": {
+    "openmausbot": {
+      "pid": 85694,
+      "listeners": [
+        {"address": "127.0.0.1", "port": 8799},
+        {"address": "127.0.0.1", "port": 8800},
+        {"address": "127.0.0.1", "port": 64106}
+      ],
+      "non_loopback_listeners": 0
+    },
+    "magpie": {
+      "pid": 16907,
+      "listeners": [
+        {"address": "127.0.0.1", "port": 3425}
+      ],
+      "non_loopback_listeners": 0
+    },
+    "node": {
+      "pid": 56201,
+      "listeners": [
+        {"address": "127.0.0.1", "port": 51984}
+      ],
+      "non_loopback_listeners": 0
+    }
+  },
+  "system_services_on_wildcard": [
+    {"command": "rapportd", "port": 59370},
+    {"command": "ControlCenter", "port": 7000},
+    {"command": "ControlCenter", "port": 5000},
+    {"command": "wpsclouds", "port": 57617}
+  ],
+  "config_permissions": {
+    "path": "/Users/maolei/.openmausbot/config.json",
+    "mode": "0600"
+  },
+  "apple_codesigning_identities": 0,
+  "apple_signing_in_scope": false,
+  "operator_signer": {
+    "mechanism": "Secure Enclave P-256 with SecAccessControl privateKeyUsage+userPresence",
+    "apple_developer_signing_required": false
+  },
+  "formal_freeze": "BLOCKED"
+}

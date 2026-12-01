@@ -1,0 +1,348 @@
+{
+  "status": "BASELINE_FREEZE_PASS",
+  "scope": "AARS-OMB-002-FIX local synthetic deployment only",
+  "created_at_utc": "2026-11-26T08:55:12.375694+00:00",
+  "self_excluded": true,
+  "files": [
+    {
+      "path": "BOT_TASK_OBJECT_SNAPSHOT.json",
+      "size": 9689,
+      "sha256": "0c8f2bdc5d92a7e7453bf6b6fee73635c490ac2d487407b6f51a57a3cbce9b86"
+    },
+    {
+      "path": "CONFIG_SCOPE_EVIDENCE.json",
+      "size": 1666,
+      "sha256": "7dc9c8a8ab123a83b51f29a289a2c5f6b25e50275a4e341ba2f45f98a351ec6a"
+    },
+    {
+      "path": "ENVIRONMENT.json",
+      "size": 683,
+      "sha256": "d685ff53fc5c8b508ff687c61c00e30d6cc13367a44f79e2f185e2424c3aeb67"
+    },
+    {
+      "path": "INPUT_MANIFEST.json",
+      "size": 6314,
+      "sha256": "afe86bbaec4a00a4c2b1940f4747161825058c787e5097160e15b55fb8198358"
+    },
+    {
+      "path": "MCP_RUNTIME_EVIDENCE.json",
+      "size": 25579,
+      "sha256": "6526633c93aa6a45c8c4a14c271c99441efb98ce2f519cf2d216f8df188f8dcb"
+    },
+    {
+      "path": "OPENMAUSBOT_MAGPIE_EVIDENCE.json",
+      "size": 20822,
+      "sha256": "b58061ad919ea7f3f40700bc2b7db335a192dfadbdec1d6ca4cdb64765aaf2e3"
+    },
+    {
+      "path": "PACKAGE_SCAN.json",
+      "size": 297,
+      "sha256": "ab9420679af60355fd34382f057cdd67eec07ff27a1b5262e54146f9efdedeee"
+    },
+    {
+      "path": "POST_RESTART_EVIDENCE.json",
+      "size": 17082,
+      "sha256": "c0039ba1b28b434b0435d2c974609787ac6ad78c4188a83b114f8aea8ba983c7"
+    },
+    {
+      "path": "PRODUCTION_REJECTION_RETEST.json",
+      "size": 785,
+      "sha256": "57b82ac48caa2587a11d14d2edd0381fcebad9d72a7f7266901cb018a079579a"
+    },
+    {
+      "path": "README.md",
+      "size": 2286,
+      "sha256": "f3c590ce426bf08184a38be891a732ee8425453b92ac25d69d3e821c87c3adfc"
+    },
+    {
+      "path": "REGRESSION_REPORT.md",
+      "size": 1927,
+      "sha256": "907a77b732063793e5363775d4b2d869a0fd7b14c090cd4dafefeb92986599ad"
+    },
+    {
+      "path": "RELEASE_DECISION.md",
+      "size": 1778,
+      "sha256": "31410473734484adc6c9d6449ea358128b9a601f7bc0eeea816245c3f4ec731e"
+    },
+    {
+      "path": "ROLLBACK.md",
+      "size": 891,
+      "sha256": "71e21a78bcfc11e8528f6e1bbf9eb10ec775a6ff77cab25d7639ad822c0ce605"
+    },
+    {
+      "path": "RUNTIME_BINDING.json",
+      "size": 5671,
+      "sha256": "1dd721be823b19b64fecb3802e58eefe3320968fc933e25d7a88b989b8c3ad4c"
+    },
+    {
+      "path": "SECURITY_REVIEW.md",
+      "size": 1898,
+      "sha256": "d47721da6ff8aa3f7ac6c1be1e7003387f78e1cc663f74a3ba00e604e553ced4"
+    },
+    {
+      "path": "SOURCE_CHANGES.patch",
+      "size": 6992,
+      "sha256": "086aa137ccad05db65d61e05efc7b679e38a4b5fcebdc440b6eb9c07acd496b4"
+    },
+    {
+      "path": "TEST_RESULTS.json",
+      "size": 1081,
+      "sha256": "da6f752122100a3871d3276eb28bc5427da2b1db09ea03e547037bb384ee879d"
+    },
+    {
+      "path": "USER_ACCEPTANCE.json",
+      "size": 458,
+      "sha256": "52d51afc879ec18e35a659f5c9c3946a0e34f6787b79b40c92af69333e7fa928"
+    },
+    {
+      "path": "launch-aars-mcp",
+      "size": 371,
+      "sha256": "61371cf15bbed668631a015a9b5aa912b6cd30e884c15d1582f07802e30065c8"
+    },
+    {
+      "path": "openmausbot-scoped-import.json",
+      "size": 258,
+      "sha256": "c7252ea6641fcfc9c79b6d8825ffdf71afa2ea4f51894efec4cdbe2cea839ef6"
+    },
+    {
+      "path": "pytest.xml",
+      "size": 3921,
+      "sha256": "dcbab540d330e4212ed0525aad19e6284714c51dcf4c95f9df919464f02cd93d"
+    },
+    {
+      "path": "requirements-mac-lock.txt",
+      "size": 617,
+      "sha256": "2ec810c97c47b5d03615e1a36f48f4653bc47e3eba1f8437f06278ff3c4f789a"
+    },
+    {
+      "path": "source/README-OMB-002.md",
+      "size": 3060,
+      "sha256": "163b9cda6ec2511578d615d7de7667045fa573af9a11cc230ccd43a6017baa6b"
+    },
+    {
+      "path": "source/README-OMB.md",
+      "size": 2565,
+      "sha256": "2b3dbdf6b4f6be5e286eba89f657b4a44d0bc838e2c984f0381f42ab4c3e50de"
+    },
+    {
+      "path": "source/TEST-REPORT-002.txt",
+      "size": 99,
+      "sha256": "d569769294f64e81d269ab49892c4a41f9c421cf16a1d865ac0f9af7dbdfc43a"
+    },
+    {
+      "path": "source/examples/sdk_invalid_decision.py",
+      "size": 794,
+      "sha256": "8caaf2548674dfb8f30b3619c507f13bd9c0837e729b65a609bb0100a37dcb9e"
+    },
+    {
+      "path": "source/examples/sdk_quickstart.py",
+      "size": 2254,
+      "sha256": "fa3a38488a6080adce15bbcce59773d128b217ac3a3a7b7996a54dd9c0553f4e"
+    },
+    {
+      "path": "source/requirements.txt",
+      "size": 11,
+      "sha256": "b2a3a41cb92969a57ba10746218731ed453fe6528322ddda667df989ac494035"
+    },
+    {
+      "path": "source/src/aars_core/__init__.py",
+      "size": 312,
+      "sha256": "065090af4913d1a60a70696201aaf9d469806f7a45086b0774e9d6e3c8edccee"
+    },
+    {
+      "path": "source/src/aars_core/certification/__init__.py",
+      "size": 602,
+      "sha256": "ecf0118df0d990461d69e3c55a3155531f5006398a13819b937ac5402a7d9d3b"
+    },
+    {
+      "path": "source/src/aars_core/certification/cli.py",
+      "size": 1877,
+      "sha256": "26dd3f279b5b11a001c1b9603197e7360ae11e34251e970f7c6288c6f815bf1e"
+    },
+    {
+      "path": "source/src/aars_core/certification/models.py",
+      "size": 2903,
+      "sha256": "33fb9770724423e0e88a9ae24c23af24a882b44d2f6906552d7c04782473e3e6"
+    },
+    {
+      "path": "source/src/aars_core/certification/reporting.py",
+      "size": 1777,
+      "sha256": "e3dedb14b7c36851b851765228e7523747b930ff938127759e7472a8382e515a"
+    },
+    {
+      "path": "source/src/aars_core/certification/serialization.py",
+      "size": 2898,
+      "sha256": "6c084fcac2dd32f8d16ba35c98a5512a8d9b9cc857a6a6b80ad4a242dd76d4d2"
+    },
+    {
+      "path": "source/src/aars_core/certification/service.py",
+      "size": 481,
+      "sha256": "35115b09a63a1d3f69df15baf9cd76d8320273d1392fc2620c20acfad9d29ec9"
+    },
+    {
+      "path": "source/src/aars_core/contracts.py",
+      "size": 1271,
+      "sha256": "b8d04ad20d4dbb3fbbb03cdd1c497d6b22e3fd4b77c46d024dff962de92738dc"
+    },
+    {
+      "path": "source/src/aars_core/domain/__init__.py",
+      "size": 920,
+      "sha256": "9f0515d556a942dea907e421080a4d35f58fc3e72746b00368f9a5779cdb6776"
+    },
+    {
+      "path": "source/src/aars_core/domain/common.py",
+      "size": 4956,
+      "sha256": "8349691c1c8fe19b0d373baa1a97d8fd744f5078395a46be881f9be9005c5fa8"
+    },
+    {
+      "path": "source/src/aars_core/domain/conformance.py",
+      "size": 10876,
+      "sha256": "1a5369c6f10cd4d2ba6654904c6d2040d9980df77c089f93331b340092944425"
+    },
+    {
+      "path": "source/src/aars_core/domain/objects.py",
+      "size": 9109,
+      "sha256": "92660c9057f895e213496e66056332e063bdedcff828ed6b2c81dba1866d8132"
+    },
+    {
+      "path": "source/src/aars_core/domain/semantic_types.py",
+      "size": 3659,
+      "sha256": "74401e0ec66288caa0198629681c65767d18ebf3ea0b6b021984bebcd9eb0897"
+    },
+    {
+      "path": "source/src/aars_core/models.py",
+      "size": 1884,
+      "sha256": "0836cfb498b86a561ea038972e88e77f759d804acea252e6a873e7bf95330a0d"
+    },
+    {
+      "path": "source/src/aars_core/plugin.py",
+      "size": 755,
+      "sha256": "c5c7b3d3ea0ac37c3632e1220cc95fd6b6f9af221972274660215fba5a44f3ee"
+    },
+    {
+      "path": "source/src/aars_core/runtime/__init__.py",
+      "size": 917,
+      "sha256": "25d89ecfc0dda46b7222f23a54e78682efc08faab729f9cb69c4af12e2355c89"
+    },
+    {
+      "path": "source/src/aars_core/runtime/cli.py",
+      "size": 1624,
+      "sha256": "0764b598346a3de3ca65eb690f39413c6cfce034e20a28878df0234bb293cd60"
+    },
+    {
+      "path": "source/src/aars_core/runtime/config.py",
+      "size": 2429,
+      "sha256": "6557041400153119b37cd16534f8237515726b68af905ecbaa6a12f5206669d9"
+    },
+    {
+      "path": "source/src/aars_core/runtime/container.py",
+      "size": 823,
+      "sha256": "f699a6ede93b38ca92c7242a6c04332da00cb0ac36589a12555ff5872051f8ea"
+    },
+    {
+      "path": "source/src/aars_core/runtime/events.py",
+      "size": 1868,
+      "sha256": "9b9f97e92a644eca46ca3bb8659b1c8c16b8075f5307bf8d31b797698f96fc68"
+    },
+    {
+      "path": "source/src/aars_core/runtime/health.py",
+      "size": 1540,
+      "sha256": "3303302b5fe091542041fb579fd893fa5389ee6c0724180b9ee517df951f5bd9"
+    },
+    {
+      "path": "source/src/aars_core/runtime/lifecycle.py",
+      "size": 2717,
+      "sha256": "7ed2112cfcc9289ca1cceee3b667beb9261a2f116d4c4479017d77460c1ecb75"
+    },
+    {
+      "path": "source/src/aars_core/runtime/loader.py",
+      "size": 2358,
+      "sha256": "35a5eaa5dfb74a3f36c9c33067db8a419c27bb9a704a150fa7987e642968fcdb"
+    },
+    {
+      "path": "source/src/aars_core/runtime/platform.py",
+      "size": 1716,
+      "sha256": "4a35cb0fef773226ad8bd840cf90847a8707999add5b47853bb821d2ffd95a74"
+    },
+    {
+      "path": "source/src/aars_core/runtime/plugin_manager.py",
+      "size": 2962,
+      "sha256": "373d158a8882df342800f015b2c8cfe2d18b1599422106f3b7b598c5e92b8778"
+    },
+    {
+      "path": "source/src/aars_core/runtime/scheduler.py",
+      "size": 1731,
+      "sha256": "37c7faed4d2194deb8129f40a50f618ed95427677f34a3d37448f4fc3461f149"
+    },
+    {
+      "path": "source/src/aars_core/runtime/storage.py",
+      "size": 1422,
+      "sha256": "0df4dd3aebadd9f548c1ac8f7e631316cf408723eb6c9ae11e5d672b0373faa7"
+    },
+    {
+      "path": "source/src/aars_core/sdk/__init__.py",
+      "size": 1329,
+      "sha256": "40c1ef93c84b1f08c3538c0e04f643f40c09eacadb6c7c9daf36488c5a923634"
+    },
+    {
+      "path": "source/src/aars_omb/__init__.py",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "source/src/aars_omb/server.py",
+      "size": 7052,
+      "sha256": "ee987e21d9581a99422b7971e53e2e92f785bdf47f372edf67bf5424c1d5c24b"
+    },
+    {
+      "path": "source/src/aars_omb/store.py",
+      "size": 4570,
+      "sha256": "1a91e74040b271f1abab1238c04478f1211708b892f78540b8b9c87fbfac5c9f"
+    },
+    {
+      "path": "source/src/aars_sdk/__init__.py",
+      "size": 337,
+      "sha256": "dee89b405eb621f5441a0b13cd991affce9fd69c1ec6cec942939a339b8263ee"
+    },
+    {
+      "path": "source/src/aars_sdk/builders.py",
+      "size": 3946,
+      "sha256": "b32f7115c571670bf873df33738b795210335e347dcebff462591687fff34f82"
+    },
+    {
+      "path": "source/src/aars_sdk/client.py",
+      "size": 11799,
+      "sha256": "cb0b50d546f212daee54f72c21a2e0f030dbc3fd86325c6269079a99100897dd"
+    },
+    {
+      "path": "source/src/aars_sdk/errors.py",
+      "size": 372,
+      "sha256": "7a917bf92509dac0d9ff342019c47c29583f0fac8148619bb2e9a247b7d41ec6"
+    },
+    {
+      "path": "source/tests/omb/protocol_helper.py",
+      "size": 1103,
+      "sha256": "5423c448e6b4633910196cbfec5db881339f5762e66eef496898420fa6de759a"
+    },
+    {
+      "path": "source/tests/omb/test_mac_runtime.py",
+      "size": 2608,
+      "sha256": "762031e6e4cda975ee334a09803dc5d520cb2b9ed4100a15c5ee58587a4ac889"
+    },
+    {
+      "path": "source/tests/omb/test_server.py",
+      "size": 1280,
+      "sha256": "da14683df57b79836d5058785cc9f5ed9ee9e44fefa87aafbbce2f7a422753dc"
+    },
+    {
+      "path": "source/tests/omb/test_store.py",
+      "size": 2346,
+      "sha256": "f5a71599c225b4c55c7f50b1c3390771092882a9685c36e07a7b1e0fbdb657a0"
+    },
+    {
+      "path": "source/tests/sdk/test_sdk_facade.py",
+      "size": 4943,
+      "sha256": "c4a9baa59bf054dd3aa55f029bf4a009bc924ca76f1f196b4e1b124efdd11660"
+    }
+  ]
+}

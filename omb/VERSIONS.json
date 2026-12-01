@@ -2,136 +2,19 @@
   "current": {
     "version": "omb-003e-review",
     "local_source_base_commit": "e01610304dda467f2b15f2685b5435f09a35215a",
-    "local_source_state": "includes working tree changes",
+    "local_source_state": "includes operator-presence working tree changes",
     "status": "BLOCKED_REVIEW_CANDIDATE",
-    "original_local_automated_tests_passed": 328
+    "original_local_automated_tests_passed": 344
   },
   "history": [
     {
-      "version": "omb-002-fix",
-      "local_source_commit": null,
-      "source_archive": "AARS_OMB_002_FIX_BASELINE.zip",
-      "source_archive_sha256": "c36b6ef5ec43f543d8f7e08867d7c23bb7ef04a369fc5e0d13eb314bf65bd7aa",
-      "status": "Frozen for the local single-operator synthetic deployment",
-      "original_local_automated_tests_passed": 32
-    },
-    {
-      "version": "omb-003a",
-      "local_source_commit": null,
-      "source_archive": "AARS_OMB_003A_DETAILED_DESIGN.zip",
-      "source_archive_sha256": "266d07b438b57e9ef3bfa3ab1182baaeb43ac5b96391718f101d894187568b62",
-      "status": "Detailed design complete with accepted source registration exception",
-      "original_local_automated_tests_passed": null
-    },
-    {
-      "version": "omb-003b",
-      "local_source_commit": "7e659cbcb8347572fb05090b193929c3248f208f",
-      "source_archive": "AARS_OMB_003B_IMPLEMENTATION_REVIEW.zip",
-      "source_archive_sha256": "086235401a3ccf1fe491188ea6d2c21c3ea5fc686471bba17fd26dec15db8388",
-      "status": "Task Manager foundation code review",
-      "original_local_automated_tests_passed": 159
-    },
-    {
-      "version": "omb-003c",
-      "local_source_commit": "0a26c4a50572c27bc921124549fcf6b6ea5b9eff",
-      "source_archive": "AARS_OMB_003C_IMPLEMENTATION_REVIEW.zip",
-      "source_archive_sha256": "1a3b3d26b0f24e7208c0e9ca4a3b6de96428c40422a53a61bded197fd5fc7b3c",
-      "status": "Task events and synthetic Evidence integration code review",
-      "original_local_automated_tests_passed": 175
-    },
-    {
-      "version": "omb-003d-b3",
-      "local_source_commit": "62fe34d851c1c3ce44b64149cccf3c3fa2dbefff",
-      "source_archive": "AARS_OMB_003D_IMPLEMENTATION_REVIEW.zip",
-      "source_archive_sha256": "2d8b064f24a0954b202dd2a3a13940c4c73fe73f8510bf54db577b482767b9c3",
-      "status": "Local MCP and review request verified; approval platform blocked",
-      "original_local_automated_tests_passed": 189
-    },
-    {
-      "version": "omb-003d-b4",
-      "local_source_commit": "918038226486eb75da839cbc8744dd74622b7659",
-      "source_archive": "AARS_OMB_003D_HARDENING_REVIEW.zip",
-      "source_archive_sha256": "bae8d2e42bb15112cdfac063481ff3f7fe7dbcd1a9120a35a6ec866b07e7e7fb",
-      "status": "Local MCP framing hardened; approval platform blocked",
-      "original_local_automated_tests_passed": 194
-    },
-    {
-      "version": "omb-003d-b5",
-      "local_source_commit": "54ed61e04285df448791df3dee87505a69e6399a",
-      "source_archive": "AARS_OMB_003D_APPROVAL_RECEIPTS_REVIEW.zip",
-      "source_archive_sha256": "854bd681ce68f812e8230e045f19e7473ae84cdc51e300c8f3014d6b1716ad2b",
-      "status": "Context-bound approval receipt validation and native interoperability",
-      "original_local_automated_tests_passed": 237
-    },
-    {
-      "version": "omb-003d-b6",
-      "local_source_commit": "5cce6b668cad779949fe8f597b1fccad004c266f",
-      "source_archive": "AARS_OMB_003D_APPROVAL_TRANSACTIONS_REVIEW.zip",
-      "source_archive_sha256": "a336d96955e976434246d266d293419a43fdabf0d9e65a5254b9b49b9f6c6371",
-      "status": "Transactional result decisions and one-time challenge consumption",
-      "original_local_automated_tests_passed": 260
-    },
-    {
-      "version": "omb-003d-b7",
-      "local_source_commit": "ceecc7766fbf775cca65c9084320850dd9def976",
-      "source_archive": "AARS_OMB_003D_CHALLENGE_RECOVERY_REVIEW.zip",
-      "source_archive_sha256": "67491c2a1f1c3040796ba5ff09e3e9f054da1949aa6e05f4a99611e4c497352b",
-      "status": "Same-session output-loss recovery for approval challenges",
-      "original_local_automated_tests_passed": 278
-    },
-    {
-      "version": "omb-003d-b8",
-      "local_source_commit": "7b518f6d4a81ad3da03a5912745086cbba3c6888",
-      "source_archive": "AARS_OMB_003D_RESULT_USABILITY_REVIEW.zip",
-      "source_archive_sha256": "49d9909ca9c79f5500e5f8d767d9520c36824020983dceb26a39340ca0019256",
-      "status": "Evidence authorization expiry and result usability audit",
-      "original_local_automated_tests_passed": 289
-    },
-    {
-      "version": "omb-003d-b9",
-      "local_source_commit": "1e12bee8351bf46f4ea7fe122d171e3e6e40a1c4",
-      "source_archive": "AARS_OMB_003D_STORAGE_VERSION_REVIEW.zip",
-      "source_archive_sha256": "5f999832c031e9a29142cbbc80556b824335397ad0fc96bb2dd4067ad390975f",
-      "status": "D4 to D5 offline-copy migration and rollback verification",
-      "original_local_automated_tests_passed": 298
-    },
-    {
-      "version": "omb-003d-f02-platform",
-      "local_source_commit": "67b951193edff21a6d11770eb0cb8e4c00196eea",
-      "source_archive": "AARS_OMB_003D_F02_PLATFORM_EVIDENCE.zip",
-      "source_archive_sha256": "3a1bbcb983b72dd8b2803d06ca18dcda4148bf1f0d37cc9f029329d1d835fdf3",
-      "status": "Native human-presence diagnostic with a locked approval gate",
-      "original_local_automated_tests_passed": 298
-    },
-    {
-      "version": "omb-003d-f02-window",
-      "local_source_commit": "9c7e661662c10948d3f99f6643f6a4126568e12e",
-      "source_archive": "AARS_OMB_003D_F02_WINDOW_EVIDENCE.zip",
-      "source_archive_sha256": "d51454a60daac48e79c638ae4938d863b2ea3f4baeadd204b82da847aaa35246",
-      "status": "AppKit diagnostic and hardware primitive retest evidence",
-      "original_local_automated_tests_passed": 298
-    },
-    {
-      "version": "omb-003d-f02-peer",
-      "local_source_commit": "d5ea4436fd680decef230bf6b8568a1ac9ef2a59",
-      "source_archive": "AARS_OMB_003D_F02_PEER_EVIDENCE.zip",
-      "source_archive_sha256": "e67fc38cf5bddb57f77e925f0c1e7459b0eec55fe327694068f733d85a866d23",
-      "status": "Signed peer identity preflight and same-process XPC refusal tests",
-      "original_local_automated_tests_passed": 298
-    },
-    {
       "version": "omb-003e-review",
       "local_source_base_commit": "e01610304dda467f2b15f2685b5435f09a35215a",
-      "local_source_state": "includes working tree changes",
+      "local_source_state": "includes operator-presence working tree changes",
       "status": "BLOCKED_REVIEW_CANDIDATE",
-      "original_local_automated_tests_passed": 328
+      "original_local_automated_tests_passed": 344
     }
   ],
-  "original_frozen_historical_commit": null,
-  "post_freeze_source_registration_commit": "161d08556c4c7e84fa1489feb0026cd2c6a17200",
-  "post_freeze_registration_is_not_original_history": true,
-  "source_exception_accepted": true,
   "publication_scope": "Source, tests, reviewed design contracts and synthetic fixture. The public tree has separate Git history and excludes local runtime evidence.",
-  "fixture_sha256": "0c8f2bdc5d92a7e7453bf6b6fee73635c490ac2d487407b6f51a57a3cbce9b86",
-  "source_exception_acceptance_archive_sha256": "dd00692143f2cef44c0e30e231646b849bfee2b071651c0f9074ff1b9ff71ce2"
+  "source_exception_accepted": true
 }

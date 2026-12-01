@@ -1,0 +1,548 @@
+{
+  "time_utc": "2026-11-26T07:30:03.000685+00:00",
+  "host": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "python": "3.13.7 (v3.13.7:bcee1c32211, Aug 14 2025, 19:10:51) [Clang 16.0.0 (clang-1600.0.26.6)]",
+  "client": "official Python MCP SDK 2.3.0",
+  "transport": "stdio; two separate child processes",
+  "sessions": [
+    [
+      {
+        "method": "initialize",
+        "result": {
+          "_meta": null,
+          "protocolVersion": "2025-11-25",
+          "capabilities": {
+            "experimental": null,
+            "logging": null,
+            "prompts": null,
+            "resources": null,
+            "tools": {
+              "listChanged": false
+            },
+            "completions": null,
+            "extensions": null,
+            "tasks": null
+          },
+          "serverInfo": {
+            "name": "aars-omb",
+            "title": null,
+            "version": "0.2.1-fix",
+            "description": null,
+            "websiteUrl": null,
+            "icons": null
+          },
+          "instructions": null
+        }
+      },
+      {
+        "method": "tools/list",
+        "result": {
+          "_meta": null,
+          "ttlMs": 0,
+          "cacheScope": "private",
+          "nextCursor": null,
+          "tools": [
+            {
+              "name": "aars_health",
+              "title": null,
+              "description": "Check isolated AARS runtime health.",
+              "inputSchema": {
+                "properties": {},
+                "type": "object",
+                "additionalProperties": false
+              },
+              "execution": null,
+              "outputSchema": null,
+              "icons": null,
+              "annotations": null,
+              "_meta": null
+            },
+            {
+              "name": "aars_graph_certify",
+              "title": null,
+              "description": "Certify a fixed synthetic graph, never real evidence or execution authority.",
+              "inputSchema": {
+                "properties": {
+                  "scenario": {
+                    "type": "string",
+                    "enum": [
+                      "valid",
+                      "missing_observation"
+                    ]
+                  }
+                },
+                "required": [
+                  "scenario"
+                ],
+                "type": "object",
+                "additionalProperties": false
+              },
+              "execution": null,
+              "outputSchema": null,
+              "icons": null,
+              "annotations": null,
+              "_meta": null
+            },
+            {
+              "name": "aars_fixture_store",
+              "title": null,
+              "description": "Persist a fixed synthetic graph for a test task; idempotent.",
+              "inputSchema": {
+                "properties": {
+                  "task_id": {
+                    "type": "string",
+                    "pattern": "^OMB-SIM-[A-Za-z0-9_-]{1,64}$"
+                  }
+                },
+                "required": [
+                  "task_id"
+                ],
+                "type": "object",
+                "additionalProperties": false
+              },
+              "execution": null,
+              "outputSchema": null,
+              "icons": null,
+              "annotations": null,
+              "_meta": null
+            },
+            {
+              "name": "aars_evidence_query",
+              "title": null,
+              "description": "Query synthetic evidence and provenance by task ID.",
+              "inputSchema": {
+                "properties": {
+                  "task_id": {
+                    "type": "string",
+                    "pattern": "^OMB-SIM-[A-Za-z0-9_-]{1,64}$"
+                  }
+                },
+                "required": [
+                  "task_id"
+                ],
+                "type": "object",
+                "additionalProperties": false
+              },
+              "execution": null,
+              "outputSchema": null,
+              "icons": null,
+              "annotations": null,
+              "_meta": null
+            },
+            {
+              "name": "aars_task_objects",
+              "title": null,
+              "description": "Query all synthetic objects for a task ID.",
+              "inputSchema": {
+                "properties": {
+                  "task_id": {
+                    "type": "string",
+                    "pattern": "^OMB-SIM-[A-Za-z0-9_-]{1,64}$"
+                  }
+                },
+                "required": [
+                  "task_id"
+                ],
+                "type": "object",
+                "additionalProperties": false
+              },
+              "execution": null,
+              "outputSchema": null,
+              "icons": null,
+              "annotations": null,
+              "_meta": null
+            }
+          ],
+          "resultType": "complete"
+        }
+      },
+      {
+        "method": "tools/call",
+        "params": {
+          "name": "aars_health",
+          "arguments": {}
+        },
+        "result": {
+          "_meta": null,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"status\": \"HEALTHY\", \"checks\": [{\"name\": \"runtime\", \"status\": \"HEALTHY\", \"message\": \"runtime initialized\", \"details\": null}], \"mode\": \"ISOLATED_IN_MEMORY\", \"execution_authorized\": false}",
+              "annotations": null,
+              "_meta": null
+            }
+          ],
+          "structuredContent": null,
+          "isError": false,
+          "resultType": "complete"
+        }
+      },
+      {
+        "method": "tools/call",
+        "params": {
+          "name": "aars_graph_certify",
+          "arguments": {
+            "scenario": "valid"
+          }
+        },
+        "result": {
+          "_meta": null,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"mode\": \"SYNTHETIC_ONLY\", \"execution_authorized\": false, \"report\": {\"spec_version\": \"1.0.0\", \"generated_at\": \"2026-11-26T07:30:02.538970+00:00\", \"object_count\": 9, \"relationship_count\": 14, \"valid\": true, \"score\": 100.0, \"violations\": [], \"summary\": {\"error_count\": 0, \"warning_count\": 0, \"info_count\": 0}, \"certification_level\": \"CERTIFIED\"}}",
+              "annotations": null,
+              "_meta": null
+            }
+          ],
+          "structuredContent": null,
+          "isError": false,
+          "resultType": "complete"
+        }
+      },
+      {
+        "method": "tools/call",
+        "params": {
+          "name": "aars_fixture_store",
+          "arguments": {
+            "task_id": "OMB-SIM-MacBook-FIX"
+          }
+        },
+        "result": {
+          "_meta": null,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"task_id\": \"OMB-SIM-MacBook-FIX\", \"created\": true, \"object_count\": 9, \"report\": {\"spec_version\": \"1.0.0\", \"generated_at\": \"2026-11-26T07:30:02.539970+00:00\", \"object_count\": 9, \"relationship_count\": 14, \"valid\": true, \"score\": 100.0, \"violations\": [], \"summary\": {\"error_count\": 0, \"warning_count\": 0, \"info_count\": 0}, \"certification_level\": \"CERTIFIED\"}, \"mode\": \"SYNTHETIC_ONLY\", \"execution_authorized\": false}",
+              "annotations": null,
+              "_meta": null
+            }
+          ],
+          "structuredContent": null,
+          "isError": false,
+          "resultType": "complete"
+        }
+      },
+      {
+        "method": "tools/call",
+        "params": {
+          "name": "execute",
+          "arguments": {}
+        },
+        "result": {
+          "_meta": null,
+          "content": [
+            {
+              "type": "text",
+              "text": "Unknown tool, invalid arguments or integrity failure",
+              "annotations": null,
+              "_meta": null
+            }
+          ],
+          "structuredContent": null,
+          "isError": true,
+          "resultType": "complete"
+        }
+      },
+      {
+        "method": "tools/call",
+        "params": {
+          "name": "aars_fixture_store",
+          "arguments": {
+            "task_id": "production"
+          }
+        },
+        "result": {
+          "_meta": null,
+          "content": [
+            {
+              "type": "text",
+              "text": "Unknown tool, invalid arguments or integrity failure",
+              "annotations": null,
+              "_meta": null
+            }
+          ],
+          "structuredContent": null,
+          "isError": true,
+          "resultType": "complete"
+        }
+      },
+      {
+        "method": "tools/call",
+        "params": {
+          "name": "aars_health",
+          "arguments": {
+            "path": "/etc/passwd"
+          }
+        },
+        "result": {
+          "_meta": null,
+          "content": [
+            {
+              "type": "text",
+              "text": "Unknown tool, invalid arguments or integrity failure",
+              "annotations": null,
+              "_meta": null
+            }
+          ],
+          "structuredContent": null,
+          "isError": true,
+          "resultType": "complete"
+        }
+      }
+    ],
+    [
+      {
+        "method": "initialize",
+        "result": {
+          "_meta": null,
+          "protocolVersion": "2025-11-25",
+          "capabilities": {
+            "experimental": null,
+            "logging": null,
+            "prompts": null,
+            "resources": null,
+            "tools": {
+              "listChanged": false
+            },
+            "completions": null,
+            "extensions": null,
+            "tasks": null
+          },
+          "serverInfo": {
+            "name": "aars-omb",
+            "title": null,
+            "version": "0.2.1-fix",
+            "description": null,
+            "websiteUrl": null,
+            "icons": null
+          },
+          "instructions": null
+        }
+      },
+      {
+        "method": "tools/list",
+        "result": {
+          "_meta": null,
+          "ttlMs": 0,
+          "cacheScope": "private",
+          "nextCursor": null,
+          "tools": [
+            {
+              "name": "aars_health",
+              "title": null,
+              "description": "Check isolated AARS runtime health.",
+              "inputSchema": {
+                "properties": {},
+                "type": "object",
+                "additionalProperties": false
+              },
+              "execution": null,
+              "outputSchema": null,
+              "icons": null,
+              "annotations": null,
+              "_meta": null
+            },
+            {
+              "name": "aars_graph_certify",
+              "title": null,
+              "description": "Certify a fixed synthetic graph, never real evidence or execution authority.",
+              "inputSchema": {
+                "properties": {
+                  "scenario": {
+                    "type": "string",
+                    "enum": [
+                      "valid",
+                      "missing_observation"
+                    ]
+                  }
+                },
+                "required": [
+                  "scenario"
+                ],
+                "type": "object",
+                "additionalProperties": false
+              },
+              "execution": null,
+              "outputSchema": null,
+              "icons": null,
+              "annotations": null,
+              "_meta": null
+            },
+            {
+              "name": "aars_fixture_store",
+              "title": null,
+              "description": "Persist a fixed synthetic graph for a test task; idempotent.",
+              "inputSchema": {
+                "properties": {
+                  "task_id": {
+                    "type": "string",
+                    "pattern": "^OMB-SIM-[A-Za-z0-9_-]{1,64}$"
+                  }
+                },
+                "required": [
+                  "task_id"
+                ],
+                "type": "object",
+                "additionalProperties": false
+              },
+              "execution": null,
+              "outputSchema": null,
+              "icons": null,
+              "annotations": null,
+              "_meta": null
+            },
+            {
+              "name": "aars_evidence_query",
+              "title": null,
+              "description": "Query synthetic evidence and provenance by task ID.",
+              "inputSchema": {
+                "properties": {
+                  "task_id": {
+                    "type": "string",
+                    "pattern": "^OMB-SIM-[A-Za-z0-9_-]{1,64}$"
+                  }
+                },
+                "required": [
+                  "task_id"
+                ],
+                "type": "object",
+                "additionalProperties": false
+              },
+              "execution": null,
+              "outputSchema": null,
+              "icons": null,
+              "annotations": null,
+              "_meta": null
+            },
+            {
+              "name": "aars_task_objects",
+              "title": null,
+              "description": "Query all synthetic objects for a task ID.",
+              "inputSchema": {
+                "properties": {
+                  "task_id": {
+                    "type": "string",
+                    "pattern": "^OMB-SIM-[A-Za-z0-9_-]{1,64}$"
+                  }
+                },
+                "required": [
+                  "task_id"
+                ],
+                "type": "object",
+                "additionalProperties": false
+              },
+              "execution": null,
+              "outputSchema": null,
+              "icons": null,
+              "annotations": null,
+              "_meta": null
+            }
+          ],
+          "resultType": "complete"
+        }
+      },
+      {
+        "method": "tools/call",
+        "params": {
+          "name": "aars_evidence_query",
+          "arguments": {
+            "task_id": "OMB-SIM-MacBook-FIX"
+          }
+        },
+        "result": {
+          "_meta": null,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"task_id\": \"OMB-SIM-MacBook-FIX\", \"found\": true, \"objects\": [{\"record\": {\"id\": \"evidence.6950d6a8d9e143e38d6f22b4d8d35a04\", \"type\": \"evidence\", \"created_at\": \"2026-11-26T07:30:02.539822+00:00\", \"spec_version\": \"1.0.0\", \"provenance\": {\"source_id\": \"omb-synthetic-fixture\", \"source_type\": \"test_fixture\", \"source_version\": \"1.0.0\", \"collected_at\": \"2026-11-26T07:30:02.539822+00:00\", \"content_hash\": \"sha256:unavailable\", \"source_uri\": null, \"parent_ids\": [\"observation.67d0b28f651c4fac98ec284c5c3adf22\"]}, \"status\": \"active\", \"semantic_type\": \"aars.any\", \"observation_ids\": [\"observation.67d0b28f651c4fac98ec284c5c3adf22\"], \"code\": \"aars.reference.VALUE_HIGH\", \"category\": \"measurement\", \"direction\": \"positive\", \"weight\": 0.8, \"confidence\": 0.9, \"value\": null, \"explanation\": \"\"}, \"record_sha256\": \"eb7bf955307f4e504c2ea8cc4d8003468bc928312118d111a68b9ffddd9c63fb\"}], \"object_count\": 1, \"mode\": \"SYNTHETIC_ONLY\", \"execution_authorized\": false}",
+              "annotations": null,
+              "_meta": null
+            }
+          ],
+          "structuredContent": null,
+          "isError": false,
+          "resultType": "complete"
+        }
+      },
+      {
+        "method": "tools/call",
+        "params": {
+          "name": "aars_fixture_store",
+          "arguments": {
+            "task_id": "OMB-SIM-MacBook-FIX"
+          }
+        },
+        "result": {
+          "_meta": null,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"task_id\": \"OMB-SIM-MacBook-FIX\", \"created\": false, \"object_count\": 9, \"report\": {\"certification_level\": \"CERTIFIED\", \"generated_at\": \"2026-11-26T07:30:02.539970+00:00\", \"object_count\": 9, \"relationship_count\": 14, \"score\": 100.0, \"spec_version\": \"1.0.0\", \"summary\": {\"error_count\": 0, \"info_count\": 0, \"warning_count\": 0}, \"valid\": true, \"violations\": []}, \"mode\": \"SYNTHETIC_ONLY\", \"execution_authorized\": false}",
+              "annotations": null,
+              "_meta": null
+            }
+          ],
+          "structuredContent": null,
+          "isError": false,
+          "resultType": "complete"
+        }
+      },
+      {
+        "method": "tools/call",
+        "params": {
+          "name": "aars_task_objects",
+          "arguments": {
+            "task_id": "OMB-SIM-MacBook-FIX"
+          }
+        },
+        "result": {
+          "_meta": null,
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"task_id\": \"OMB-SIM-MacBook-FIX\", \"found\": true, \"objects\": [{\"record\": {\"id\": \"claim.0a34665c8aec4557909b953cc943a3fb\", \"type\": \"claim\", \"created_at\": \"2026-11-26T07:30:02.539845+00:00\", \"spec_version\": \"1.0.0\", \"provenance\": {\"source_id\": \"omb-synthetic-fixture\", \"source_type\": \"test_fixture\", \"source_version\": \"1.0.0\", \"collected_at\": \"2026-11-26T07:30:02.539845+00:00\", \"content_hash\": \"sha256:unavailable\", \"source_uri\": null, \"parent_ids\": [\"evidence.6950d6a8d9e143e38d6f22b4d8d35a04\"]}, \"status\": \"active\", \"semantic_type\": \"aars.any\", \"evidence_ids\": [\"evidence.6950d6a8d9e143e38d6f22b4d8d35a04\"], \"statement\": \"Synthetic condition\", \"scope\": {\"domain\": \"reference\"}}, \"record_sha256\": \"c97dea5886f8a94c792de14ffdeb9a7cbb56ee0ca19b85d0e4034825b8067793\"}, {\"record\": {\"id\": \"decision.e20fb971c9b248edae82704b46a9c6c5\", \"type\": \"decision\", \"created_at\": \"2026-11-26T07:30:02.539861+00:00\", \"spec_version\": \"1.0.0\", \"provenance\": {\"source_id\": \"omb-synthetic-fixture\", \"source_type\": \"test_fixture\", \"source_version\": \"1.0.0\", \"collected_at\": \"2026-11-26T07:30:02.539861+00:00\", \"content_hash\": \"sha256:unavailable\", \"source_uri\": null, \"parent_ids\": [\"claim.0a34665c8aec4557909b953cc943a3fb\"]}, \"status\": \"active\", \"semantic_type\": \"aars.any\", \"claim_ids\": [\"claim.0a34665c8aec4557909b953cc943a3fb\"], \"level\": \"spot\", \"posture\": \"wait\", \"confidence\": 0.7, \"rationale\": \"Synthetic review only\"}, \"record_sha256\": \"bc946b2b5f569895775faae71ffad1ed6a2499bff0a79d7a8aecae273018b361\"}, {\"record\": {\"id\": \"evidence.6950d6a8d9e143e38d6f22b4d8d35a04\", \"type\": \"evidence\", \"created_at\": \"2026-11-26T07:30:02.539822+00:00\", \"spec_version\": \"1.0.0\", \"provenance\": {\"source_id\": \"omb-synthetic-fixture\", \"source_type\": \"test_fixture\", \"source_version\": \"1.0.0\", \"collected_at\": \"2026-11-26T07:30:02.539822+00:00\", \"content_hash\": \"sha256:unavailable\", \"source_uri\": null, \"parent_ids\": [\"observation.67d0b28f651c4fac98ec284c5c3adf22\"]}, \"status\": \"active\", \"semantic_type\": \"aars.any\", \"observation_ids\": [\"observation.67d0b28f651c4fac98ec284c5c3adf22\"], \"code\": \"aars.reference.VALUE_HIGH\", \"category\": \"measurement\", \"direction\": \"positive\", \"weight\": 0.8, \"confidence\": 0.9, \"value\": null, \"explanation\": \"\"}, \"record_sha256\": \"eb7bf955307f4e504c2ea8cc4d8003468bc928312118d111a68b9ffddd9c63fb\"}, {\"record\": {\"id\": \"knowledge.610e1b1e8a01467db76312e4514c906b\", \"type\": \"knowledge\", \"created_at\": \"2026-11-26T07:30:02.539921+00:00\", \"spec_version\": \"1.0.0\", \"provenance\": {\"source_id\": \"omb-synthetic-fixture\", \"source_type\": \"test_fixture\", \"source_version\": \"1.0.0\", \"collected_at\": \"2026-11-26T07:30:02.539921+00:00\", \"content_hash\": \"sha256:unavailable\", \"source_uri\": null, \"parent_ids\": [\"lesson.ab45c1da3bf948c8b72fb2199b77cda6\"]}, \"status\": \"accepted\", \"semantic_type\": \"aars.any\", \"lesson_ids\": [\"lesson.ab45c1da3bf948c8b72fb2199b77cda6\"], \"claim\": \"Synthetic knowledge\", \"scope\": {\"domain\": \"reference\"}}, \"record_sha256\": \"859692caa323a28d3e0a365b908c0aa5b524819c79c05040fe7dd5bb172936bc\"}, {\"record\": {\"id\": \"lesson.ab45c1da3bf948c8b72fb2199b77cda6\", \"type\": \"lesson\", \"created_at\": \"2026-11-26T07:30:02.539890+00:00\", \"spec_version\": \"1.0.0\", \"provenance\": {\"source_id\": \"omb-synthetic-fixture\", \"source_type\": \"test_fixture\", \"source_version\": \"1.0.0\", \"collected_at\": \"2026-11-26T07:30:02.539890+00:00\", \"content_hash\": \"sha256:unavailable\", \"source_uri\": null, \"parent_ids\": [\"outcome.5badb7c6482e487c84643a4c3aa624fb\"]}, \"status\": \"active\", \"semantic_type\": \"aars.any\", \"outcome_ids\": [\"outcome.5badb7c6482e487c84643a4c3aa624fb\"], \"alignment\": \"supported\", \"codes\": [\"DECISION_SUPPORTED\"], \"narrative\": \"Synthetic outcome\"}, \"record_sha256\": \"1ad15b0d1b970bb73bd05cad71d47a595f3eafea867b00cae5f3f65dfbe749fe\"}, {\"record\": {\"id\": \"memory.57cde5ce083447a9b581e7acc6efb51a\", \"type\": \"memory\", \"created_at\": \"2026-11-26T07:30:02.539904+00:00\", \"spec_version\": \"1.0.0\", \"provenance\": {\"source_id\": \"omb-synthetic-fixture\", \"source_type\": \"test_fixture\", \"source_version\": \"1.0.0\", \"collected_at\": \"2026-11-26T07:30:02.539904+00:00\", \"content_hash\": \"sha256:unavailable\", \"source_uri\": null, \"parent_ids\": [\"observation.67d0b28f651c4fac98ec284c5c3adf22\", \"evidence.6950d6a8d9e143e38d6f22b4d8d35a04\", \"claim.0a34665c8aec4557909b953cc943a3fb\", \"decision.e20fb971c9b248edae82704b46a9c6c5\", \"outcome.5badb7c6482e487c84643a4c3aa624fb\", \"lesson.ab45c1da3bf948c8b72fb2199b77cda6\"]}, \"status\": \"active\", \"semantic_type\": \"aars.any\", \"observation_ids\": [\"observation.67d0b28f651c4fac98ec284c5c3adf22\"], \"evidence_ids\": [\"evidence.6950d6a8d9e143e38d6f22b4d8d35a04\"], \"claim_ids\": [\"claim.0a34665c8aec4557909b953cc943a3fb\"], \"decision_ids\": [\"decision.e20fb971c9b248edae82704b46a9c6c5\"], \"outcome_ids\": [\"outcome.5badb7c6482e487c84643a4c3aa624fb\"], \"lesson_ids\": [\"lesson.ab45c1da3bf948c8b72fb2199b77cda6\"]}, \"record_sha256\": \"353dc91e1d580424c1cba68f20bc9305005f05881a41a981c086c78034a09211\"}, {\"record\": {\"id\": \"observation.67d0b28f651c4fac98ec284c5c3adf22\", \"type\": \"observation\", \"created_at\": \"2026-11-26T07:30:02.539793+00:00\", \"spec_version\": \"1.0.0\", \"provenance\": {\"source_id\": \"omb-synthetic-fixture\", \"source_type\": \"test_fixture\", \"source_version\": \"1.0.0\", \"collected_at\": \"2026-11-26T07:30:02.539793+00:00\", \"content_hash\": \"sha256:unavailable\", \"source_uri\": null, \"parent_ids\": []}, \"status\": \"recorded\", \"semantic_type\": \"aars.any\", \"subject\": \"reference\", \"observed_at\": \"2026-11-26T07:30:02.539793+00:00\", \"payload\": {\"value\": 10}}, \"record_sha256\": \"a3f03b1a556a709d140dd64291efc6f2bbe59938703f06c696b089e737b8991c\"}, {\"record\": {\"id\": \"outcome.5badb7c6482e487c84643a4c3aa624fb\", \"type\": \"outcome\", \"created_at\": \"2026-11-26T07:30:02.539875+00:00\", \"spec_version\": \"1.0.0\", \"provenance\": {\"source_id\": \"omb-synthetic-fixture\", \"source_type\": \"test_fixture\", \"source_version\": \"1.0.0\", \"collected_at\": \"2026-11-26T07:30:02.539875+00:00\", \"content_hash\": \"sha256:unavailable\", \"source_uri\": null, \"parent_ids\": [\"decision.e20fb971c9b248edae82704b46a9c6c5\", \"claim.0a34665c8aec4557909b953cc943a3fb\"]}, \"status\": \"validated\", \"semantic_type\": \"aars.any\", \"decision_ids\": [\"decision.e20fb971c9b248edae82704b46a9c6c5\"], \"claim_ids\": [\"claim.0a34665c8aec4557909b953cc943a3fb\"], \"measured_at\": \"2026-11-26T07:30:02.539875+00:00\", \"measurements\": {\"value\": 12}, \"classification\": \"supported\"}, \"record_sha256\": \"edaee8c25e983c2c1388f1f76f868305c70aad82f823c74f0bd3acdd0be37e83\"}, {\"record\": {\"id\": \"policy.14846369a923479fb34dc33e77a825ec\", \"type\": \"policy\", \"created_at\": \"2026-11-26T07:30:02.539933+00:00\", \"spec_version\": \"1.0.0\", \"provenance\": {\"source_id\": \"omb-synthetic-fixture\", \"source_type\": \"test_fixture\", \"source_version\": \"1.0.0\", \"collected_at\": \"2026-11-26T07:30:02.539933+00:00\", \"content_hash\": \"sha256:unavailable\", \"source_uri\": null, \"parent_ids\": [\"knowledge.610e1b1e8a01467db76312e4514c906b\"]}, \"status\": \"effective\", \"semantic_type\": \"aars.any\", \"knowledge_ids\": [\"knowledge.610e1b1e8a01467db76312e4514c906b\"], \"rule\": \"Synthetic review\", \"authority\": \"reference.governance\", \"scope\": {\"domain\": \"reference\"}}, \"record_sha256\": \"6c2f4bcf662c36706e178298b970d37f0db85ff4b9c01900186d249253d6c9f0\"}], \"object_count\": 9, \"mode\": \"SYNTHETIC_ONLY\", \"execution_authorized\": false}",
+              "annotations": null,
+              "_meta": null
+            }
+          ],
+          "structuredContent": null,
+          "isError": false,
+          "resultType": "complete"
+        }
+      }
+    ]
+  ],
+  "application_api": [
+    {
+      "method": "GET",
+      "path": "/api/brand",
+      "status": 200,
+      "body": {
+        "brand": {
+          "name": "OpenMausBot"
+        },
+        "source": "default",
+        "file": "/Users/maolei/.openmausbot/brand.json"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/mcp/servers",
+      "status": 200,
+      "body": {
+        "servers": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/mcp/servers",
+      "status": 403,
+      "body": {
+        "error": "forbidden: this change must come from the desktop app or a paired device"
+      }
+    }
+  ],
+  "database_mode": "0o600",
+  "application_integration": "BLOCKED; these are not OpenMausBot/Magpie Bot turns"
+}

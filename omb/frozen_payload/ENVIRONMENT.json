@@ -1,0 +1,19 @@
+{
+  "time_utc": "2026-11-26T07:31:20.117338+00:00",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "python": "3.13.7",
+  "node": "v24.13.0",
+  "applications": {
+    "OpenMausBot": {
+      "bundle_id": "com.openmausbot.app",
+      "version": "0.1.181"
+    },
+    "Magpie": {
+      "bundle_id": "com.yetone.magpie",
+      "version": "0.1.4790"
+    }
+  },
+  "openmausbot_listener": "COMMAND     PID   USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME\nOpenMausB 20916 maolei   99u  IPv4 0xa94a659dab030001      0t0  TCP 127.0.0.1:8799 (LISTEN)\n",
+  "aars_transport": "stdio; no TCP listener created",
+  "source": "/Users/maolei/Downloads/AARS_OMB_002_Evidence_Store.zip"
+}

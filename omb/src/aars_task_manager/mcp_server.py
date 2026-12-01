@@ -29,7 +29,7 @@ VERSION = '0.3.0b9'
 MAX_WIRE_BYTES = 64 * 1024
 OPERATIONS = {
     'aars_task_create_v1': ('create', 'Create a task draft within the assigned workspace.'),
-    'aars_task_get_v1': ('get', 'Read a task and its pending review summary.'),
+    'aars_task_get_v1': ('get', 'Read a task and its pending review summary; optionally include Evidence fingerprints and use states.'),
     'aars_task_list_v1': ('list', 'List visible tasks, using continuation cursors.'),
     'aars_task_update_v1': ('update', 'Edit a draft using its expected version.'),
     'aars_task_transition_v1': ('transition', 'Request an allowed task transition. Starts require operator approval.'),

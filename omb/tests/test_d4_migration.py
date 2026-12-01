@@ -1,8 +1,11 @@
+import errno
 import fcntl
 import sqlite3
+from contextlib import closing
 
 import pytest
 
+from aars_task_manager import migration
 from aars_task_manager.approval_enrollment import EnrollmentAnchor
 from aars_task_manager.approval_transactions import ResultDecisionStore
 from aars_task_manager.domain import new_id
@@ -136,3 +139,34 @@ def test_copy_clears_a_valid_stale_boot_marker(system, tmp_path):
     new = target_copy(repo, target, system['protected'])
     assert new.read(lambda db: new.meta(db, 'active_boot')) == ''
     assert repo.path.read_bytes() == before
+
+
+def test_copy_publish_io_failure_leaves_original_readable_and_retryable(system, tmp_path, monkeypatch):
+    repo, _, _, _, _ = offline_d4(system, revoked=True)
+    source_bytes = repo.path.read_bytes()
+    target = tmp_path / 'publish-failure'
+    target.mkdir(mode=0o700)
+
+    def fail_publish(source, destination):
+        assert source.is_file() and destination == target / 'tasks.sqlite'
+        raise OSError(errno.EIO, 'simulated error publishing completed migration')
+
+    with monkeypatch.context() as patches:
+        patches.setattr(migration.os, 'link', fail_publish)
+        with pytest.raises(OSError) as failure:
+            target_copy(repo, target, system['protected'])
+        assert failure.value.errno == errno.EIO
+
+    assert list(target.iterdir()) == []
+    assert repo.path.read_bytes() == source_bytes
+    with closing(sqlite3.connect(repo.path.as_uri() + '?mode=ro', uri=True)) as restored:
+        assert restored.execute('PRAGMA integrity_check').fetchone() == ('ok',)
+        assert restored.execute('PRAGMA user_version').fetchone() == (4,)
+        original_history = history(restored)
+
+    migrated = target_copy(repo, target, system['protected'])
+    assert migrated.check_integrity()
+    migrated_history = {table: [tuple(row) for row in rows]
+                        for table, rows in migrated.read(history).items()}
+    assert migrated_history == original_history
+    assert repo.path.read_bytes() == source_bytes

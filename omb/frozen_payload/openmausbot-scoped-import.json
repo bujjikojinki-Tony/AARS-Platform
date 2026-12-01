@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "aars-local": {
+      "command": "/Users/maolei/Documents/Codex/2026-11-25/aars-pdip-v0-4-3-pwb/work/omb002fix/launch-aars-mcp",
+      "args": [],
+      "bot": "24315c7b-efc0-4cdb-bca4-62bb0c62f9e7",
+      "enabled": false
+    }
+  }
+}

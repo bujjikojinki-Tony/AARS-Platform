@@ -1,0 +1,50 @@
+{
+  "captured_at_local_time": "2026-11-30T11:45:00+08:00",
+  "decision": "BLOCKED",
+  "baseline_freeze_pass": false,
+  "source_base_commit": "e01610304dda467f2b15f2685b5435f09a35215a",
+  "github_review_branch": "review/omb-003e-20261127",
+  "github_review_head": "63d0a3af85f13171611ab7b2e9575dd0fbe98da5",
+  "apple_signing_in_scope": false,
+  "checks": {
+    "automated_regression": "PASS_344",
+    "frozen_inputs_sha256": "PASS_4_OF_4",
+    "desktop_operator_approve": "PASS",
+    "desktop_operator_reject": "PASS",
+    "desktop_operator_system_cancel": "PASS",
+    "bot_review_request": "PASS",
+    "bot_approval_entry_denied": "PASS",
+    "openmausbot_tool_discovery": "PASS_9_TOOLS_AARS_TEST_ONLY",
+    "magpie_real_tool_calls": "PASS",
+    "network_loopback_only": "PASS",
+    "tm_mcp_08_html_isolation": "PARTIAL",
+    "production_operator_os_isolation": "PARTIAL",
+    "app_restart_evidence_readback": "PARTIAL",
+    "app_inline_concurrency": "PARTIAL",
+    "github_publication": "BLOCKED_ENVIRONMENT",
+    "003F": "HOLD",
+    "003G": "HOLD",
+    "formal_freeze": "BLOCKED"
+  },
+  "regression": {
+    "passed": 344,
+    "historical": 32,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "candidate_archive": {
+    "name": "AARS_OMB_003_DEVELOPMENT_CANDIDATE_20261130.zip",
+    "sha256": "0cebdf30eac310ced7133b5f95e8e1c06c82f03fcbbd25ab155d974aad380798",
+    "entries": 231
+  },
+  "evidence_sha256": {
+    "OMB_003_FINAL_CLOSEOUT_20261130.md": "675c8aa5e39ae00ee322d3ee655fba38d455853113629d62338998b9d92aa297",
+    "OMB_003_NETWORK_BOUNDARY_20261130.json": "f7e199c63afdb1282386c16d872f30ccc1d56be6d5142de87054027984a77289",
+    "OMB_003_OPERATOR_ISOLATION_REGRESSION.xml": "5a2606d565bcf35d8bed2482d06f23063b213869eb372c721dfa608d54b95af5",
+    "OMB_003_DESKTOP_PRESENCE_TRIO_PASS.json": "0efc41b5968840a7610f4bf071ccf1e557043bcce54e3c8a6e7c6543c972d2d0",
+    "OMB_003_DESKTOP_DECISIONS_20261130.json": "f320ebe5946febb0a9ca2550410a45139dca678f629b4045877f592936edc943",
+    "OMB_003_DESKTOP_APPROVAL_PASS.json": "d7f5cde39e332ad1461eddcf873d89a32a3c3966733fe22f81290bd3f4dbc664",
+    "OMB_003_OPERATOR_BRIDGE_PROTOCOL_REGRESSION.xml": "aebde76e5ad6bf47a1755febe045966c689f676e97d2a668b47235bfe50457d1"
+  }
+}

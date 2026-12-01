@@ -1,0 +1,125 @@
+--- original/src/aars_omb/server.py
++++ fix/src/aars_omb/server.py
+@@ -1,4 +1,4 @@
+-"""Limited, local stdio MCP prototype; no external effects or persistent writes."""
++"""Local synthetic MCP adapter. Official SDK transport; optional private SQLite store."""
+ import json
+ import sys
+ import os
+@@ -49,6 +49,7 @@
+     raise ValueError('Unknown tool or invalid arguments')
+ 
+ class Session:
++    """Legacy in-process compatibility helper; never used by the stdio entry point."""
+     def __init__(self,store=None): self.state='new'; self.store=store
+     def handle(self,req):
+         if not isinstance(req,dict): return {'jsonrpc':'2.0','id':None,'error':{'code':-32600,'message':'Invalid request'}}
+@@ -77,15 +78,36 @@
+                 return reply({'content':[{'type':'text','text':'SDK operation failed'}],'isError':True})
+         return err(-32601,'Method not found')
+ 
++async def serve():
++    """Official SDK owns negotiation, framing and JSON-RPC lifecycle."""
++    import anyio
++    from mcp import types
++    from mcp.server import Server
++    from mcp.server.stdio import stdio_server
++    path = os.environ.get("AARS_OMB_DB")
++    store = Store(path) if path else None
++    tools = TOOLS + (STORE_TOOLS if store is not None else [])
++
++    async def list_tools(context, params):
++        return types.ListToolsResult(tools=[types.Tool(**tool) for tool in tools])
++
++    async def call_tool(context, params):
++        try:
++            result = await anyio.to_thread.run_sync(call, params.name, params.arguments or {}, store)
++            return types.CallToolResult(content=[types.TextContent(type="text", text=json.dumps(result))], isError=False)
++        except ValueError:
++            return types.CallToolResult(content=[types.TextContent(type="text", text="Unknown tool, invalid arguments or integrity failure")], isError=True)
++        except Exception:
++            return types.CallToolResult(content=[types.TextContent(type="text", text="SDK operation failed")], isError=True)
++
++    server = Server("aars-omb", version="0.2.1-fix", on_list_tools=list_tools, on_call_tool=call_tool,
++                    get_tool_input_schema=lambda name: next((t['inputSchema'] for t in tools if t['name'] == name), None))
++    async with stdio_server() as (read, write):
++        await server.run(read, write, server.create_initialization_options())
++
++
+ def main():
+-    path=os.environ.get("AARS_OMB_DB")
+-    session=Session(Store(path) if path else None)
+-    while True:
+-        line=sys.stdin.buffer.readline(65537)
+-        if not line: break
+-        if len(line)>65536: break
+-        try: result=session.handle(json.loads(line))
+-        except (ValueError,UnicodeError): result={'jsonrpc':'2.0','id':None,'error':{'code':-32700,'message':'Parse error'}}
+-        if result is not None: print(json.dumps(result),flush=True)
++    import anyio
++    anyio.run(serve)
+ 
+ if __name__=='__main__': main()
+--- original/src/aars_omb/store.py
++++ fix/src/aars_omb/store.py
+@@ -1,4 +1,6 @@
+ """Local synthetic task evidence store; no production ingestion or authorization."""
++import os
++import stat
+ import hashlib
+ import json
+ import re
+@@ -31,14 +33,29 @@
+         self.path=Path(path)
+         if not self.path.is_absolute(): raise ValueError('Absolute database path required')
+         self.path.parent.mkdir(parents=True,exist_ok=True,mode=0o700)
++        # Refuse symlinks and non-private containing directories before opening SQLite.
++        if self.path.parent.is_symlink() or self.path.parent.stat().st_mode & 0o077:
++            raise ValueError('Database directory must be private (0700)')
++        fd = os.open(self.path, os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
++        try:
++            info = os.fstat(fd)
++            if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
++                raise ValueError('Database must be a regular file without hard links')
++            os.fchmod(fd, 0o600)
++        finally:
++            os.close(fd)
+         with closing(self.connect()) as db, db:
+             db.executescript('''CREATE TABLE IF NOT EXISTS tasks(task_id TEXT PRIMARY KEY, report TEXT NOT NULL);
+             CREATE TABLE IF NOT EXISTS objects(task_id TEXT NOT NULL REFERENCES tasks(task_id), object_id TEXT NOT NULL, type TEXT NOT NULL, record TEXT NOT NULL, sha256 TEXT NOT NULL, PRIMARY KEY(task_id,object_id));
+             CREATE INDEX IF NOT EXISTS object_type_idx ON objects(task_id,type);''')
+     def connect(self):
+         db=sqlite3.connect(self.path, timeout=10)
+-        db.execute('PRAGMA foreign_keys=ON')
+-        return db
++        try:
++            db.execute('PRAGMA foreign_keys=ON')
++            return db
++        except BaseException:
++            db.close()
++            raise
+     def seed(self,task,client,graph):
+         task_check(task)
+         report=client.certify(graph).to_dict()
+--- original/tests/omb/test_server.py
++++ fix/tests/omb/test_server.py
+@@ -12,5 +12,5 @@
+ def test_not_ready(): assert 'error' in Session().handle({'jsonrpc':'2.0','id':1,'method':'tools/list'})
+ def test_stdio():
+     msgs=[{'id':1,'method':'initialize','params':{'protocolVersion':'2024-11-05','capabilities':{},'clientInfo':{'name':'test','version':'1'}}},{'method':'notifications/initialized'},{'id':2,'method':'tools/list'},{'id':3,'method':'tools/call','params':{'name':'aars_health','arguments':{}}}]
+-    p=subprocess.run([sys.executable,'-m','aars_omb.server'],input=''.join(json.dumps({'jsonrpc':'2.0',**x})+'\n' for x in msgs),text=True,capture_output=True,check=True,timeout=10)
+-    a=[json.loads(x) for x in p.stdout.splitlines()]; assert len(a)==3 and len(a[1]['result']['tools'])==2 and not a[2]['result']['isError']
++    from protocol_helper import exchange
++    a=exchange(msgs); assert len(a)==3 and len(a[1]['result']['tools'])==2 and not a[2]['result']['isError']
+--- original/tests/omb/test_store.py
++++ fix/tests/omb/test_store.py
+@@ -36,6 +36,7 @@
+ def test_restart_stdio(store):
+     def run(name):
+         msgs=[{'id':1,'method':'initialize'},{'method':'notifications/initialized'},{'id':2,'method':'tools/list'},{'id':3,'method':'tools/call','params':{'name':name,'arguments':{'task_id':'OMB-SIM-restart'}}}]
+-        p=subprocess.run([sys.executable,'-m','aars_omb.server'],input=''.join(json.dumps({'jsonrpc':'2.0',**m})+'\n' for m in msgs),capture_output=True,text=True,check=True,timeout=10,env={**os.environ,'AARS_OMB_DB':str(store.path)})
+-        a=[json.loads(l) for l in p.stdout.splitlines()]; assert len(a[1]['result']['tools'])==5; assert not a[2]['result']['isError']; return json.loads(a[2]['result']['content'][0]['text'])
++        from protocol_helper import exchange
++        a=exchange(msgs,env={**os.environ,'AARS_OMB_DB':str(store.path)})
++        assert len(a[1]['result']['tools'])==5; assert not a[2]['result']['isError']; return json.loads(a[2]['result']['content'][0]['text'])
+     assert run('aars_fixture_store')['created']; assert run('aars_evidence_query')['object_count']==1

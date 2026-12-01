@@ -46,7 +46,9 @@ class TaskManager:
     def execute(self,operation,arguments):
         if not isinstance(operation,str):raise TaskError('INVALID_ARGUMENT')
         if operation in OPERATOR_ACTIONS:raise TaskError('APPROVAL_LOCKED')
-        if operation=='get':return self.get(**self._read_args(arguments,{'task_id'}))
+        if operation=='get':
+            request_shape(arguments,('task_id',),('include_evidence',))
+            return self.get(**arguments)
         if operation=='list':
             request_shape(arguments,(),('state','limit','cursor'));return self.list_tasks(**arguments)
         if operation=='events':
@@ -153,10 +155,6 @@ class TaskManager:
             return response
         return self.repository.write(change)
 
-    @staticmethod
-    def _read_args(arguments,required):
-        request_shape(arguments,required);return arguments
-
     def _lease(self,db,task,p,args,now):
         require_id(args.get('attempt_id'),'attempt');require_version(args.get('fencing_token'))
         attempt=db.execute("SELECT * FROM attempts WHERE workspace_id=? AND task_id=? AND status IN ('ACQUIRED','RUNNING')",(task.workspace_id,task.task_id)).fetchone()
@@ -176,15 +174,20 @@ class TaskManager:
                 return 'REVIEW_REQUIRED'
         return task.usage_state
 
-    def get(self,task_id):
+    def get(self,task_id,*,include_evidence=False):
         require_id(task_id,'task')
+        if type(include_evidence) is not bool:
+            raise TaskError('INVALID_ARGUMENT')
         def read(db):
             p=self._principal(db,'task.read');task=self.repository.task(db,task_id,p)
             review=reviews.current(db,task) if task.state==State.REVIEW_PENDING else None
             if review and (status:=reviews.invalidation_reason(db,task,self._now(task))):
                 review={**review,'status':status}
             data = self._view(task, review=review)
-            data['task']['usage_state'] = self._current_usage(db, task, self._now())
+            now = self._now(task) if include_evidence else self._now()
+            data['task']['usage_state'] = self._current_usage(db, task, now)
+            if include_evidence:
+                data['evidence_summary'] = evidence.read_summary(db, task, now)
             return self._envelope(data)
         return self.repository.read(read)
 

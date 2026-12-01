@@ -1,5 +1,150 @@
 {
-  "scope": "Repository-relative placeholders for development.",
-  "database_path": "frozen_payload/runtime/evidence.sqlite",
-  "source_path": "frozen_payload/source/src"
+  "launcher_path": "/Users/maolei/Documents/Codex/2026-11-25/aars-pdip-v0-4-3-pwb/work/omb002fix/launch-aars-mcp",
+  "launcher_sha256": "61371cf15bbed668631a015a9b5aa912b6cd30e884c15d1582f07802e30065c8",
+  "python_path": "/Users/maolei/Documents/Codex/2026-11-25/aars-pdip-v0-4-3-pwb/work/omb002fix/venv/bin/python",
+  "source_path": "/Users/maolei/Documents/Codex/2026-11-25/aars-pdip-v0-4-3-pwb/work/omb002fix/source/src",
+  "database_path": "/Users/maolei/Documents/Codex/2026-11-25/aars-pdip-v0-4-3-pwb/work/omb002fix/runtime/evidence.sqlite",
+  "source_files": [
+    {
+      "path": "src/aars_core/__init__.py",
+      "sha256": "065090af4913d1a60a70696201aaf9d469806f7a45086b0774e9d6e3c8edccee"
+    },
+    {
+      "path": "src/aars_core/certification/__init__.py",
+      "sha256": "ecf0118df0d990461d69e3c55a3155531f5006398a13819b937ac5402a7d9d3b"
+    },
+    {
+      "path": "src/aars_core/certification/cli.py",
+      "sha256": "26dd3f279b5b11a001c1b9603197e7360ae11e34251e970f7c6288c6f815bf1e"
+    },
+    {
+      "path": "src/aars_core/certification/models.py",
+      "sha256": "33fb9770724423e0e88a9ae24c23af24a882b44d2f6906552d7c04782473e3e6"
+    },
+    {
+      "path": "src/aars_core/certification/reporting.py",
+      "sha256": "e3dedb14b7c36851b851765228e7523747b930ff938127759e7472a8382e515a"
+    },
+    {
+      "path": "src/aars_core/certification/serialization.py",
+      "sha256": "6c084fcac2dd32f8d16ba35c98a5512a8d9b9cc857a6a6b80ad4a242dd76d4d2"
+    },
+    {
+      "path": "src/aars_core/certification/service.py",
+      "sha256": "35115b09a63a1d3f69df15baf9cd76d8320273d1392fc2620c20acfad9d29ec9"
+    },
+    {
+      "path": "src/aars_core/contracts.py",
+      "sha256": "b8d04ad20d4dbb3fbbb03cdd1c497d6b22e3fd4b77c46d024dff962de92738dc"
+    },
+    {
+      "path": "src/aars_core/domain/__init__.py",
+      "sha256": "9f0515d556a942dea907e421080a4d35f58fc3e72746b00368f9a5779cdb6776"
+    },
+    {
+      "path": "src/aars_core/domain/common.py",
+      "sha256": "8349691c1c8fe19b0d373baa1a97d8fd744f5078395a46be881f9be9005c5fa8"
+    },
+    {
+      "path": "src/aars_core/domain/conformance.py",
+      "sha256": "1a5369c6f10cd4d2ba6654904c6d2040d9980df77c089f93331b340092944425"
+    },
+    {
+      "path": "src/aars_core/domain/objects.py",
+      "sha256": "92660c9057f895e213496e66056332e063bdedcff828ed6b2c81dba1866d8132"
+    },
+    {
+      "path": "src/aars_core/domain/semantic_types.py",
+      "sha256": "74401e0ec66288caa0198629681c65767d18ebf3ea0b6b021984bebcd9eb0897"
+    },
+    {
+      "path": "src/aars_core/models.py",
+      "sha256": "0836cfb498b86a561ea038972e88e77f759d804acea252e6a873e7bf95330a0d"
+    },
+    {
+      "path": "src/aars_core/plugin.py",
+      "sha256": "c5c7b3d3ea0ac37c3632e1220cc95fd6b6f9af221972274660215fba5a44f3ee"
+    },
+    {
+      "path": "src/aars_core/runtime/__init__.py",
+      "sha256": "25d89ecfc0dda46b7222f23a54e78682efc08faab729f9cb69c4af12e2355c89"
+    },
+    {
+      "path": "src/aars_core/runtime/cli.py",
+      "sha256": "0764b598346a3de3ca65eb690f39413c6cfce034e20a28878df0234bb293cd60"
+    },
+    {
+      "path": "src/aars_core/runtime/config.py",
+      "sha256": "6557041400153119b37cd16534f8237515726b68af905ecbaa6a12f5206669d9"
+    },
+    {
+      "path": "src/aars_core/runtime/container.py",
+      "sha256": "f699a6ede93b38ca92c7242a6c04332da00cb0ac36589a12555ff5872051f8ea"
+    },
+    {
+      "path": "src/aars_core/runtime/events.py",
+      "sha256": "9b9f97e92a644eca46ca3bb8659b1c8c16b8075f5307bf8d31b797698f96fc68"
+    },
+    {
+      "path": "src/aars_core/runtime/health.py",
+      "sha256": "3303302b5fe091542041fb579fd893fa5389ee6c0724180b9ee517df951f5bd9"
+    },
+    {
+      "path": "src/aars_core/runtime/lifecycle.py",
+      "sha256": "7ed2112cfcc9289ca1cceee3b667beb9261a2f116d4c4479017d77460c1ecb75"
+    },
+    {
+      "path": "src/aars_core/runtime/loader.py",
+      "sha256": "35a5eaa5dfb74a3f36c9c33067db8a419c27bb9a704a150fa7987e642968fcdb"
+    },
+    {
+      "path": "src/aars_core/runtime/platform.py",
+      "sha256": "4a35cb0fef773226ad8bd840cf90847a8707999add5b47853bb821d2ffd95a74"
+    },
+    {
+      "path": "src/aars_core/runtime/plugin_manager.py",
+      "sha256": "373d158a8882df342800f015b2c8cfe2d18b1599422106f3b7b598c5e92b8778"
+    },
+    {
+      "path": "src/aars_core/runtime/scheduler.py",
+      "sha256": "37c7faed4d2194deb8129f40a50f618ed95427677f34a3d37448f4fc3461f149"
+    },
+    {
+      "path": "src/aars_core/runtime/storage.py",
+      "sha256": "0df4dd3aebadd9f548c1ac8f7e631316cf408723eb6c9ae11e5d672b0373faa7"
+    },
+    {
+      "path": "src/aars_core/sdk/__init__.py",
+      "sha256": "40c1ef93c84b1f08c3538c0e04f643f40c09eacadb6c7c9daf36488c5a923634"
+    },
+    {
+      "path": "src/aars_omb/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/aars_omb/server.py",
+      "sha256": "ee987e21d9581a99422b7971e53e2e92f785bdf47f372edf67bf5424c1d5c24b"
+    },
+    {
+      "path": "src/aars_omb/store.py",
+      "sha256": "1a91e74040b271f1abab1238c04478f1211708b892f78540b8b9c87fbfac5c9f"
+    },
+    {
+      "path": "src/aars_sdk/__init__.py",
+      "sha256": "dee89b405eb621f5441a0b13cd991affce9fd69c1ec6cec942939a339b8263ee"
+    },
+    {
+      "path": "src/aars_sdk/builders.py",
+      "sha256": "b32f7115c571670bf873df33738b795210335e347dcebff462591687fff34f82"
+    },
+    {
+      "path": "src/aars_sdk/client.py",
+      "sha256": "cb0b50d546f212daee54f72c21a2e0f030dbc3fd86325c6269079a99100897dd"
+    },
+    {
+      "path": "src/aars_sdk/errors.py",
+      "sha256": "7a917bf92509dac0d9ff342019c47c29583f0fac8148619bb2e9a247b7d41ec6"
+    }
+  ],
+  "database_not_packaged": true
 }

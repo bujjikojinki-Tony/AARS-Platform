@@ -1,0 +1,17 @@
+{
+  "python": "3.13.7",
+  "python_executable": "/Users/maolei/Documents/Codex/2026-11-25/aars-pdip-v0-4-3-pwb/work/omb002fix/venv/bin/python",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "sqlite": "3.50.4",
+  "mcp_sdk": "2.3.0",
+  "mcp_types": "2.3.0",
+  "sdk_latest_protocol_constant": "2026-07-28",
+  "OpenMausBot": {
+    "version": "0.1.181",
+    "bundle_id": "com.openmausbot.app"
+  },
+  "Magpie": {
+    "version": "0.1.4790",
+    "bundle_id": "com.yetone.magpie"
+  }
+}

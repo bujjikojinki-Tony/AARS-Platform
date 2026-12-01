@@ -1,0 +1,247 @@
+{
+  "time_utc": "2026-11-26T13:19:29.412696+00:00",
+  "archive_path": "/Users/maolei/Documents/Codex/2026-11-25/aars-pdip-v0-4-3-pwb/outputs/AARS_OMB_002_FIX_BASELINE.zip",
+  "archive_sha256": "c36b6ef5ec43f543d8f7e08867d7c23bb7ef04a369fc5e0d13eb314bf65bd7aa",
+  "archive_integrity": "PASS",
+  "manifest_file_count": 68,
+  "manifest_integrity": "PASS",
+  "live_source_matches_archive": [
+    {
+      "path": "README-OMB-002.md",
+      "matches": true
+    },
+    {
+      "path": "README-OMB.md",
+      "matches": true
+    },
+    {
+      "path": "TEST-REPORT-002.txt",
+      "matches": true
+    },
+    {
+      "path": "examples/sdk_invalid_decision.py",
+      "matches": true
+    },
+    {
+      "path": "examples/sdk_quickstart.py",
+      "matches": true
+    },
+    {
+      "path": "requirements.txt",
+      "matches": true
+    },
+    {
+      "path": "src/aars_core/__init__.py",
+      "matches": true
+    },
+    {
+      "path": "src/aars_core/certification/__init__.py",
+      "matches": true
+    },
+    {
+      "path": "src/aars_core/certification/cli.py",
+      "matches": true
+    },
+    {
+      "path": "src/aars_core/certification/models.py",
+      "matches": true
+    },
+    {
+      "path": "src/aars_core/certification/reporting.py",
+      "matches": true
+    },
+    {
+      "path": "src/aars_core/certification/serialization.py",
+      "matches": true
+    },
+    {
+      "path": "src/aars_core/certification/service.py",
+      "matches": true
+    },
+    {
+      "path": "src/aars_core/contracts.py",
+      "matches": true
+    },
+    {
+      "path": "src/aars_core/domain/__init__.py",
+      "matches": true
+    },
+    {
+      "path": "src/aars_core/domain/common.py",
+      "matches": true
+    },
+    {
+      "path": "src/aars_core/domain/conformance.py",
+      "matches": true
+    },
+    {
+      "path": "src/aars_core/domain/objects.py",
+      "matches": true
+    },
+    {
+      "path": "src/aars_core/domain/semantic_types.py",
+      "matches": true
+    },
+    {
+      "path": "src/aars_core/models.py",
+      "matches": true
+    },
+    {
+      "path": "src/aars_core/plugin.py",
+      "matches": true
+    },
+    {
+      "path": "src/aars_core/runtime/__init__.py",
+      "matches": true
+    },
+    {
+      "path": "src/aars_core/runtime/cli.py",
+      "matches": true
+    },
+    {
+      "path": "src/aars_core/runtime/config.py",
+      "matches": true
+    },
+    {
+      "path": "src/aars_core/runtime/container.py",
+      "matches": true
+    },
+    {
+      "path": "src/aars_core/runtime/events.py",
+      "matches": true
+    },
+    {
+      "path": "src/aars_core/runtime/health.py",
+      "matches": true
+    },
+    {
+      "path": "src/aars_core/runtime/lifecycle.py",
+      "matches": true
+    },
+    {
+      "path": "src/aars_core/runtime/loader.py",
+      "matches": true
+    },
+    {
+      "path": "src/aars_core/runtime/platform.py",
+      "matches": true
+    },
+    {
+      "path": "src/aars_core/runtime/plugin_manager.py",
+      "matches": true
+    },
+    {
+      "path": "src/aars_core/runtime/scheduler.py",
+      "matches": true
+    },
+    {
+      "path": "src/aars_core/runtime/storage.py",
+      "matches": true
+    },
+    {
+      "path": "src/aars_core/sdk/__init__.py",
+      "matches": true
+    },
+    {
+      "path": "src/aars_omb/__init__.py",
+      "matches": true
+    },
+    {
+      "path": "src/aars_omb/server.py",
+      "matches": true
+    },
+    {
+      "path": "src/aars_omb/store.py",
+      "matches": true
+    },
+    {
+      "path": "src/aars_sdk/__init__.py",
+      "matches": true
+    },
+    {
+      "path": "src/aars_sdk/builders.py",
+      "matches": true
+    },
+    {
+      "path": "src/aars_sdk/client.py",
+      "matches": true
+    },
+    {
+      "path": "src/aars_sdk/errors.py",
+      "matches": true
+    },
+    {
+      "path": "tests/omb/protocol_helper.py",
+      "matches": true
+    },
+    {
+      "path": "tests/omb/test_mac_runtime.py",
+      "matches": true
+    },
+    {
+      "path": "tests/omb/test_server.py",
+      "matches": true
+    },
+    {
+      "path": "tests/omb/test_store.py",
+      "matches": true
+    },
+    {
+      "path": "tests/sdk/test_sdk_facade.py",
+      "matches": true
+    }
+  ],
+  "live_source_match_status": "PASS",
+  "launcher_match": "PASS",
+  "git": {
+    "commit": null,
+    "status": "NOT_AVAILABLE",
+    "evidence": "git rev-parse failed in workspace and actual source; no .git in frozen source archive; no Commit field in frozen manifest",
+    "effect": "Baseline byte identity verified, Commit provenance pending; do not invent or retrospectively label a new commit as original frozen commit."
+  },
+  "historical_real_acceptance": {
+    "tool_calls": 13,
+    "magpie_turns": 6,
+    "join_verified": true,
+    "shortened_previews_retained": true
+  },
+  "observed_negotiated_protocol_versions": [
+    "2025-11-25"
+  ],
+  "frozen_database_sha256_before": "63345d8d1adbc327c1c22980a126fc5af7a0afdd182b01e528ae5b9c598f7bf2",
+  "frozen_database": {
+    "journal_mode": "delete",
+    "quick_check": "ok",
+    "schema": [
+      [
+        "object_type_idx",
+        "CREATE INDEX object_type_idx ON objects(task_id,type)"
+      ],
+      [
+        "objects",
+        "CREATE TABLE objects(task_id TEXT NOT NULL REFERENCES tasks(task_id), object_id TEXT NOT NULL, type TEXT NOT NULL, record TEXT NOT NULL, sha256 TEXT NOT NULL, PRIMARY KEY(task_id,object_id))"
+      ],
+      [
+        "sqlite_autoindex_objects_1",
+        null
+      ],
+      [
+        "sqlite_autoindex_tasks_1",
+        null
+      ],
+      [
+        "tasks",
+        "CREATE TABLE tasks(task_id TEXT PRIMARY KEY, report TEXT NOT NULL)"
+      ]
+    ],
+    "fixture_task_objects": 9
+  },
+  "frozen_database_sha256_after": "63345d8d1adbc327c1c22980a126fc5af7a0afdd182b01e528ae5b9c598f7bf2",
+  "frozen_database_unchanged": true,
+  "historical_regression": {
+    "passed": 32,
+    "failed": 0,
+    "location": "isolated archive extraction",
+    "evidence": "HISTORICAL_REGRESSION.xml"
+  }
+}

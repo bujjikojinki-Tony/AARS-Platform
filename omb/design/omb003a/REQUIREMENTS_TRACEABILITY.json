@@ -1,0 +1,124 @@
+{
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "wp": "WP-01",
+      "requirement": "冻结包、Manifest、实际源码、Commit与本机记录核查",
+      "design": "BASELINE_VERIFICATION.md; BASELINE_VERIFICATION.json",
+      "test_refs": "TM-RELEASE-01",
+      "status": "PARTIAL_COMMIT_PENDING"
+    },
+    {
+      "id": "REQ-02",
+      "wp": "WP-02",
+      "requirement": "复用现有Core/SDK，不扩充冻结对象类型",
+      "design": "TASK_MANAGER_METAMODEL.md; TASK_MANAGER_SCHEMA.json",
+      "test_refs": "TM-MODEL-01..08",
+      "status": "DESIGN_SPECIFIED"
+    },
+    {
+      "id": "REQ-03",
+      "wp": "WP-03",
+      "requirement": "非法状态转换默认拒绝",
+      "design": "TASK_STATE_MACHINE.md; STATE_TRANSITIONS.json",
+      "test_refs": "TM-STATE-01..08",
+      "status": "DESIGN_SPECIFIED"
+    },
+    {
+      "id": "REQ-04",
+      "wp": "WP-04",
+      "requirement": "旧MCP兼容与严格新契约",
+      "design": "MCP_INTERFACE_CONTRACT.md; MCP_TOOLS_CONTRACT.json; MCP_RESULT_SCHEMA.json",
+      "test_refs": "TM-MCP-01..08",
+      "status": "DESIGN_SPECIFIED"
+    },
+    {
+      "id": "REQ-05",
+      "wp": "WP-05",
+      "requirement": "隔离SQLite、事务、CAS、幂等、恢复与回滚",
+      "design": "SQLITE_DATABASE_DESIGN.md",
+      "test_refs": "TM-CONCUR-01..08; TM-DB-01..08",
+      "status": "DESIGN_SPECIFIED"
+    },
+    {
+      "id": "REQ-06",
+      "wp": "WP-06",
+      "requirement": "本机单操作者、可信Bot绑定、最小权限",
+      "design": "BOT_IDENTITY_AUTHORIZATION.md",
+      "test_refs": "TM-AUTH-01..08",
+      "status": "DESIGN_SPECIFIED"
+    },
+    {
+      "id": "REQ-07",
+      "wp": "WP-07",
+      "requirement": "来源、指纹、用途和Evidence追溯",
+      "design": "TASK_EVIDENCE_LINKAGE.md",
+      "test_refs": "TM-EVID-01..08",
+      "status": "DESIGN_SPECIFIED"
+    },
+    {
+      "id": "REQ-08",
+      "wp": "WP-08",
+      "requirement": "Bot不得自批，人工控制面",
+      "design": "HUMAN_REVIEW_APPROVAL.md",
+      "test_refs": "TM-APPROVAL-01..08",
+      "status": "DESIGN_SPECIFIED_PLATFORM_PENDING"
+    },
+    {
+      "id": "REQ-09",
+      "wp": "WP-09",
+      "requirement": "≥48新增测试、完整历史回归、实机门",
+      "design": "TEST_MATRIX.md; TEST_MATRIX.json; REGRESSION_REPORT.md",
+      "test_refs": "ALL_80; HISTORICAL_32",
+      "status": "80_PLANNED_32_HISTORICAL_PASS"
+    },
+    {
+      "id": "REQ-10",
+      "wp": "WP-10",
+      "requirement": "正式设计审查与实现准入裁决",
+      "design": "DESIGN_REVIEW.md; REVIEW_DECISION.md",
+      "test_refs": "TM-RELEASE-06..08",
+      "status": "HOLD"
+    },
+    {
+      "id": "REQ-11",
+      "wp": "WP-01",
+      "requirement": "实际应用/Python/MCP/SQLite版本兼容",
+      "design": "RUNTIME_COMPATIBILITY.md; RUNTIME_COMPATIBILITY_EVIDENCE.json",
+      "test_refs": "TM-MCP-03; TM-MAC-01..03",
+      "status": "VERIFIED_BASELINE_ONLY"
+    },
+    {
+      "id": "REQ-12",
+      "wp": "WP-05",
+      "requirement": "多Bot并发版本控制与幂等",
+      "design": "SQLITE_DATABASE_DESIGN.md; MCP_INTERFACE_CONTRACT.md",
+      "test_refs": "TM-CONCUR-01..08",
+      "status": "DESIGN_SPECIFIED"
+    },
+    {
+      "id": "REQ-13",
+      "wp": "WP-09",
+      "requirement": "MacBook实机联调强制门",
+      "design": "DEPLOYMENT_ROLLBACK_AND_MAC_GATE.md",
+      "test_refs": "TM-MAC-01..08",
+      "status": "FUTURE_GATE_NOT_EXECUTED"
+    },
+    {
+      "id": "REQ-14",
+      "wp": "WP-05",
+      "requirement": "新版本不得覆盖002冻结环境",
+      "design": "DEPLOYMENT_ROLLBACK_AND_MAC_GATE.md; BASELINE_VERIFICATION.json",
+      "test_refs": "TM-DB-01; TM-RELEASE-03..05",
+      "status": "BASELINE_UNCHANGED"
+    },
+    {
+      "id": "REQ-15",
+      "wp": "WP-10",
+      "requirement": "仅DESIGN_ONLY，003B～G HOLD",
+      "design": "README.md; REVIEW_DECISION.json",
+      "test_refs": "TM-RELEASE-07",
+      "status": "ENFORCED_NO_FEATURE_IMPLEMENTATION"
+    }
+  ]
+}

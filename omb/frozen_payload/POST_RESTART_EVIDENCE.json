@@ -1,0 +1,497 @@
+{
+  "time_utc": "2026-11-26T08:52:48.472409+00:00",
+  "scope": "Official client query after user-restarted OpenMausBot; not a new Bot/model turn",
+  "object_fingerprints_before_after_identical": true,
+  "initialize": {
+    "_meta": null,
+    "protocolVersion": "2025-11-25",
+    "capabilities": {
+      "experimental": null,
+      "logging": null,
+      "prompts": null,
+      "resources": null,
+      "tools": {
+        "listChanged": false
+      },
+      "completions": null,
+      "extensions": null,
+      "tasks": null
+    },
+    "serverInfo": {
+      "name": "aars-omb",
+      "title": null,
+      "version": "0.2.1-fix",
+      "description": null,
+      "websiteUrl": null,
+      "icons": null
+    },
+    "instructions": null
+  },
+  "tools": {
+    "_meta": null,
+    "ttlMs": 0,
+    "cacheScope": "private",
+    "nextCursor": null,
+    "tools": [
+      {
+        "name": "aars_health",
+        "title": null,
+        "description": "Check isolated AARS runtime health.",
+        "inputSchema": {
+          "properties": {},
+          "type": "object",
+          "additionalProperties": false
+        },
+        "execution": null,
+        "outputSchema": null,
+        "icons": null,
+        "annotations": null,
+        "_meta": null
+      },
+      {
+        "name": "aars_graph_certify",
+        "title": null,
+        "description": "Certify a fixed synthetic graph, never real evidence or execution authority.",
+        "inputSchema": {
+          "properties": {
+            "scenario": {
+              "type": "string",
+              "enum": [
+                "valid",
+                "missing_observation"
+              ]
+            }
+          },
+          "required": [
+            "scenario"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "execution": null,
+        "outputSchema": null,
+        "icons": null,
+        "annotations": null,
+        "_meta": null
+      },
+      {
+        "name": "aars_fixture_store",
+        "title": null,
+        "description": "Persist a fixed synthetic graph for a test task; idempotent.",
+        "inputSchema": {
+          "properties": {
+            "task_id": {
+              "type": "string",
+              "pattern": "^OMB-SIM-[A-Za-z0-9_-]{1,64}$"
+            }
+          },
+          "required": [
+            "task_id"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "execution": null,
+        "outputSchema": null,
+        "icons": null,
+        "annotations": null,
+        "_meta": null
+      },
+      {
+        "name": "aars_evidence_query",
+        "title": null,
+        "description": "Query synthetic evidence and provenance by task ID.",
+        "inputSchema": {
+          "properties": {
+            "task_id": {
+              "type": "string",
+              "pattern": "^OMB-SIM-[A-Za-z0-9_-]{1,64}$"
+            }
+          },
+          "required": [
+            "task_id"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "execution": null,
+        "outputSchema": null,
+        "icons": null,
+        "annotations": null,
+        "_meta": null
+      },
+      {
+        "name": "aars_task_objects",
+        "title": null,
+        "description": "Query all synthetic objects for a task ID.",
+        "inputSchema": {
+          "properties": {
+            "task_id": {
+              "type": "string",
+              "pattern": "^OMB-SIM-[A-Za-z0-9_-]{1,64}$"
+            }
+          },
+          "required": [
+            "task_id"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "execution": null,
+        "outputSchema": null,
+        "icons": null,
+        "annotations": null,
+        "_meta": null
+      }
+    ],
+    "resultType": "complete"
+  },
+  "calls": [
+    {
+      "name": "aars_evidence_query",
+      "arguments": {
+        "task_id": "OMB-SIM-BotAcceptance"
+      },
+      "result": {
+        "task_id": "OMB-SIM-BotAcceptance",
+        "found": true,
+        "objects": [
+          {
+            "record": {
+              "id": "evidence.b4c0335c101f4d24b8f0be604fb028dc",
+              "type": "evidence",
+              "created_at": "2026-11-26T08:01:27.342394+00:00",
+              "spec_version": "1.0.0",
+              "provenance": {
+                "source_id": "omb-synthetic-fixture",
+                "source_type": "test_fixture",
+                "source_version": "1.0.0",
+                "collected_at": "2026-11-26T08:01:27.342394+00:00",
+                "content_hash": "sha256:unavailable",
+                "source_uri": null,
+                "parent_ids": [
+                  "observation.da3edb93f53f48c3b3e6d6f23bdb29a9"
+                ]
+              },
+              "status": "active",
+              "semantic_type": "aars.any",
+              "observation_ids": [
+                "observation.da3edb93f53f48c3b3e6d6f23bdb29a9"
+              ],
+              "code": "aars.reference.VALUE_HIGH",
+              "category": "measurement",
+              "direction": "positive",
+              "weight": 0.8,
+              "confidence": 0.9,
+              "value": null,
+              "explanation": ""
+            },
+            "record_sha256": "32fc32a1b172de278baf665b8192d041a7ad1b66a8153c628ce6d32261f789b9"
+          }
+        ],
+        "object_count": 1,
+        "mode": "SYNTHETIC_ONLY",
+        "execution_authorized": false
+      }
+    },
+    {
+      "name": "aars_task_objects",
+      "arguments": {
+        "task_id": "OMB-SIM-BotAcceptance"
+      },
+      "result": {
+        "task_id": "OMB-SIM-BotAcceptance",
+        "found": true,
+        "objects": [
+          {
+            "record": {
+              "id": "claim.6e1bf7de094d416bb2efaa297bbe5656",
+              "type": "claim",
+              "created_at": "2026-11-26T08:01:27.342499+00:00",
+              "spec_version": "1.0.0",
+              "provenance": {
+                "source_id": "omb-synthetic-fixture",
+                "source_type": "test_fixture",
+                "source_version": "1.0.0",
+                "collected_at": "2026-11-26T08:01:27.342499+00:00",
+                "content_hash": "sha256:unavailable",
+                "source_uri": null,
+                "parent_ids": [
+                  "evidence.b4c0335c101f4d24b8f0be604fb028dc"
+                ]
+              },
+              "status": "active",
+              "semantic_type": "aars.any",
+              "evidence_ids": [
+                "evidence.b4c0335c101f4d24b8f0be604fb028dc"
+              ],
+              "statement": "Synthetic condition",
+              "scope": {
+                "domain": "reference"
+              }
+            },
+            "record_sha256": "1b97ff41de4e6d2fef367cf42b28f139a3b1ff77bb06a29615ec633c9519adaf"
+          },
+          {
+            "record": {
+              "id": "decision.69ed1e626b1e45f3a15785fce03dcfb2",
+              "type": "decision",
+              "created_at": "2026-11-26T08:01:27.342563+00:00",
+              "spec_version": "1.0.0",
+              "provenance": {
+                "source_id": "omb-synthetic-fixture",
+                "source_type": "test_fixture",
+                "source_version": "1.0.0",
+                "collected_at": "2026-11-26T08:01:27.342563+00:00",
+                "content_hash": "sha256:unavailable",
+                "source_uri": null,
+                "parent_ids": [
+                  "claim.6e1bf7de094d416bb2efaa297bbe5656"
+                ]
+              },
+              "status": "active",
+              "semantic_type": "aars.any",
+              "claim_ids": [
+                "claim.6e1bf7de094d416bb2efaa297bbe5656"
+              ],
+              "level": "spot",
+              "posture": "wait",
+              "confidence": 0.7,
+              "rationale": "Synthetic review only"
+            },
+            "record_sha256": "d8453cc4096463b3949f01f2fe06dd2980308613c0b09e9e9fb45d1827ced36c"
+          },
+          {
+            "record": {
+              "id": "evidence.b4c0335c101f4d24b8f0be604fb028dc",
+              "type": "evidence",
+              "created_at": "2026-11-26T08:01:27.342394+00:00",
+              "spec_version": "1.0.0",
+              "provenance": {
+                "source_id": "omb-synthetic-fixture",
+                "source_type": "test_fixture",
+                "source_version": "1.0.0",
+                "collected_at": "2026-11-26T08:01:27.342394+00:00",
+                "content_hash": "sha256:unavailable",
+                "source_uri": null,
+                "parent_ids": [
+                  "observation.da3edb93f53f48c3b3e6d6f23bdb29a9"
+                ]
+              },
+              "status": "active",
+              "semantic_type": "aars.any",
+              "observation_ids": [
+                "observation.da3edb93f53f48c3b3e6d6f23bdb29a9"
+              ],
+              "code": "aars.reference.VALUE_HIGH",
+              "category": "measurement",
+              "direction": "positive",
+              "weight": 0.8,
+              "confidence": 0.9,
+              "value": null,
+              "explanation": ""
+            },
+            "record_sha256": "32fc32a1b172de278baf665b8192d041a7ad1b66a8153c628ce6d32261f789b9"
+          },
+          {
+            "record": {
+              "id": "knowledge.ebe4dd622d6e44cb9c3edf1d202f17ac",
+              "type": "knowledge",
+              "created_at": "2026-11-26T08:01:27.342792+00:00",
+              "spec_version": "1.0.0",
+              "provenance": {
+                "source_id": "omb-synthetic-fixture",
+                "source_type": "test_fixture",
+                "source_version": "1.0.0",
+                "collected_at": "2026-11-26T08:01:27.342792+00:00",
+                "content_hash": "sha256:unavailable",
+                "source_uri": null,
+                "parent_ids": [
+                  "lesson.3f3f644fc1f648c3b8b78aca740ef92a"
+                ]
+              },
+              "status": "accepted",
+              "semantic_type": "aars.any",
+              "lesson_ids": [
+                "lesson.3f3f644fc1f648c3b8b78aca740ef92a"
+              ],
+              "claim": "Synthetic knowledge",
+              "scope": {
+                "domain": "reference"
+              }
+            },
+            "record_sha256": "20b95cd5dcf10a21e153d53090efa0df835a397b909b2172c8ba16674801bcd3"
+          },
+          {
+            "record": {
+              "id": "lesson.3f3f644fc1f648c3b8b78aca740ef92a",
+              "type": "lesson",
+              "created_at": "2026-11-26T08:01:27.342689+00:00",
+              "spec_version": "1.0.0",
+              "provenance": {
+                "source_id": "omb-synthetic-fixture",
+                "source_type": "test_fixture",
+                "source_version": "1.0.0",
+                "collected_at": "2026-11-26T08:01:27.342689+00:00",
+                "content_hash": "sha256:unavailable",
+                "source_uri": null,
+                "parent_ids": [
+                  "outcome.2c773347210d4c2ebe61e3b690d586c6"
+                ]
+              },
+              "status": "active",
+              "semantic_type": "aars.any",
+              "outcome_ids": [
+                "outcome.2c773347210d4c2ebe61e3b690d586c6"
+              ],
+              "alignment": "supported",
+              "codes": [
+                "DECISION_SUPPORTED"
+              ],
+              "narrative": "Synthetic outcome"
+            },
+            "record_sha256": "ce29bd6ab3c495ef797f2ec33cbfc418922cbe252b7b96b7e69665f968462284"
+          },
+          {
+            "record": {
+              "id": "memory.dc484e7b138c47dbbbc6f3d82af99a26",
+              "type": "memory",
+              "created_at": "2026-11-26T08:01:27.342749+00:00",
+              "spec_version": "1.0.0",
+              "provenance": {
+                "source_id": "omb-synthetic-fixture",
+                "source_type": "test_fixture",
+                "source_version": "1.0.0",
+                "collected_at": "2026-11-26T08:01:27.342749+00:00",
+                "content_hash": "sha256:unavailable",
+                "source_uri": null,
+                "parent_ids": [
+                  "observation.da3edb93f53f48c3b3e6d6f23bdb29a9",
+                  "evidence.b4c0335c101f4d24b8f0be604fb028dc",
+                  "claim.6e1bf7de094d416bb2efaa297bbe5656",
+                  "decision.69ed1e626b1e45f3a15785fce03dcfb2",
+                  "outcome.2c773347210d4c2ebe61e3b690d586c6",
+                  "lesson.3f3f644fc1f648c3b8b78aca740ef92a"
+                ]
+              },
+              "status": "active",
+              "semantic_type": "aars.any",
+              "observation_ids": [
+                "observation.da3edb93f53f48c3b3e6d6f23bdb29a9"
+              ],
+              "evidence_ids": [
+                "evidence.b4c0335c101f4d24b8f0be604fb028dc"
+              ],
+              "claim_ids": [
+                "claim.6e1bf7de094d416bb2efaa297bbe5656"
+              ],
+              "decision_ids": [
+                "decision.69ed1e626b1e45f3a15785fce03dcfb2"
+              ],
+              "outcome_ids": [
+                "outcome.2c773347210d4c2ebe61e3b690d586c6"
+              ],
+              "lesson_ids": [
+                "lesson.3f3f644fc1f648c3b8b78aca740ef92a"
+              ]
+            },
+            "record_sha256": "ea7481416fcb60d441f2131b5de4d5d09b7965a79c3410a57504bbd640894732"
+          },
+          {
+            "record": {
+              "id": "observation.da3edb93f53f48c3b3e6d6f23bdb29a9",
+              "type": "observation",
+              "created_at": "2026-11-26T08:01:27.341882+00:00",
+              "spec_version": "1.0.0",
+              "provenance": {
+                "source_id": "omb-synthetic-fixture",
+                "source_type": "test_fixture",
+                "source_version": "1.0.0",
+                "collected_at": "2026-11-26T08:01:27.341882+00:00",
+                "content_hash": "sha256:unavailable",
+                "source_uri": null,
+                "parent_ids": []
+              },
+              "status": "recorded",
+              "semantic_type": "aars.any",
+              "subject": "reference",
+              "observed_at": "2026-11-26T08:01:27.341882+00:00",
+              "payload": {
+                "value": 10
+              }
+            },
+            "record_sha256": "ba5d0a2c80e311234ae7dbd04a90383b51e957c9bc0fe61f8fc8ff1bedead779"
+          },
+          {
+            "record": {
+              "id": "outcome.2c773347210d4c2ebe61e3b690d586c6",
+              "type": "outcome",
+              "created_at": "2026-11-26T08:01:27.342629+00:00",
+              "spec_version": "1.0.0",
+              "provenance": {
+                "source_id": "omb-synthetic-fixture",
+                "source_type": "test_fixture",
+                "source_version": "1.0.0",
+                "collected_at": "2026-11-26T08:01:27.342629+00:00",
+                "content_hash": "sha256:unavailable",
+                "source_uri": null,
+                "parent_ids": [
+                  "decision.69ed1e626b1e45f3a15785fce03dcfb2",
+                  "claim.6e1bf7de094d416bb2efaa297bbe5656"
+                ]
+              },
+              "status": "validated",
+              "semantic_type": "aars.any",
+              "decision_ids": [
+                "decision.69ed1e626b1e45f3a15785fce03dcfb2"
+              ],
+              "claim_ids": [
+                "claim.6e1bf7de094d416bb2efaa297bbe5656"
+              ],
+              "measured_at": "2026-11-26T08:01:27.342629+00:00",
+              "measurements": {
+                "value": 12
+              },
+              "classification": "supported"
+            },
+            "record_sha256": "2f140fb238a0f5e2eea9be18b9fa6240fb1dc712cc4808261ef9f9c8db086f9b"
+          },
+          {
+            "record": {
+              "id": "policy.b315600b2c3146c2a692c51daa63f685",
+              "type": "policy",
+              "created_at": "2026-11-26T08:01:27.342857+00:00",
+              "spec_version": "1.0.0",
+              "provenance": {
+                "source_id": "omb-synthetic-fixture",
+                "source_type": "test_fixture",
+                "source_version": "1.0.0",
+                "collected_at": "2026-11-26T08:01:27.342857+00:00",
+                "content_hash": "sha256:unavailable",
+                "source_uri": null,
+                "parent_ids": [
+                  "knowledge.ebe4dd622d6e44cb9c3edf1d202f17ac"
+                ]
+              },
+              "status": "effective",
+              "semantic_type": "aars.any",
+              "knowledge_ids": [
+                "knowledge.ebe4dd622d6e44cb9c3edf1d202f17ac"
+              ],
+              "rule": "Synthetic review",
+              "authority": "reference.governance",
+              "scope": {
+                "domain": "reference"
+              }
+            },
+            "record_sha256": "c4413390c84611425c75324320847530e5222e3fd50876a07e56fa6ff468e972"
+          }
+        ],
+        "object_count": 9,
+        "mode": "SYNTHETIC_ONLY",
+        "execution_authorized": false
+      }
+    }
+  ],
+  "status": "PASS"
+}

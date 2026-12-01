@@ -1,0 +1,41 @@
+{
+  "generated_at_local_time": "2026-11-30T11:50:00+08:00",
+  "repository": "bujjikojinki-Tony/AARS-Platform",
+  "branch": "review/omb-003e-20261127",
+  "remote_head": "63d0a3af85f13171611ab7b2e9575dd0fbe98da5",
+  "publication_status": "BLOCKED_ENVIRONMENT",
+  "blocked_reason": "GitHub MCP connector transport to chatgpt.com/backend-api/ps/mcp is failing; no valid local GitHub token is available.",
+  "new_source_and_test_files": [
+    "omb/src/aars_task_manager/operator_presence.py",
+    "omb/tests/test_operator_presence.py",
+    "omb/tests/test_operator_presence_bridge.py"
+  ],
+  "new_scripts": [
+    "omb/scripts/operator_presence_signer.swift",
+    "omb/scripts/operator_presence_fixture_app.swift",
+    "omb/scripts/run_operator_presence_fixture.command",
+    "omb/scripts/check_operator_presence_bridge.py",
+    "omb/scripts/check_operator_review_statement.swift",
+    "omb/scripts/evidence_ui_fixture.py",
+    "omb/scripts/stage_evidence_ui_config.py",
+    "omb/scripts/build_candidate_20261130.py"
+  ],
+  "new_evidence": [
+    "omb/evidence/003e/OMB_003_FINAL_CLOSEOUT_20261130.md",
+    "omb/evidence/003e/OMB_003_NETWORK_BOUNDARY_20261130.json",
+    "omb/evidence/003e/OMB_003_OPERATOR_ISOLATION_RETEST.md",
+    "omb/evidence/003e/OMB_003_OPERATOR_ISOLATION_REGRESSION.xml",
+    "omb/evidence/003e/OMB_003_OPERATOR_BRIDGE_PROTOCOL_RETEST.md",
+    "omb/evidence/003e/OMB_003_OPERATOR_BRIDGE_PROTOCOL_REGRESSION.xml",
+    "omb/evidence/003e/OMB_003_DESKTOP_PRESENCE_TRIO_PASS.json",
+    "omb/evidence/003e/OMB_003_DESKTOP_DECISIONS_20261130.json",
+    "omb/evidence/003e/OMB_003_DESKTOP_APPROVAL_PASS.json",
+    "omb/evidence/003e/GATE_EVIDENCE_INDEX_20261130.json"
+  ],
+  "updated_design": [
+    "omb/design/omb003a/OPERATOR_PRESENCE_BASELINE.md",
+    "omb/design/omb003a/HUMAN_REVIEW_APPROVAL.md"
+  ],
+  "total_files_not_on_remote": 64,
+  "commit_message_proposed": "Add operator-presence approval and close OMB-003 with BLOCKED freeze"
+}

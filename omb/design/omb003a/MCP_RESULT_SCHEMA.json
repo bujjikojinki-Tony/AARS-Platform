@@ -1095,6 +1095,31 @@
       ],
       "additionalProperties": false
     },
+    "EvidenceSummary": {
+      "type": "object",
+      "properties": {
+        "evidence_set_hash": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "current": {
+          "type": "array",
+          "maxItems": 16,
+          "items": {
+            "type": "object",
+            "properties": {
+              "link_id": {"type": "string", "pattern": "^link\\.[0-9a-f]{32}$"},
+              "snapshot_id": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+              "effective_use_state": {"enum": ["USABLE_FIXTURE", "REVIEW_REQUIRED", "REVOKED"]}
+            },
+            "required": ["link_id", "snapshot_id", "effective_use_state"],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": ["evidence_set_hash", "current"],
+      "additionalProperties": false
+    },
     "TaskView": {
       "type": "object",
       "properties": {
@@ -1130,6 +1155,9 @@
               "type": "null"
             }
           ]
+        },
+        "evidence_summary": {
+          "$ref": "#/$defs/EvidenceSummary"
         }
       },
       "required": [

@@ -1,0 +1,33 @@
+{
+  "original_mac_tests": {
+    "passed": 26,
+    "failed": 0,
+    "evidence": "Earlier fresh run before modifications"
+  },
+  "final_mac_regression": {
+    "passed": 32,
+    "failed": 0,
+    "historical_cases": 26,
+    "added_cases": 6,
+    "evidence": "pytest.xml"
+  },
+  "actual_bot_tool_calls": 13,
+  "actual_magpie_turns": 6,
+  "magpie_model": "grok/grok-4.7",
+  "magpie_verified_by": "Turn-ID joins between actual tool messages and usage ledger, not current model selection",
+  "negative_test": {
+    "direct_official_client": "PASS",
+    "bot": "NOT_EXECUTED_ARGUMENT_SUBSTITUTED",
+    "nonconforming_bot_attempts": 4
+  },
+  "openmausbot_restart": "PASS_USER_RESTART_AND_CHANGED_PID_VERIFIED",
+  "scope": "PASS_ONLY_AARS_TEST",
+  "post_restart_records": {
+    "evidence": 1,
+    "objects": 9,
+    "same_fingerprints": true
+  },
+  "existing_app_functional_health": "PASS_USER_CONFIRMED; restart preserves all 5 Bot IDs",
+  "scope_note": "Synthetic fixture deployment acceptance only; no production execution or real-data authorization",
+  "decision": "BASELINE_FREEZE_PASS"
+}

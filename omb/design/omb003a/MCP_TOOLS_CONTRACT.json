@@ -133,6 +133,10 @@
           "task_id": {
             "type": "string",
             "pattern": "^task\\.[0-9a-f]{32}$"
+          },
+          "include_evidence": {
+            "type": "boolean",
+            "description": "If true, include a bounded summary of linked Evidence fingerprints and use states."
           }
         },
         "required": [

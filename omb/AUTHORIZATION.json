@@ -1,4 +1,16 @@
 {
-  "scope": "Public source/test distribution; no runtime approval or deployment grant",
-  "version": "omb-003e-review"
+  "user_statement": "进一步开发",
+  "interpreted_scope": "OMB-003B Task Manager implementation from delivered OMB-003A design",
+  "interpretation_disclosed_to_user": true,
+  "source_exception_accepted": true,
+  "source_registration_commit": "161d08556c4c7e84fa1489feb0026cd2c6a17200",
+  "phases_not_authorized": [
+    "OMB-003C",
+    "OMB-003D",
+    "OMB-003E full integrated acceptance",
+    "OMB-003F",
+    "OMB-003G"
+  ],
+  "operator_approvals_remain_locked": true,
+  "production_execution_authorized": false
 }

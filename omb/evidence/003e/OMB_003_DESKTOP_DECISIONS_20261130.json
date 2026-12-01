@@ -1,0 +1,31 @@
+{
+  "desktop_approval": "PASS",
+  "desktop_rejection": "PASS",
+  "desktop_system_cancel": "NOT_OBSERVED",
+  "reports": {
+    "approval": {
+      "observed_local_time": "2026-11-30T09:01:42.097474+08:00",
+      "sha256": "235096b3020f4b8d229d7975a363bc87b2d0c1bc77103ec1f71c52094f295251",
+      "result": "APPROVE_RESULT",
+      "task_state": "COMPLETED",
+      "decisions": 1
+    },
+    "rejection": {
+      "observed_local_time": "2026-11-30T09:04:48.590178+08:00",
+      "sha256": "acf02752fb67bb5d7a8c1ad5bd7e28bafe71338893aa1edc5caabdb5216470df",
+      "result": "REJECT_RESULT",
+      "task_state": "REJECTED",
+      "decisions": 1
+    },
+    "third_attempt": {
+      "observed_local_time": "2026-11-30T09:05:11.782928+08:00",
+      "sha256": "235096b3020f4b8d229d7975a363bc87b2d0c1bc77103ec1f71c52094f295251",
+      "result": "APPROVE_RESULT",
+      "task_state": "COMPLETED",
+      "decisions": 1
+    }
+  },
+  "frozen_inputs_verified": 4,
+  "production_bot_isolation": "PENDING",
+  "formal_freeze": "BLOCKED"
+}

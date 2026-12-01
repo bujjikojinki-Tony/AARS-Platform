@@ -1,0 +1,169 @@
+{
+  "package": "OMB-003A Detailed Design",
+  "authority": "DESIGN_ONLY",
+  "decision": "IMPLEMENTATION_HOLD",
+  "self_excluded": true,
+  "time_utc": "2026-11-26T13:36:34.656263+00:00",
+  "files": [
+    {
+      "path": "BASELINE_VERIFICATION.json",
+      "bytes": 5933,
+      "sha256": "a5aaa94617f477d4a44f8c0a996a4f7fb6699db47799fdb7edfd4f396fa6730b"
+    },
+    {
+      "path": "BASELINE_VERIFICATION.md",
+      "bytes": 2332,
+      "sha256": "5bb26a18a9bca0954242000bdaf909bca43ff07f44ae59228747b5076b5b8a9d"
+    },
+    {
+      "path": "BOT_IDENTITY_AUTHORIZATION.md",
+      "bytes": 3044,
+      "sha256": "6e918972d40a98d0b3da2225035fa34cfd54b0abf764907a3b070291518ba15b"
+    },
+    {
+      "path": "COMPONENT_AND_PHASE_ALLOCATION.md",
+      "bytes": 2536,
+      "sha256": "d20662fb71232657de42374b224f9286e7cbb575d73c9fb4c2d002e4bd14c172"
+    },
+    {
+      "path": "DELIVERY_QA.json",
+      "bytes": 940,
+      "sha256": "7d9d82960de3f6b20e35f9562a6b08566c260e3d4512353bc290ee8810241238"
+    },
+    {
+      "path": "DEPLOYMENT_ROLLBACK_AND_MAC_GATE.md",
+      "bytes": 2766,
+      "sha256": "8c367b01f76f689245068b4a361af84110c412fe55e2b00e6b9f21fd45d7f841"
+    },
+    {
+      "path": "DESIGN_REVIEW.md",
+      "bytes": 2582,
+      "sha256": "8257ff01c0ded6291c195cb59ac3e6a3536b28531b0536c0675b841acbc332ed"
+    },
+    {
+      "path": "DESIGN_VALIDATION_REPORT.md",
+      "bytes": 934,
+      "sha256": "eb707c500e7b6619a3c2b42155db617818f137a19bad40b1e365eba5dd5cd232"
+    },
+    {
+      "path": "DESIGN_VALIDATION_RESULTS.json",
+      "bytes": 4056,
+      "sha256": "4f52e58bba156ce76bba31fa7c04afd110cf8d3c9b683f5f611c06096e723a00"
+    },
+    {
+      "path": "HISTORICAL_REGRESSION.xml",
+      "bytes": 4199,
+      "sha256": "618c9e350c442296ba14f7d1d9664a4a60205a7bfbbb16637ebc652dc132c2ae"
+    },
+    {
+      "path": "HUMAN_REVIEW_APPROVAL.md",
+      "bytes": 6326,
+      "sha256": "d52e69b92478ce563edb8e8e9ec29634a389e47e909b816013adfbd4346b5109"
+    },
+    {
+      "path": "LOCAL_RUNTIME_READONLY_EVIDENCE.json",
+      "bytes": 895,
+      "sha256": "38f991490c4ac1bc210a83adee854d7f6ff36680bfe4e0889962d8984f110646"
+    },
+    {
+      "path": "MCP_INTERFACE_CONTRACT.md",
+      "bytes": 6151,
+      "sha256": "92d85167f69f25e5b81b3dfd1644e3e397b5271c081ee99e90b1009fdaca3cd6"
+    },
+    {
+      "path": "MCP_RESULT_SCHEMA.json",
+      "bytes": 33588,
+      "sha256": "ea7c388e424033dabfb28231c7548ad30e608da6b44f512c35ac638fe2e3fd94"
+    },
+    {
+      "path": "MCP_TOOLS_CONTRACT.json",
+      "bytes": 14614,
+      "sha256": "1fde0bfe8ad0cd5af7ea37e2c02b6bc436f98eb9faf05d3d92da5c4af89040ba"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2383,
+      "sha256": "5cfce6b4e1a839c1041fd4d26dc10d2beae35334100d192498830eee12c2c57e"
+    },
+    {
+      "path": "REGRESSION_REPORT.md",
+      "bytes": 1221,
+      "sha256": "e6ae11906d7783a4775f280a4ef321a79a8895a09cff021c5a090fd23dcbc19e"
+    },
+    {
+      "path": "REQUIREMENTS_TRACEABILITY.json",
+      "bytes": 4001,
+      "sha256": "99db181b3e6f0cf5b1d522ea2860c872239decc9eb98414ef6ff89b4ad3b3ae1"
+    },
+    {
+      "path": "REQUIREMENTS_TRACEABILITY.md",
+      "bytes": 2220,
+      "sha256": "f80443eb71c0a764fe1d8a0df89ea91e707d86119d3ac9cab3694e914f56556d"
+    },
+    {
+      "path": "REVIEW_DECISION.json",
+      "bytes": 1069,
+      "sha256": "da1585a6fc32b7ad734eb15a6a242abab0710096454c63d20e5c52de1b9063ac"
+    },
+    {
+      "path": "REVIEW_DECISION.md",
+      "bytes": 1456,
+      "sha256": "8a27e36e9992d1d9ba250bbae242c0989df2dabc460f212481436da8dc0a6164"
+    },
+    {
+      "path": "RUNTIME_COMPATIBILITY.md",
+      "bytes": 2364,
+      "sha256": "71a3a5c2bb9545513eb472f9c9f6260e7565cf169b1da3192c814e974f86802d"
+    },
+    {
+      "path": "RUNTIME_COMPATIBILITY_EVIDENCE.json",
+      "bytes": 484,
+      "sha256": "532f256133d6f1f1e08670409217b3c1fbd9f8d22e5661cb9970d807e6b14e35"
+    },
+    {
+      "path": "SOURCES_AND_ASSUMPTIONS.md",
+      "bytes": 2138,
+      "sha256": "2b2cdce8b83751b17d8ce12b54cf6a436191f137ed27d8981a3f6ac71970680d"
+    },
+    {
+      "path": "SQLITE_DATABASE_DESIGN.md",
+      "bytes": 12516,
+      "sha256": "58b4274c735e7a6026650cf6d91ecd6cbb82cfeabc65c2884fa23146b82d7578"
+    },
+    {
+      "path": "STATE_TRANSITIONS.json",
+      "bytes": 5233,
+      "sha256": "4ed7bb3e6ac670a09a3fdd87eb6ac85aaecd8a6a6e4cbfadd8de3ed9a69e579a"
+    },
+    {
+      "path": "TASK_EVIDENCE_LINKAGE.md",
+      "bytes": 4181,
+      "sha256": "434c162de9bd432adfe8dac6d481c8b9bfb7f2126dfbc80e3d0bdd69a9336b7d"
+    },
+    {
+      "path": "TASK_MANAGER_METAMODEL.md",
+      "bytes": 6918,
+      "sha256": "b1dc0ae3505a7aba20958df762909979b8efb03b8bec0ff571a72e41c61b8aa7"
+    },
+    {
+      "path": "TASK_MANAGER_SCHEMA.json",
+      "bytes": 27421,
+      "sha256": "cd2710e63e33b4a4ae3bb666bb433bb00a823e12667310948ac206fc835b4854"
+    },
+    {
+      "path": "TASK_STATE_MACHINE.md",
+      "bytes": 3902,
+      "sha256": "1e20d99a0f642f47d202812905a2f2b7c940e258a5b7ef80779e32aee26bd588"
+    },
+    {
+      "path": "TEST_MATRIX.json",
+      "bytes": 30827,
+      "sha256": "c286ca1666a4abe350c40c072fe2cb124c9fd42b888c59ba947c3493eb3faeda"
+    },
+    {
+      "path": "TEST_MATRIX.md",
+      "bytes": 12048,
+      "sha256": "fffe5d42986f43d65fea19333f26cbf55c59c62407555de100ced828b649324a"
+    }
+  ]
+}

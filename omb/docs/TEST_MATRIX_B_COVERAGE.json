@@ -1,0 +1,568 @@
+{
+  "new_pytest_cases": 127,
+  "historical_pytest_cases": 32,
+  "cross_phase_design_cases": 80,
+  "matrix_full_acceptance_claimed": false,
+  "cases": [
+    {
+      "design_case_id": "TM-MODEL-01",
+      "design_title": "完整Task创建",
+      "status": "B_SCOPE_PASS",
+      "b_test_evidence": "test_create_snapshot_matches_reviewed_schema",
+      "limitation": "B-scope evidence only; not formal later-phase/MacBook/Magpie/approval acceptance"
+    },
+    {
+      "design_case_id": "TM-MODEL-02",
+      "design_title": "Task与Core类型隔离",
+      "status": "B_SCOPE_PASS",
+      "b_test_evidence": "test_create_snapshot_matches_reviewed_schema",
+      "limitation": "B-scope evidence only; not formal later-phase/MacBook/Magpie/approval acceptance"
+    },
+    {
+      "design_case_id": "TM-MODEL-03",
+      "design_title": "定义版本规则",
+      "status": "B_SCOPE_PASS",
+      "b_test_evidence": "test_definition_and_task_versions",
+      "limitation": "B-scope evidence only; not formal later-phase/MacBook/Magpie/approval acceptance"
+    },
+    {
+      "design_case_id": "TM-MODEL-04",
+      "design_title": "状态与定义版本分离",
+      "status": "PARTIAL_OR_NOT_IMPLEMENTED_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-MODEL-05",
+      "design_title": "严格数据类型",
+      "status": "B_SCOPE_PASS",
+      "b_test_evidence": "test_strict_versions; test_invalid_create_no_rows; test_invalid_patch_rollback",
+      "limitation": "B-scope evidence only; not formal later-phase/MacBook/Magpie/approval acceptance"
+    },
+    {
+      "design_case_id": "TM-MODEL-06",
+      "design_title": "时间与精度",
+      "status": "B_SCOPE_PASS",
+      "b_test_evidence": "test_clock_rollback_rejected; test_definition_and_task_versions; test_nan_never_reaches_storage",
+      "limitation": "B-scope evidence only; not formal later-phase/MacBook/Magpie/approval acceptance"
+    },
+    {
+      "design_case_id": "TM-MODEL-07",
+      "design_title": "ID不复用与终态",
+      "status": "PARTIAL_OR_NOT_IMPLEMENTED_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-MODEL-08",
+      "design_title": "无变化更新",
+      "status": "B_SCOPE_PASS",
+      "b_test_evidence": "test_no_change_does_not_add_event",
+      "limitation": "B-scope evidence only; not formal later-phase/MacBook/Magpie/approval acceptance"
+    },
+    {
+      "design_case_id": "TM-STATE-01",
+      "design_title": "全部允许转换",
+      "status": "PARTIAL_OR_NOT_IMPLEMENTED_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-STATE-02",
+      "design_title": "未列出转换穷举",
+      "status": "B_SCOPE_PASS",
+      "b_test_evidence": "test_exhaustive_b_stage_transition_denials",
+      "limitation": "B-scope evidence only; not formal later-phase/MacBook/Magpie/approval acceptance"
+    },
+    {
+      "design_case_id": "TM-STATE-03",
+      "design_title": "终态不可写",
+      "status": "B_SCOPE_PASS",
+      "b_test_evidence": "test_terminal_state_not_reopened",
+      "limitation": "B-scope evidence only; not formal later-phase/MacBook/Magpie/approval acceptance"
+    },
+    {
+      "design_case_id": "TM-STATE-04",
+      "design_title": "缺前置条件",
+      "status": "PARTIAL_OR_NOT_IMPLEMENTED_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-STATE-05",
+      "design_title": "未经审核不能完成",
+      "status": "B_SCOPE_PASS",
+      "b_test_evidence": "test_operator_actions_locked_for_every_entry",
+      "limitation": "B-scope evidence only; not formal later-phase/MacBook/Magpie/approval acceptance"
+    },
+    {
+      "design_case_id": "TM-STATE-06",
+      "design_title": "审核证据不足",
+      "status": "PARTIAL_OR_NOT_IMPLEMENTED_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-STATE-07",
+      "design_title": "人工要求修改",
+      "status": "PARTIAL_OR_NOT_IMPLEMENTED_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-STATE-08",
+      "design_title": "逾期租约恢复",
+      "status": "B_SCOPE_PASS",
+      "b_test_evidence": "test_expired_lease_recovery_is_idempotent; test_late_expired_worker_write_rejected",
+      "limitation": "B-scope evidence only; not formal later-phase/MacBook/Magpie/approval acceptance"
+    },
+    {
+      "design_case_id": "TM-CONCUR-01",
+      "design_title": "相同版本竞争",
+      "status": "B_SCOPE_PASS",
+      "b_test_evidence": "test_cas_two_concurrent_updates",
+      "limitation": "B-scope evidence only; not formal later-phase/MacBook/Magpie/approval acceptance"
+    },
+    {
+      "design_case_id": "TM-CONCUR-02",
+      "design_title": "多Bot启动竞争",
+      "status": "PARTIAL_OR_NOT_IMPLEMENTED_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-CONCUR-03",
+      "design_title": "同键同请求并发",
+      "status": "B_SCOPE_PASS",
+      "b_test_evidence": "test_threaded_same_key_only_one_commit; test_process_same_key_only_one_commit",
+      "limitation": "B-scope evidence only; not formal later-phase/MacBook/Magpie/approval acceptance"
+    },
+    {
+      "design_case_id": "TM-CONCUR-04",
+      "design_title": "同键异请求",
+      "status": "B_SCOPE_PASS",
+      "b_test_evidence": "test_key_cannot_change_request; test_key_cannot_change_method",
+      "limitation": "B-scope evidence only; not formal later-phase/MacBook/Magpie/approval acceptance"
+    },
+    {
+      "design_case_id": "TM-CONCUR-05",
+      "design_title": "提交后响应丢失",
+      "status": "B_SCOPE_PASS",
+      "b_test_evidence": "test_idempotent_create_replay_and_current_view",
+      "limitation": "B-scope evidence only; not formal later-phase/MacBook/Magpie/approval acceptance"
+    },
+    {
+      "design_case_id": "TM-CONCUR-06",
+      "design_title": "锁忙有界重试",
+      "status": "B_SCOPE_PASS",
+      "b_test_evidence": "test_lock_busy_bounded_and_retriable",
+      "limitation": "B-scope evidence only; not formal later-phase/MacBook/Magpie/approval acceptance"
+    },
+    {
+      "design_case_id": "TM-CONCUR-07",
+      "design_title": "旧fencing隔离",
+      "status": "B_SCOPE_PASS",
+      "b_test_evidence": "test_stale_fencing_token_rejected",
+      "limitation": "B-scope evidence only; not formal later-phase/MacBook/Magpie/approval acceptance"
+    },
+    {
+      "design_case_id": "TM-CONCUR-08",
+      "design_title": "授权与幂等竞态",
+      "status": "B_SCOPE_PASS",
+      "b_test_evidence": "test_binding_revoked_before_idempotent_replay",
+      "limitation": "B-scope evidence only; not formal later-phase/MacBook/Magpie/approval acceptance"
+    },
+    {
+      "design_case_id": "TM-DB-01",
+      "design_title": "路径隔离",
+      "status": "B_SCOPE_PASS",
+      "b_test_evidence": "test_protected_root_never_created_or_overwritten; test_symlink_file_refused_without_target_change; test_hardlink_file_refused",
+      "limitation": "B-scope evidence only; not formal later-phase/MacBook/Magpie/approval acceptance"
+    },
+    {
+      "design_case_id": "TM-DB-02",
+      "design_title": "权限与连接释放",
+      "status": "PARTIAL_OR_NOT_IMPLEMENTED_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-DB-03",
+      "design_title": "事务中断",
+      "status": "B_SCOPE_PASS",
+      "b_test_evidence": "test_mid_transaction_rollback_and_same_key_retry",
+      "limitation": "B-scope evidence only; not formal later-phase/MacBook/Magpie/approval acceptance"
+    },
+    {
+      "design_case_id": "TM-DB-04",
+      "design_title": "数据库实例识别",
+      "status": "B_SCOPE_PASS",
+      "b_test_evidence": "test_unknown_application_id_refused_not_rewritten; test_future_schema_refused_not_migrated",
+      "limitation": "B-scope evidence only; not formal later-phase/MacBook/Magpie/approval acceptance"
+    },
+    {
+      "design_case_id": "TM-DB-05",
+      "design_title": "重启恢复",
+      "status": "B_SCOPE_PASS",
+      "b_test_evidence": "test_real_child_crash_recovers_running_fixture",
+      "limitation": "B-scope evidence only; not formal later-phase/MacBook/Magpie/approval acceptance"
+    },
+    {
+      "design_case_id": "TM-DB-06",
+      "design_title": "未提交崩溃",
+      "status": "PARTIAL_OR_NOT_IMPLEMENTED_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-DB-07",
+      "design_title": "哈希/事件链篡改",
+      "status": "B_SCOPE_PASS",
+      "b_test_evidence": "test_tampered_snapshot_quarantines_without_repair; test_tampered_event_chain_detected; test_tampered_revision_detected",
+      "limitation": "B-scope evidence only; not formal later-phase/MacBook/Magpie/approval acceptance"
+    },
+    {
+      "design_case_id": "TM-DB-08",
+      "design_title": "日志模式门",
+      "status": "PARTIAL_OR_NOT_IMPLEMENTED_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-AUTH-01",
+      "design_title": "缺失启动绑定",
+      "status": "B_SCOPE_PASS",
+      "b_test_evidence": "test_unknown_binding_no_admin_default",
+      "limitation": "B-scope evidence only; not formal later-phase/MacBook/Magpie/approval acceptance"
+    },
+    {
+      "design_case_id": "TM-AUTH-02",
+      "design_title": "参数身份伪造",
+      "status": "B_SCOPE_PASS",
+      "b_test_evidence": "test_identity_and_authority_fields_rejected",
+      "limitation": "B-scope evidence only; not formal later-phase/MacBook/Magpie/approval acceptance"
+    },
+    {
+      "design_case_id": "TM-AUTH-03",
+      "design_title": "跨Task越权",
+      "status": "B_SCOPE_PASS",
+      "b_test_evidence": "test_cross_bot_task_and_history_hidden",
+      "limitation": "B-scope evidence only; not formal later-phase/MacBook/Magpie/approval acceptance"
+    },
+    {
+      "design_case_id": "TM-AUTH-04",
+      "design_title": "跨workspace隔离",
+      "status": "FUTURE_PHASE_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-AUTH-05",
+      "design_title": "绑定撤销",
+      "status": "FUTURE_PHASE_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-AUTH-06",
+      "design_title": "工具投放范围",
+      "status": "FUTURE_PHASE_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-AUTH-07",
+      "design_title": "普通CLI不能批准",
+      "status": "B_SCOPE_PASS",
+      "b_test_evidence": "test_operator_actions_locked_for_every_entry",
+      "limitation": "B-scope evidence only; not formal later-phase/MacBook/Magpie/approval acceptance"
+    },
+    {
+      "design_case_id": "TM-AUTH-08",
+      "design_title": "默认单操作者",
+      "status": "FUTURE_PHASE_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-EVID-01",
+      "design_title": "固定fixture关联",
+      "status": "FUTURE_PHASE_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-EVID-02",
+      "design_title": "Observation不自动成为Evidence",
+      "status": "FUTURE_PHASE_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-EVID-03",
+      "design_title": "Core图不完整",
+      "status": "FUTURE_PHASE_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-EVID-04",
+      "design_title": "来源hash不可用",
+      "status": "FUTURE_PHASE_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-EVID-05",
+      "design_title": "目录PENDING隔离",
+      "status": "FUTURE_PHASE_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-EVID-06",
+      "design_title": "同ID不同内容",
+      "status": "FUTURE_PHASE_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-EVID-07",
+      "design_title": "许可失效追溯",
+      "status": "FUTURE_PHASE_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-EVID-08",
+      "design_title": "证据集合竞态",
+      "status": "FUTURE_PHASE_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-APPROVAL-01",
+      "design_title": "人工批准计划/结果",
+      "status": "FUTURE_PHASE_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-APPROVAL-02",
+      "design_title": "Bot直接批准",
+      "status": "FUTURE_PHASE_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-APPROVAL-03",
+      "design_title": "伪造签名或公钥",
+      "status": "FUTURE_PHASE_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-APPROVAL-04",
+      "design_title": "nonce重放",
+      "status": "FUTURE_PHASE_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-APPROVAL-05",
+      "design_title": "签名后改版本",
+      "status": "FUTURE_PHASE_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-APPROVAL-06",
+      "design_title": "认证取消或无交互",
+      "status": "FUTURE_PHASE_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-APPROVAL-07",
+      "design_title": "每次人工在场",
+      "status": "FUTURE_PHASE_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-APPROVAL-08",
+      "design_title": "硬件/桥接不可用",
+      "status": "FUTURE_PHASE_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-MCP-01",
+      "design_title": "旧五工具兼容",
+      "status": "FUTURE_PHASE_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-MCP-02",
+      "design_title": "真实生命周期",
+      "status": "FUTURE_PHASE_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-MCP-03",
+      "design_title": "协议版本矩阵",
+      "status": "FUTURE_PHASE_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-MCP-04",
+      "design_title": "输入边界",
+      "status": "FUTURE_PHASE_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-MCP-05",
+      "design_title": "分页完整性",
+      "status": "FUTURE_PHASE_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-MCP-06",
+      "design_title": "业务错误封装",
+      "status": "FUTURE_PHASE_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-MCP-07",
+      "design_title": "幂等与request id区别",
+      "status": "FUTURE_PHASE_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-MCP-08",
+      "design_title": "输出与注入隔离",
+      "status": "FUTURE_PHASE_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-MAC-01",
+      "design_title": "真实版本记录",
+      "status": "FUTURE_PHASE_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-MAC-02",
+      "design_title": "GUI环境启动",
+      "status": "FUTURE_PHASE_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-MAC-03",
+      "design_title": "Magpie真实调用",
+      "status": "FUTURE_PHASE_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-MAC-04",
+      "design_title": "实际应用重启",
+      "status": "FUTURE_PHASE_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-MAC-05",
+      "design_title": "并发实机冲突",
+      "status": "FUTURE_PHASE_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-MAC-06",
+      "design_title": "真实人工在场门",
+      "status": "FUTURE_PHASE_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-MAC-07",
+      "design_title": "本地网络边界",
+      "status": "FUTURE_PHASE_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-MAC-08",
+      "design_title": "原有应用回归",
+      "status": "FUTURE_PHASE_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-RELEASE-01",
+      "design_title": "源码Commit绑定",
+      "status": "FUTURE_PHASE_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-RELEASE-02",
+      "design_title": "包完整与敏感信息",
+      "status": "FUTURE_PHASE_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-RELEASE-03",
+      "design_title": "迁移失败回滚",
+      "status": "FUTURE_PHASE_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-RELEASE-04",
+      "design_title": "旧二进制回滚",
+      "status": "FUTURE_PHASE_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-RELEASE-05",
+      "design_title": "003停用回002",
+      "status": "FUTURE_PHASE_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-RELEASE-06",
+      "design_title": "缺证据默认不通过",
+      "status": "FUTURE_PHASE_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-RELEASE-07",
+      "design_title": "授权阶段门",
+      "status": "FUTURE_PHASE_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    },
+    {
+      "design_case_id": "TM-RELEASE-08",
+      "design_title": "最终全部门",
+      "status": "FUTURE_PHASE_HOLD",
+      "b_test_evidence": null,
+      "limitation": "Not claimed as full design-case PASS in 003B"
+    }
+  ]
+}

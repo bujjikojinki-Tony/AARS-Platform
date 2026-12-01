@@ -1,0 +1,18 @@
+{
+  "desktop_approval": "PASS",
+  "desktop_rejection": "PASS",
+  "desktop_system_cancel": "PASS",
+  "cancel_report": {
+    "scope": "DISPOSABLE_SYNTHETIC_REVIEW",
+    "result": "SYSTEM_CANCELLED",
+    "task_state": "REVIEW_PENDING",
+    "decisions": 0,
+    "production_enrollment": "NOT_RUN"
+  },
+  "cancel_report_sha256": "459b497e5fb88271c0898206ea81ee142e30544c9793a12eb29b585c555d3ae0",
+  "observed_local_time": "2026-11-30T09:12:37.404611+08:00",
+  "approval_and_rejection_record_sha256": "f320ebe5946febb0a9ca2550410a45139dca678f629b4045877f592936edc943",
+  "frozen_inputs_verified": 4,
+  "production_bot_isolation": "PENDING",
+  "formal_freeze": "BLOCKED"
+}

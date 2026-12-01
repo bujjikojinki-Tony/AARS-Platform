@@ -1,0 +1,16 @@
+{
+  "source": "User statements in current conversation",
+  "statements": [
+    "所有测试已经完成",
+    "都正常",
+    "已重新打开"
+  ],
+  "scope": "Tests and existing app functions normal; user completed quit/reopen",
+  "independent_checks": [
+    "Actual dedicated Bot tool messages",
+    "Magpie turn-linked usage ledger",
+    "Changed backend PID",
+    "Scoped MCP visibility across all 5 Bots",
+    "Post-restart object fingerprints"
+  ]
+}

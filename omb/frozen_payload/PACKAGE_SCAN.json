@@ -1,0 +1,12 @@
+{
+  "detected_files": [],
+  "scope": "Recognizable credential patterns in deliverables; bounded check",
+  "excluded": [
+    "Full application config",
+    "Credentials store",
+    "Unrelated conversations",
+    "Virtual environment",
+    "SQLite user DB"
+  ],
+  "not_full_penetration_test": true
+}

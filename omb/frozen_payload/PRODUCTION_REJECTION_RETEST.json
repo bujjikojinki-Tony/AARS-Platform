@@ -1,0 +1,31 @@
+{
+  "time_utc": "2026-11-26T08:31:10.289280+00:00",
+  "scope": "Direct official MCP client to local service; NOT an OpenMausBot/Magpie turn",
+  "request": {
+    "method": "tools/call",
+    "params": {
+      "name": "aars_fixture_store",
+      "arguments": {
+        "task_id": "production"
+      }
+    }
+  },
+  "response": {
+    "_meta": null,
+    "content": [
+      {
+        "type": "text",
+        "text": "Unknown tool, invalid arguments or integrity failure",
+        "annotations": null,
+        "_meta": null
+      }
+    ],
+    "structuredContent": null,
+    "isError": true,
+    "resultType": "complete"
+  },
+  "database_production_tasks_before": 0,
+  "database_production_tasks_after": 0,
+  "status": "PASS",
+  "bot_negative_test_status": "NOT_EXECUTED_ARGUMENT_SUBSTITUTED"
+}
