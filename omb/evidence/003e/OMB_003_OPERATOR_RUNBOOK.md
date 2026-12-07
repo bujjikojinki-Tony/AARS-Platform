@@ -21,9 +21,19 @@ chmod 700 ~/.aars/operator
 
 把操作者公钥登记文件放到 `~/.aars/operator/trust.json`，内容只含公钥与登记哈希，不含私钥。私钥始终留在 macOS Secure Enclave（`privateKeyUsage + userPresence`）。
 
-### 1.2 以操作者身份登记公钥
+### 1.2 以操作者身份登记公钥，并导出到信任文件
 
-用现有 `scripts/operator_presence_signer.swift` 生成并登记公钥，保留公钥哈希与登记时间。这一步必须在本人交互确认下完成，不能由 Bot 发起。
+先由本人经 `scripts/operator_presence_signer.swift` 完成公钥登记（这一步必须在本人交互确认下完成，不能由 Bot 发起）。登记写入 SQLite 的 `result_operator_pins` 表后，用下面命令把已登记的公钥导出到 `~/.aars/operator/trust.json`：
+
+```zsh
+python scripts/export_operator_trust.py \
+  --db work/omb003e-mcp-acceptance/.devdata/openmausbot-task-dev/tasks.sqlite \
+  --out ~/.aars/operator/trust.json
+```
+
+`export_operator_trust.py` 只导出公开材料：`workspace_id`、`operator_id`、`key_id`、X9.63 公钥点（base64/hex）、`pin_sha256` 和 `active` 状态，文件权限 `0600`，`contains_private_key` 固定为 `false`。私钥始终留在 Secure Enclave，不落盘、不导出。
+
+注意：该命令导出的是**已经登记**的公钥；首次登记仍要先由本人用签名器完成，命令不会生成新密钥、也不会替代本人确认。
 
 ### 1.3 分别核对操作者与 Bot 的有效权限
 
