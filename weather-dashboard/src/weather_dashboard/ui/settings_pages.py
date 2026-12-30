@@ -276,7 +276,7 @@ def render_system_settings_page() -> None:
     query = filters[0].text_input("Search services", placeholder="Service, component, version...", key="settings_system_query")
     status_filter = filters[1].selectbox("Status", ["All", *_unique(services, "status")], key="settings_system_status")
     component_filter = filters[2].selectbox("Component", ["All", *_unique(services, "component")], key="settings_system_component")
-    if filters[3].button("Run Diagnostics", key="settings_system_run_diagnostics", use_container_width=True):
+    if filters[3].button("Run Diagnostics", key="settings_system_run_diagnostics", width="stretch"):
         _write_settings_audit("run_diagnostics", page="system", detail={"status": system["overall_status"]})
         st.session_state["settings_last_diagnostics"] = datetime.now(timezone.utc).isoformat()
         st.toast("Diagnostics request recorded.")
@@ -507,10 +507,10 @@ def _render_top_actions(actions: list[tuple[str, str]], *, payload: Any, export_
                 file_name=export_name,
                 mime="application/json",
                 key=key,
-                use_container_width=True,
+                width="stretch",
             )
             continue
-        if cols[idx].button(label, key=key, use_container_width=True):
+        if cols[idx].button(label, key=key, width="stretch"):
             action = _key(label).lower()
             result_title = f"{label} completed" if label.startswith("+") else f"{label} queued"
             result_message = f"{label} request recorded."
@@ -914,7 +914,7 @@ def _render_alert_rule_editor(rule: dict[str, Any] | None) -> None:
         key=f"settings_rule_actions_edit_{_key(rule_id)}",
     )
     cols = st.columns(2, gap="small")
-    if cols[0].button("Save Rule Changes", key=f"settings_rule_save_{_key(rule_id)}", use_container_width=True):
+    if cols[0].button("Save Rule Changes", key=f"settings_rule_save_{_key(rule_id)}", width="stretch"):
         _store_record_override(
             state_key="settings_alert_rule_overrides",
             record_id=rule_id,
@@ -924,7 +924,7 @@ def _render_alert_rule_editor(rule: dict[str, Any] | None) -> None:
         _write_settings_audit("update_rule_config", page="alerts_rules", detail={"rule_id": rule_id, "fields": ["status", "severity", "throttle", "actions"]})
         _set_settings_result("alerts_rules", title="Rule updated", message=f"{rule.get('rule_name', rule_id)} local overrides saved.", tone="good")
         st.rerun()
-    if cols[1].button("Reset Rule Overrides", key=f"settings_rule_reset_{_key(rule_id)}", use_container_width=True):
+    if cols[1].button("Reset Rule Overrides", key=f"settings_rule_reset_{_key(rule_id)}", width="stretch"):
         _clear_record_override(state_key="settings_alert_rule_overrides", record_id=rule_id)
         st.session_state.setdefault("settings_alert_rule_status", {}).pop(rule_id, None)
         _write_settings_audit("reset_rule_override", page="alerts_rules", detail={"rule_id": rule_id})
@@ -962,7 +962,7 @@ def _render_source_editor(source: dict[str, Any] | None) -> None:
         key=f"settings_source_freshness_edit_{_key(source_id)}",
     )
     cols = st.columns(2, gap="small")
-    if cols[0].button("Save Source Changes", key=f"settings_source_save_{_key(source_id)}", use_container_width=True):
+    if cols[0].button("Save Source Changes", key=f"settings_source_save_{_key(source_id)}", width="stretch"):
         _store_record_override(
             state_key="settings_source_overrides",
             record_id=source_id,
@@ -972,7 +972,7 @@ def _render_source_editor(source: dict[str, Any] | None) -> None:
         _write_settings_audit("update_source_config", page="data_sources", detail={"source_id": source_id, "fields": ["status", "priority_level", "freshness_minutes"]})
         _set_settings_result("data_sources", title="Source updated", message=f"{source.get('source_name', source_id)} local overrides saved.", tone="good")
         st.rerun()
-    if cols[1].button("Reset Source Overrides", key=f"settings_source_reset_{_key(source_id)}", use_container_width=True):
+    if cols[1].button("Reset Source Overrides", key=f"settings_source_reset_{_key(source_id)}", width="stretch"):
         _clear_record_override(state_key="settings_source_overrides", record_id=source_id)
         st.session_state.setdefault("settings_source_status_overrides", {}).pop(source_id, None)
         _write_settings_audit("reset_source_override", page="data_sources", detail={"source_id": source_id})
@@ -1005,7 +1005,7 @@ def _render_service_editor(service: dict[str, Any] | None) -> None:
         key=f"settings_service_component_edit_{_key(service_id)}",
     )
     cols = st.columns(2, gap="small")
-    if cols[0].button("Save Service Changes", key=f"settings_service_save_{_key(service_id)}", use_container_width=True):
+    if cols[0].button("Save Service Changes", key=f"settings_service_save_{_key(service_id)}", width="stretch"):
         _store_record_override(
             state_key="settings_service_overrides",
             record_id=service_id,
@@ -1015,7 +1015,7 @@ def _render_service_editor(service: dict[str, Any] | None) -> None:
         _write_settings_audit("update_service_config", page="system", detail={"service_id": service_id, "fields": ["status", "version", "component"]})
         _set_settings_result("system", title="Service updated", message=f"{service.get('service_name', service_id)} local overrides saved.", tone="good")
         st.rerun()
-    if cols[1].button("Reset Service Overrides", key=f"settings_service_reset_{_key(service_id)}", use_container_width=True):
+    if cols[1].button("Reset Service Overrides", key=f"settings_service_reset_{_key(service_id)}", width="stretch"):
         _clear_record_override(state_key="settings_service_overrides", record_id=service_id)
         st.session_state.setdefault("settings_service_status_overrides", {}).pop(service_id, None)
         _write_settings_audit("reset_service_override", page="system", detail={"service_id": service_id})
@@ -1039,7 +1039,7 @@ def _render_notification_channel_editor(channel: dict[str, Any] | None) -> None:
     scope = st.text_input("Scope", value=str(channel.get("scope") or "All severities"), key=f"settings_channel_scope_{_key(channel_id)}")
     latency = st.text_input("Latency", value=str(channel.get("latency") or "<1s"), key=f"settings_channel_latency_{_key(channel_id)}")
     cols = st.columns(2, gap="small")
-    if cols[0].button("Save Channel", key=f"settings_channel_save_{_key(channel_id)}", use_container_width=True):
+    if cols[0].button("Save Channel", key=f"settings_channel_save_{_key(channel_id)}", width="stretch"):
         _store_record_override(
             state_key="settings_notification_channel_overrides",
             record_id=channel_id,
@@ -1048,7 +1048,7 @@ def _render_notification_channel_editor(channel: dict[str, Any] | None) -> None:
         _write_settings_audit("update_notification_channel", page="alerts_rules", detail={"channel": channel_id, "fields": ["status", "scope", "latency"]})
         _set_settings_result("alerts_rules", title="Channel updated", message=f"{channel_id} local overrides saved.", tone="good")
         st.rerun()
-    if cols[1].button("Reset Channel", key=f"settings_channel_reset_{_key(channel_id)}", use_container_width=True):
+    if cols[1].button("Reset Channel", key=f"settings_channel_reset_{_key(channel_id)}", width="stretch"):
         _clear_record_override(state_key="settings_notification_channel_overrides", record_id=channel_id)
         _write_settings_audit("reset_notification_channel", page="alerts_rules", detail={"channel": channel_id})
         _set_settings_result("alerts_rules", title="Channel reset", message=f"{channel_id} reverted to base routing values.", tone="info")
@@ -1066,7 +1066,7 @@ def _render_measurement_mapping_editor(mapping: dict[str, Any] | None) -> None:
     rounding = st.text_input("Rounding", value=str(mapping.get("rounding") or ""), key=f"settings_mapping_rounding_{_key(mapping_id)}")
     policy = st.text_input("Policy Ref", value=str(mapping.get("policy") or ""), key=f"settings_mapping_policy_{_key(mapping_id)}")
     cols = st.columns(2, gap="small")
-    if cols[0].button("Save Mapping", key=f"settings_mapping_save_{_key(mapping_id)}", use_container_width=True):
+    if cols[0].button("Save Mapping", key=f"settings_mapping_save_{_key(mapping_id)}", width="stretch"):
         _store_record_override(
             state_key="settings_measurement_mapping_overrides",
             record_id=mapping_id,
@@ -1075,7 +1075,7 @@ def _render_measurement_mapping_editor(mapping: dict[str, Any] | None) -> None:
         _write_settings_audit("update_measurement_mapping", page="data_sources", detail={"variable": mapping_id, "fields": ["canonical", "rounding", "policy"]})
         _set_settings_result("data_sources", title="Mapping updated", message=f"{mapping_id} local mapping overrides saved.", tone="good")
         st.rerun()
-    if cols[1].button("Reset Mapping", key=f"settings_mapping_reset_{_key(mapping_id)}", use_container_width=True):
+    if cols[1].button("Reset Mapping", key=f"settings_mapping_reset_{_key(mapping_id)}", width="stretch"):
         _clear_record_override(state_key="settings_measurement_mapping_overrides", record_id=mapping_id)
         _write_settings_audit("reset_measurement_mapping", page="data_sources", detail={"variable": mapping_id})
         _set_settings_result("data_sources", title="Mapping reset", message=f"{mapping_id} reverted to base policy mapping.", tone="info")
@@ -1102,7 +1102,7 @@ def _render_user_access_editor(user: dict[str, Any] | None) -> None:
         key=f"settings_user_status_{_key(user_id)}",
     )
     cols = st.columns(2, gap="small")
-    if cols[0].button("Save User", key=f"settings_user_save_{_key(user_id)}", use_container_width=True):
+    if cols[0].button("Save User", key=f"settings_user_save_{_key(user_id)}", width="stretch"):
         _store_record_override(
             state_key="settings_user_access_overrides",
             record_id=user_id,
@@ -1111,7 +1111,7 @@ def _render_user_access_editor(user: dict[str, Any] | None) -> None:
         _write_settings_audit("update_user_access", page="system", detail={"user": user_id, "fields": ["role", "status"]})
         _set_settings_result("system", title="User updated", message=f"{user_id} local access overrides saved.", tone="good")
         st.rerun()
-    if cols[1].button("Reset User", key=f"settings_user_reset_{_key(user_id)}", use_container_width=True):
+    if cols[1].button("Reset User", key=f"settings_user_reset_{_key(user_id)}", width="stretch"):
         _clear_record_override(state_key="settings_user_access_overrides", record_id=user_id)
         _write_settings_audit("reset_user_access", page="system", detail={"user": user_id})
         _set_settings_result("system", title="User reset", message=f"{user_id} reverted to base access settings.", tone="info")
@@ -1135,7 +1135,7 @@ def _action_bar_alert_rule(rule: dict[str, Any] | None) -> None:
         context={"confirmed": confirm_disable},
     ) if is_critical else None
     cols = st.columns(5, gap="small")
-    if cols[0].button("Test Rule", key=f"settings_rule_test_{_key(rule_id)}", use_container_width=True, disabled=not rule):
+    if cols[0].button("Test Rule", key=f"settings_rule_test_{_key(rule_id)}", width="stretch", disabled=not rule):
         _write_settings_audit("test_rule", page="alerts_rules", detail={"rule_id": rule_id})
         _set_settings_result(
             "alerts_rules",
@@ -1144,7 +1144,7 @@ def _action_bar_alert_rule(rule: dict[str, Any] | None) -> None:
             tone="info",
         )
         st.toast(f"Test queued for {rule.get('rule_name', rule_id)}.")
-    if cols[1].button("Enable", key=f"settings_rule_enable_{_key(rule_id)}", use_container_width=True, disabled=not rule):
+    if cols[1].button("Enable", key=f"settings_rule_enable_{_key(rule_id)}", width="stretch", disabled=not rule):
         st.session_state.setdefault("settings_alert_rule_status", {})[rule_id] = "Enabled"
         _write_settings_audit("enable_rule", page="alerts_rules", detail={"rule_id": rule_id})
         _set_settings_result(
@@ -1157,7 +1157,7 @@ def _action_bar_alert_rule(rule: dict[str, Any] | None) -> None:
     if cols[2].button(
         "Disable",
         key=f"settings_rule_disable_{_key(rule_id)}",
-        use_container_width=True,
+        width="stretch",
         disabled=(not rule or (disable_decision.disabled if disable_decision else False)),
         help=(disable_decision.reason if disable_decision and disable_decision.disabled else None),
     ):
@@ -1170,8 +1170,8 @@ def _action_bar_alert_rule(rule: dict[str, Any] | None) -> None:
             tone="warn" if is_critical else "info",
         )
         st.rerun()
-    cols[3].download_button("Export Rule", data=json.dumps(rule, indent=2, ensure_ascii=False), file_name=f"{_key(rule_id)}.json", mime="application/json", key=f"settings_rule_export_{_key(rule_id)}", use_container_width=True, disabled=not rule)
-    if cols[4].button("New Draft", key="settings_rule_new_draft", use_container_width=True):
+    cols[3].download_button("Export Rule", data=json.dumps(rule, indent=2, ensure_ascii=False), file_name=f"{_key(rule_id)}.json", mime="application/json", key=f"settings_rule_export_{_key(rule_id)}", width="stretch", disabled=not rule)
+    if cols[4].button("New Draft", key="settings_rule_new_draft", width="stretch"):
         st.session_state["settings_alert_rule_draft"] = {"rule_id": f"draft_{_utc_compact()}", "status": "Testing"}
         _write_settings_audit("new_rule_draft", page="alerts_rules")
         _set_settings_result(
@@ -1201,7 +1201,7 @@ def _action_bar_source(source: dict[str, Any] | None) -> None:
         context={"confirmed": confirm_disable},
     ) if is_critical_source else None
     cols = st.columns(5, gap="small")
-    if cols[0].button("Test Connection", key=f"settings_source_test_{_key(source_id)}", use_container_width=True, disabled=not source):
+    if cols[0].button("Test Connection", key=f"settings_source_test_{_key(source_id)}", width="stretch", disabled=not source):
         _write_settings_audit("test_source_connection", page="data_sources", detail={"source_id": source_id})
         _set_settings_result(
             "data_sources",
@@ -1210,7 +1210,7 @@ def _action_bar_source(source: dict[str, Any] | None) -> None:
             tone="info",
         )
         st.toast(f"Connection test queued for {source.get('source_name', source_id)}.")
-    if cols[1].button("Refresh Now", key=f"settings_source_refresh_{_key(source_id)}", use_container_width=True, disabled=not source):
+    if cols[1].button("Refresh Now", key=f"settings_source_refresh_{_key(source_id)}", width="stretch", disabled=not source):
         _write_settings_audit("refresh_source", page="data_sources", detail={"source_id": source_id})
         _set_settings_result(
             "data_sources",
@@ -1219,7 +1219,7 @@ def _action_bar_source(source: dict[str, Any] | None) -> None:
             tone="info",
         )
         st.toast("Refresh request recorded.")
-    if cols[2].button("Enable", key=f"settings_source_enable_{_key(source_id)}", use_container_width=True, disabled=not source):
+    if cols[2].button("Enable", key=f"settings_source_enable_{_key(source_id)}", width="stretch", disabled=not source):
         st.session_state.setdefault("settings_source_status_overrides", {})[source_id] = "Active"
         _write_settings_audit("enable_source", page="data_sources", detail={"source_id": source_id})
         _set_settings_result(
@@ -1232,7 +1232,7 @@ def _action_bar_source(source: dict[str, Any] | None) -> None:
     if cols[3].button(
         "Disable",
         key=f"settings_source_disable_{_key(source_id)}",
-        use_container_width=True,
+        width="stretch",
         disabled=(not source or (disable_decision.disabled if disable_decision else False)),
         help=(disable_decision.reason if disable_decision and disable_decision.disabled else None),
     ):
@@ -1245,7 +1245,7 @@ def _action_bar_source(source: dict[str, Any] | None) -> None:
             tone="warn" if is_critical_source else "info",
         )
         st.rerun()
-    cols[4].download_button("Export Source", data=json.dumps(source, indent=2, ensure_ascii=False), file_name=f"{_key(source_id)}.json", mime="application/json", key=f"settings_source_export_{_key(source_id)}", use_container_width=True, disabled=not source)
+    cols[4].download_button("Export Source", data=json.dumps(source, indent=2, ensure_ascii=False), file_name=f"{_key(source_id)}.json", mime="application/json", key=f"settings_source_export_{_key(source_id)}", width="stretch", disabled=not source)
 
 
 def _action_bar_system(service: dict[str, Any] | None) -> None:
@@ -1266,7 +1266,7 @@ def _action_bar_system(service: dict[str, Any] | None) -> None:
     if cols[0].button(
         "Restart",
         key=f"settings_service_restart_{_key(service_id)}",
-        use_container_width=True,
+        width="stretch",
         disabled=(not service or maintenance_decision.disabled),
         help=maintenance_decision.reason if maintenance_decision.disabled else None,
     ):
@@ -1279,7 +1279,7 @@ def _action_bar_system(service: dict[str, Any] | None) -> None:
             tone="warn",
         )
         st.toast(f"Restart request recorded for {service.get('service_name', service_id)}.")
-    if cols[1].button("View Logs", key=f"settings_service_logs_{_key(service_id)}", use_container_width=True, disabled=not service):
+    if cols[1].button("View Logs", key=f"settings_service_logs_{_key(service_id)}", width="stretch", disabled=not service):
         _write_settings_audit("view_service_logs", page="system", detail={"service_id": service_id})
         _set_settings_result(
             "system",
@@ -1298,7 +1298,7 @@ def _action_bar_system(service: dict[str, Any] | None) -> None:
     if cols[2].button(
         "Clear Cache",
         key=f"settings_service_clear_cache_{_key(service_id)}",
-        use_container_width=True,
+        width="stretch",
         disabled=(not service or maintenance_decision.disabled),
         help=maintenance_decision.reason if maintenance_decision.disabled else None,
     ):
@@ -1313,7 +1313,7 @@ def _action_bar_system(service: dict[str, Any] | None) -> None:
     if cols[3].button(
         "Mark Degraded",
         key=f"settings_service_degraded_{_key(service_id)}",
-        use_container_width=True,
+        width="stretch",
         disabled=(not service or maintenance_decision.disabled),
         help=maintenance_decision.reason if maintenance_decision.disabled else None,
     ):
@@ -1326,7 +1326,7 @@ def _action_bar_system(service: dict[str, Any] | None) -> None:
             tone="warn",
         )
         st.rerun()
-    cols[4].download_button("Export Service", data=json.dumps(service, indent=2, ensure_ascii=False), file_name=f"{_key(service_id)}.json", mime="application/json", key=f"settings_service_export_{_key(service_id)}", use_container_width=True, disabled=not service)
+    cols[4].download_button("Export Service", data=json.dumps(service, indent=2, ensure_ascii=False), file_name=f"{_key(service_id)}.json", mime="application/json", key=f"settings_service_export_{_key(service_id)}", width="stretch", disabled=not service)
 
 
 def _build_alert_rule_rows() -> list[dict[str, Any]]:

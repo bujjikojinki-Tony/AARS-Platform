@@ -129,7 +129,7 @@ def test_ranked_opportunity_table_uses_real_page_bounds() -> None:
 
 
 def test_opportunity_actions_column_is_rendered_as_hint_semantics() -> None:
-    source = Path("weather-dashboard/src/weather_dashboard/ui/opportunity_board_panel.py").read_text(encoding="utf-8")
+    source = (Path(__file__).resolve().parents[1] / "src/weather_dashboard/ui/opportunity_board_panel.py").read_text(encoding="utf-8")
 
     assert "availability hints only" in source
     assert "_action_hints_html" in source

@@ -112,6 +112,7 @@ def test_consume_first_pending_moves_and_processes_files(monkeypatch, tmp_path) 
     monkeypatch.setattr(gateway_main, "RISK_LIMITS_PATH", risk_path)
     monkeypatch.setattr(gateway_main, "WHITELIST_PATH", whitelist_path)
     monkeypatch.setattr(gateway_main, "UNIFIED_STATUS_PATH", tmp_path / "missing_unified_status.json")
+    monkeypatch.setattr(gateway_main, "GATE_STACK_API_PATH", tmp_path / "missing_gate_stack_api.json")
     monkeypatch.setattr(gateway_main, "OUTPUT_DIR", output_dir)
     monkeypatch.setattr(
         gateway_main,

@@ -277,7 +277,7 @@ def render_polymarket_connector_panel() -> None:
         with cols[2]:
             st.write("")
             st.write("")
-            if st.button("Save Source Mode", use_container_width=True):
+            if st.button("Save Source Mode", width="stretch"):
                 save_source_mode(state)
 
         action_cols = st.columns(5, gap="small")
@@ -290,7 +290,7 @@ def render_polymarket_connector_panel() -> None:
         ]
         for col, (label, action) in zip(action_cols, actions):
             with col:
-                if st.button(label, use_container_width=True):
+                if st.button(label, width="stretch"):
                     action(state)
 
     if state.get("message"):
@@ -312,7 +312,7 @@ def render_polymarket_connector_panel() -> None:
             list(cast(list[PolymarketMarketCacheItem], state.get("cached_markets") or []))
         )
         if cached_rows:
-            st.dataframe(cached_rows, use_container_width=True, hide_index=True)
+            st.dataframe(cached_rows, width="stretch", hide_index=True)
         else:
             st.caption("No cached market records.")
     with table_right:
@@ -321,7 +321,7 @@ def render_polymarket_connector_panel() -> None:
             list(cast(list[PolymarketPreviewSnapshot], state.get("preview_snapshots") or []))
         )
         if preview_rows:
-            st.dataframe(preview_rows, use_container_width=True, hide_index=True)
+            st.dataframe(preview_rows, width="stretch", hide_index=True)
         else:
             st.caption("No preview snapshots.")
 

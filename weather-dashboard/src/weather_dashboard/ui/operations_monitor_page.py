@@ -1124,6 +1124,17 @@ def _poly_market_card_html(card: dict) -> str:
     """
 
 
+def _format_ops_issue_time(ts: object) -> str:
+    text = str(ts or "").strip()
+    if not text:
+        return "-"
+    try:
+        parsed = datetime.fromisoformat(text.replace("Z", "+00:00"))
+        return parsed.strftime("%H:%M:%S")
+    except ValueError:
+        return text[:19] if len(text) > 19 else text
+
+
 def _poly_ops_issue_html(alert: dict) -> str:
     ts = fmt_value(alert.get("generated_at") or alert.get("ts") or "-")
     title = fmt_value(alert.get("primary_reason") or alert.get("alert_type") or alert.get("component") or "Ops issue")
@@ -1132,7 +1143,7 @@ def _poly_ops_issue_html(alert: dict) -> str:
     <div class="poly-issue">
       <div class="poly-issue-dot">!</div>
       <div>
-        <div class="poly-issue-title">{escape(ts[-8:] if len(ts) > 8 else ts)} · {escape(title)}</div>
+        <div class="poly-issue-title">{escape(_format_ops_issue_time(ts))} · {escape(title)}</div>
         <div class="poly-issue-sub">{escape(subtitle)}</div>
       </div>
     </div>
@@ -1788,7 +1799,7 @@ def _render_poly_r4_cockpit(
         if action_cols[0].button(
             "Open Workstation",
             key=f"ops_poly_open_workstation_{_slugify(market_id)}",
-            use_container_width=True,
+            width="stretch",
         ):
             st.session_state["operations_monitor_selected_market_id"] = market_id
             if on_open_market is not None:
@@ -1797,7 +1808,7 @@ def _render_poly_r4_cockpit(
         if action_cols[1].button(
             "Send to Command",
             key=f"ops_poly_send_command_{_slugify(market_id)}",
-            use_container_width=True,
+            width="stretch",
         ):
             if on_send_to_command is not None:
                 on_send_to_command(market_id, quick_detail)
@@ -2114,7 +2125,7 @@ def _render_focus_card(
         unsafe_allow_html=True,
     )
     button_key = f"ops_focus_open_{_slugify(market_id or index)}_{_slugify(key_suffix or '')}"
-    if st.button("Open Workstation", key=button_key, use_container_width=True):
+    if st.button("Open Workstation", key=button_key, width="stretch"):
         st.session_state["operations_monitor_selected_market_id"] = market_id
         if on_open_market is not None and market_id:
             on_open_market(market_id, focus)
@@ -2222,11 +2233,11 @@ def _render_selected_market_drawer(detail: dict, *, on_open_market: Callable[[st
     )
     buttons = st.columns(2)
     market_id = str(detail.get("market_id") or "")
-    if buttons[0].button("Open Workstation", key=f"ops_detail_open_{_slugify(market_id or 'detail')}", use_container_width=True):
+    if buttons[0].button("Open Workstation", key=f"ops_detail_open_{_slugify(market_id or 'detail')}", width="stretch"):
         if on_open_market is not None and market_id:
             on_open_market(market_id, detail)
         st.rerun()
-    if buttons[1].button("Focus This Market", key=f"ops_detail_focus_{_slugify(market_id or 'detail')}", use_container_width=True):
+    if buttons[1].button("Focus This Market", key=f"ops_detail_focus_{_slugify(market_id or 'detail')}", width="stretch"):
         st.session_state["operations_monitor_selected_market_id"] = market_id
         if on_open_market is not None and market_id:
             on_open_market(market_id, detail)

@@ -14,7 +14,7 @@ def render_pwb01_opportunity_board_page() -> None:
     st.caption("Round PWB-01 execution candidates. Scan mock markets, rank opportunities, and send candidate ids to Command.")
 
     top_cols = st.columns([1, 4], gap="small")
-    if top_cols[0].button("Scan Markets", key="pwb01_opp_scan", use_container_width=True):
+    if top_cols[0].button("Scan Markets", key="pwb01_opp_scan", width="stretch"):
         result = runtime.opportunity_routes.post_scan()
         st.session_state["pwb01_last_scan_result"] = result
         st.rerun()
@@ -45,7 +45,7 @@ def render_pwb01_opportunity_board_page() -> None:
         "created_at",
     ]
     display_columns = [column for column in preferred_columns if column in df.columns]
-    st.dataframe(df[display_columns], use_container_width=True, hide_index=True)
+    st.dataframe(df[display_columns], width="stretch", hide_index=True)
 
     selected_candidate_id = st.selectbox(
         "Selected candidate",
@@ -79,7 +79,7 @@ def render_pwb01_command_page() -> None:
     candidates = response.get("items", [])
 
     quick_cols = st.columns([1, 1, 1, 2], gap="small")
-    if quick_cols[0].button("Run /run scan", key="pwb01_cmd_run_scan", use_container_width=True):
+    if quick_cols[0].button("Run /run scan", key="pwb01_cmd_run_scan", width="stretch"):
         st.session_state["pwb01_last_command_result"] = runtime.command_routes.post_command("/run scan")
         st.rerun()
     simulate_candidate_id = quick_cols[1].selectbox(
@@ -88,7 +88,7 @@ def render_pwb01_command_page() -> None:
         disabled=not bool(candidates),
         key="pwb01_cmd_candidate_id",
     )
-    if quick_cols[2].button("Run /simulate", key="pwb01_cmd_simulate", use_container_width=True, disabled=not bool(candidates)):
+    if quick_cols[2].button("Run /simulate", key="pwb01_cmd_simulate", width="stretch", disabled=not bool(candidates)):
         st.session_state["pwb01_last_command_result"] = runtime.command_routes.post_command(f"/simulate {simulate_candidate_id}")
         st.rerun()
     quick_cols[3].caption("Also supported: `/show rules`, `/set mode simulation`, `/set mode observe_only`")
@@ -99,7 +99,7 @@ def render_pwb01_command_page() -> None:
         key="pwb01_command_text",
         placeholder="/run scan",
     )
-    if st.button("Execute Command", key="pwb01_cmd_execute", use_container_width=True):
+    if st.button("Execute Command", key="pwb01_cmd_execute", width="stretch"):
         st.session_state["pwb01_last_command_result"] = runtime.command_routes.post_command(command_text)
         st.rerun()
 
@@ -130,7 +130,7 @@ def render_pwb01_history_page() -> None:
             if not items:
                 st.info("No records yet.")
                 continue
-            st.dataframe(pd.DataFrame(items), use_container_width=True, hide_index=True)
+            st.dataframe(pd.DataFrame(items), width="stretch", hide_index=True)
 
 
 def render_pwb01_settings_page(*, section: str = "alerts_rules") -> None:
@@ -151,14 +151,14 @@ def render_pwb01_settings_page(*, section: str = "alerts_rules") -> None:
             pd.DataFrame(
                 [{"rule": key, "value": value} for key, value in rules.items() if key != "execution_mode"]
             ),
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
         with st.form(f"pwb01_rules_form_{section}"):
             min_edge_percent = st.number_input("min_edge_percent", value=float(rules.get("min_edge_percent", 10.0)), step=0.5)
             min_liquidity = st.number_input("min_liquidity", value=float(rules.get("min_liquidity", 100.0)), step=10.0)
             max_spread = st.number_input("max_spread", value=float(rules.get("max_spread", 0.08)), step=0.01, format="%.2f")
-            submitted = st.form_submit_button("Update Rules", use_container_width=True)
+            submitted = st.form_submit_button("Update Rules", width="stretch")
             if submitted:
                 result = runtime.settings_routes.post_rules(
                     {
@@ -176,7 +176,7 @@ def render_pwb01_settings_page(*, section: str = "alerts_rules") -> None:
             index=0 if runtime.settings_routes.get_mode().get("mode") == "OBSERVE_ONLY" else 1,
             key=f"pwb01_mode_choice_{section}",
         )
-        if st.button("Update Mode", key=f"pwb01_update_mode_{section}", use_container_width=True):
+        if st.button("Update Mode", key=f"pwb01_update_mode_{section}", width="stretch"):
             st.session_state["pwb01_last_settings_result"] = runtime.settings_routes.post_mode(mode_choice)
             st.rerun()
         result = st.session_state.get("pwb01_last_settings_result")

@@ -24,8 +24,8 @@ def render_bias_summary_panel(df: pd.DataFrame) -> None:
         c6.metric("Extreme Miss Rate", metrics.get("extreme_miss_rate", "-"))
 
         with st.expander("Raw Bias Metrics", expanded=False):
-            st.dataframe(df, use_container_width=True, hide_index=True)
+            st.dataframe(df, width="stretch", hide_index=True)
 
     else:
-        st.dataframe(df, use_container_width=True, hide_index=True)
+        st.dataframe(df, width="stretch", hide_index=True)
 

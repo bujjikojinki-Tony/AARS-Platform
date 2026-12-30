@@ -115,15 +115,22 @@ class OfficialLabelStoreBuilder:
     def append_history_jsonl(self, records: list[dict], path: str | Path) -> tuple[Path, int]:
         existing = self.load_history_jsonl(path)
         merged = list(existing)
-        seen = {self._history_key(record) for record in existing}
+        seen_index: dict[tuple[str, str, str, str, str], int] = {
+            self._history_key(record): idx for idx, record in enumerate(existing)
+        }
         appended = 0
 
         for record in records:
             key = self._history_key(record)
-            if key in seen:
+            if key in seen_index:
+                idx = seen_index[key]
+                if record.get("updated_at"):
+                    merged[idx]["updated_at"] = record["updated_at"]
+                if record.get("source_timestamp"):
+                    merged[idx]["source_timestamp"] = record["source_timestamp"]
                 continue
+            seen_index[key] = len(merged)
             merged.append(record)
-            seen.add(key)
             appended += 1
 
         return self.write_history_jsonl(merged, path), appended
@@ -147,6 +154,8 @@ class OfficialLabelStoreBuilder:
             "expected_band": rule.get("expected_band"),
             "source": snapshot.get("source") or "global_temperature_index.snapshot",
             "source_timestamp": snapshot.get("timestamp"),
+            "data_as_of": snapshot.get("data_as_of"),
+            "updated_at": snapshot.get("updated_at") or snapshot.get("timestamp"),
             "label_type": "snapshot_grade",
             "notes": snapshot.get("notes"),
         }
@@ -174,6 +183,8 @@ class OfficialLabelStoreBuilder:
             "expected_band": rule.get("expected_band"),
             "source": snapshot.get("source") or "sea_ice_extent.snapshot",
             "source_timestamp": snapshot.get("timestamp"),
+            "data_as_of": snapshot.get("data_as_of"),
+            "updated_at": snapshot.get("updated_at") or snapshot.get("timestamp"),
             "unit": snapshot.get("unit") or "million_sq_km",
             "label_type": "snapshot_grade",
             "notes": snapshot.get("notes"),
@@ -186,7 +197,7 @@ class OfficialLabelStoreBuilder:
             str(record.get("target_date") or ""),
             str(record.get("variable_name") or ""),
             str(record.get("resolved_band") or ""),
-            str(record.get("source_timestamp") or record.get("official_value") or ""),
+            str(record.get("data_as_of") or record.get("source_timestamp") or record.get("official_value") or ""),
         )
 
 class StationOfficialRecordBuilder:

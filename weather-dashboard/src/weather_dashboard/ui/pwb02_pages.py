@@ -31,7 +31,7 @@ def render_pwb02_evidence_raw_page() -> None:
     st.caption("Inspect parsed weather evidence, source records, and raw payloads.")
     market_id = st.text_input("Market ID", value=st.session_state.get("pwb02_evidence_market_id", DEFAULT_MARKET_ID))
     st.session_state["pwb02_evidence_market_id"] = market_id
-    if st.button("Load Evidence", key="pwb02_evidence_load", use_container_width=True):
+    if st.button("Load Evidence", key="pwb02_evidence_load", width="stretch"):
         st.session_state["pwb02_last_workstation_payload"] = apiGet(f"/api/workstation/{market_id}")
         st.rerun()
 
@@ -53,14 +53,14 @@ def render_pwb02_workstation_page() -> None:
     st.session_state["pwb02_workstation_market_id"] = market_id
 
     button_cols = st.columns(4)
-    if button_cols[0].button("Scan", key="pwb02_ws_scan", use_container_width=True):
+    if button_cols[0].button("Scan", key="pwb02_ws_scan", width="stretch"):
         apiPost("/api/opportunities/scan")
         st.session_state["pwb02_last_workstation_payload"] = apiGet(f"/api/workstation/{market_id}")
         st.rerun()
-    if button_cols[1].button("Load", key="pwb02_ws_load", use_container_width=True):
+    if button_cols[1].button("Load", key="pwb02_ws_load", width="stretch"):
         st.session_state["pwb02_last_workstation_payload"] = apiGet(f"/api/workstation/{market_id}")
         st.rerun()
-    if button_cols[2].button("Simulate", key="pwb02_ws_simulate", use_container_width=True):
+    if button_cols[2].button("Simulate", key="pwb02_ws_simulate", width="stretch"):
         payload = _current_payload(market_id)
         candidate = (payload or {}).get("candidate") or {}
         candidate_id = candidate.get("candidate_id")
@@ -68,7 +68,7 @@ def render_pwb02_workstation_page() -> None:
             apiPost("/api/command", {"command": f"/simulate {candidate_id}"})
             st.session_state["pwb02_last_workstation_payload"] = apiGet(f"/api/workstation/{market_id}")
             st.rerun()
-    if button_cols[3].button("Block", key="pwb02_ws_block", use_container_width=True):
+    if button_cols[3].button("Block", key="pwb02_ws_block", width="stretch"):
         payload = _current_payload(market_id)
         candidate = (payload or {}).get("candidate") or {}
         candidate_id = candidate.get("candidate_id")
@@ -77,7 +77,7 @@ def render_pwb02_workstation_page() -> None:
             st.session_state["pwb02_last_workstation_payload"] = apiGet(f"/api/workstation/{market_id}")
             st.rerun()
 
-    if st.button("Compare", key="pwb03_ws_compare", use_container_width=True):
+    if st.button("Compare", key="pwb03_ws_compare", width="stretch"):
         apiPost(f"/api/probability/compare/{market_id}")
         st.session_state["pwb02_last_workstation_payload"] = apiGet(f"/api/workstation/{market_id}")
         st.rerun()

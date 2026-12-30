@@ -144,72 +144,13 @@ async def run_once() -> dict:
 
 
 def _write_monitoring_status() -> None:
-    worker_specs = [
-        {
-            "worker": "market_realtime",
-            "label": "Market",
-            "layer": "market_layer",
-            "path": REALTIME_MARKET_JSON,
-            "stale_after_seconds": MARKET_MONITOR_STALE_AFTER_SECONDS,
-        },
-        {
-            "worker": "forecast_realtime",
-            "label": "Forecast",
-            "layer": "resolver_layer",
-            "path": REALTIME_FORECAST_JSON,
-            "stale_after_seconds": FORECAST_MONITOR_STALE_AFTER_SECONDS,
-        },
-        {
-            "worker": "resolver_report",
-            "label": "Resolver",
-            "layer": "resolver_layer",
-            "path": RESOLVER_REPORT_JSON,
-            "stale_after_seconds": RESOLVER_MONITOR_STALE_AFTER_SECONDS,
-        },
-        {
-            "worker": "probability_shadow",
-            "label": "Probability",
-            "layer": "probability_layer",
-            "path": PROBABILITY_SHADOW_REPORT_JSON,
-            "stale_after_seconds": PROBABILITY_MONITOR_STALE_AFTER_SECONDS,
-        },
-        {
-            "worker": "comparison_output",
-            "label": "Comparison",
-            "layer": "comparison_layer",
-            "path": LATEST_DASHBOARD_ROWS_JSON,
-            "stale_after_seconds": COMPARISON_MONITOR_STALE_AFTER_SECONDS,
-        },
-        {
-            "worker": "execution_gateway",
-            "label": "Gateway",
-            "layer": "authorization_execution_layer",
-            "path": EXECUTION_GATEWAY_PRODUCTION_READINESS_JSON,
-            "stale_after_seconds": GATEWAY_MONITOR_STALE_AFTER_SECONDS,
-        },
-        {
-            "worker": "model_validation",
-            "label": "Validation",
-            "layer": "validation_layer",
-            "path": MODEL_VALIDATION_REPORT_JSON,
-            "stale_after_seconds": VALIDATION_MONITOR_STALE_AFTER_SECONDS,
-        },
-        {
-            "worker": "validation_freshness",
-            "label": "Validation Freshness",
-            "layer": "validation_layer",
-            "path": VALIDATION_FRESHNESS_STATUS_JSON,
-            "stale_after_seconds": VALIDATION_MONITOR_STALE_AFTER_SECONDS,
-        },
-        {
-            "worker": "label_coverage",
-            "label": "Label Coverage",
-            "layer": "validation_layer",
-            "path": LABEL_COVERAGE_REPORT_JSON,
-            "stale_after_seconds": VALIDATION_MONITOR_STALE_AFTER_SECONDS,
-        },
-    ]
-    MonitoringStatusBuilder().write(MONITORING_STATUS_JSON, worker_specs)
+    from weather_comparison_engine.main import (
+        _write_source_policy_status,
+        build_monitoring_worker_specs,
+    )
+
+    _write_source_policy_status()
+    MonitoringStatusBuilder().write(MONITORING_STATUS_JSON, build_monitoring_worker_specs())
 
 
 def _write_validation_quality() -> None:

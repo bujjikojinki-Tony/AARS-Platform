@@ -95,7 +95,7 @@ def test_markets_page_context_and_results_are_persisted(tmp_path, monkeypatch) -
 
 
 def test_markets_page_source_contains_paging_and_realtime_explanation() -> None:
-    source = Path("weather-dashboard/src/weather_dashboard/ui/r5_pages.py").read_text(encoding="utf-8")
+    source = (Path(__file__).resolve().parents[1] / "src/weather_dashboard/ui/r5_pages.py").read_text(encoding="utf-8")
 
     assert "Rows / page" in source
     assert "Showing {page_start + 1 if page_rows else 0} to {page_end} of {total_rows} filtered inventory rows" in source

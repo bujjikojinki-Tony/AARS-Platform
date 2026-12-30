@@ -144,14 +144,14 @@ def render_monitoring_signals_panel(
         if trend_figure is None:
             render_compact_note("Signal trend chart unavailable because Plotly is not installed. Table and actions remain available.", tone="warning")
         else:
-            st.plotly_chart(trend_figure, use_container_width=True, config={"displayModeBar": False})
+            st.plotly_chart(trend_figure, width="stretch", config={"displayModeBar": False})
     with lower_mid:
         _render_chart_panel_title("SEVERITY DISTRIBUTION", "Current filtered set")
         distribution_figure = _build_distribution_figure(filtered_rows)
         if distribution_figure is None:
             render_compact_note("Severity chart unavailable because Plotly is not installed.", tone="warning")
         else:
-            st.plotly_chart(distribution_figure, use_container_width=True, config={"displayModeBar": False})
+            st.plotly_chart(distribution_figure, width="stretch", config={"displayModeBar": False})
     with lower_right:
         _render_latest_signal_detail(latest_signal)
 
@@ -161,7 +161,7 @@ def render_monitoring_signals_panel(
         if action_cols[0].button(
             "Open Workstation",
             key=f"signals_open_market_{signal_market_id}",
-            use_container_width=True,
+            width="stretch",
         ):
             if on_open_market is not None:
                 on_open_market(signal_market_id, latest_signal)
@@ -169,7 +169,7 @@ def render_monitoring_signals_panel(
         if action_cols[1].button(
             "Send to Command",
             key=f"signals_send_command_{signal_market_id}",
-            use_container_width=True,
+            width="stretch",
         ):
             if on_send_to_command is not None:
                 on_send_to_command(signal_market_id, latest_signal)

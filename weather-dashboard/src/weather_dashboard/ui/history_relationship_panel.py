@@ -102,12 +102,12 @@ def render_history_relationship_panel(
 
     if numeric_cols:
         chart_df = chart_df if chart_df is not None else working[["timestamp", *numeric_cols]].set_index("timestamp")
-        st.line_chart(chart_df, use_container_width=True)
+        st.line_chart(chart_df, width="stretch")
 
         scatter_df = working[[*numeric_cols]].dropna()
         if len(scatter_df) >= 2 and len(numeric_cols) == 2:
             st.caption("Odds vs history gap scatter")
-            st.scatter_chart(scatter_df, x=numeric_cols[0], y=numeric_cols[1], use_container_width=True)
+            st.scatter_chart(scatter_df, x=numeric_cols[0], y=numeric_cols[1], width="stretch")
 
             corr = scatter_df[numeric_cols[0]].corr(scatter_df[numeric_cols[1]])
             if pd.notna(corr):
@@ -118,4 +118,4 @@ def render_history_relationship_panel(
         st.info("No odds columns found in history.")
 
     with st.expander("Historical rows", expanded=False):
-        st.dataframe(preview, use_container_width=True, hide_index=True)
+        st.dataframe(preview, width="stretch", hide_index=True)

@@ -99,6 +99,13 @@ def build_latest_dashboard_row(
         "action_hint": point.get("action_hint"),
         "market_snapshot_ref": point.get("market_snapshot_ref"),
         "forecast_snapshot_ref": point.get("forecast_snapshot_ref"),
+        "timestamp": (
+            point.get("timestamp")
+            or point.get("forecast_snapshot_ref")
+            or point.get("market_snapshot_ref")
+            or forecast_snapshot.get("timestamp")
+            or market_snapshot.get("updated_at")
+        ),
         "forecast_snapshot_normalization_version": forecast_snapshot.get("normalization_version"),
         "comparison_reason": point.get("comparison_reason"),
     }

@@ -17,7 +17,7 @@ def test_render_market_evidence_chart_surfaces_top_parameter_view(monkeypatch) -
     monkeypatch.setattr("weather_dashboard.ui.market_evidence_chart.st.expander", lambda *args, **kwargs: _DummyCtx())
     monkeypatch.setattr(
         "weather_dashboard.ui.market_evidence_chart.st.columns",
-        lambda n: [_DummyCol() for _ in range(len(n) if isinstance(n, list) else n)],
+        lambda n, **kwargs: [_DummyCol() for _ in range(len(n) if isinstance(n, list) else n)],
     )
     monkeypatch.setattr("weather_dashboard.ui.market_evidence_chart.st.container", lambda **kwargs: _DummyCtx())
 

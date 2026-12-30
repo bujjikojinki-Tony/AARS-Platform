@@ -295,7 +295,7 @@ def render_command_center(
             st.caption("BOT 买卖授权")
             if st.button(
                 "授权 BOT 自动买卖",
-                use_container_width=True,
+                width="stretch",
                 key="weather_console_evidence_authorize",
             ):
                 st.session_state["weather_console_authorized"] = True
@@ -310,7 +310,7 @@ def render_command_center(
             authorized = bool(st.session_state["weather_console_authorized"])
             if st.button(
                 "启用授权" if not authorized else "撤销授权",
-                use_container_width=True,
+                width="stretch",
                 key="weather_console_auth_toggle",
             ):
                 st.session_state["weather_console_authorized"] = not authorized
@@ -323,7 +323,7 @@ def render_command_center(
             can_execute = authorized and action_side not in {"WAIT", "-"}
             if st.button(
                 f"提交 BOT {action_side}",
-                use_container_width=True,
+                width="stretch",
                 disabled=not can_execute,
                 key="weather_console_execute_action",
             ):
@@ -334,7 +334,7 @@ def render_command_center(
             st.caption("状态机")
             st.button(
                 "返回总览",
-                use_container_width=True,
+                width="stretch",
                 key="weather_console_return_overview",
                 on_click=_return_to_overview,
             )

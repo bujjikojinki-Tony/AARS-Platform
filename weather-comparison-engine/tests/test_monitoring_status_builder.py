@@ -205,3 +205,33 @@ def test_build_monitoring_status_cli_writes_report(monkeypatch, tmp_path):
     market_worker = next(worker for worker in report["workers"] if worker["worker"] == "market_realtime")
     assert market_worker["stale_after_seconds"] == 600
     assert market_worker["status"] == "healthy"
+
+
+def test_monitoring_status_builder_parses_list_snapshot_refs(tmp_path):
+    rows_path = tmp_path / "latest_dashboard_rows.json"
+    rows_path.write_text(
+        json.dumps([{"market_id": "m1", "forecast_snapshot_ref": "2026-12-29T00:55:00+00:00"}]),
+        encoding="utf-8",
+    )
+    rows_ts_path = tmp_path / "latest_dashboard_rows_ts.json"
+    rows_ts_path.write_text(
+        json.dumps([{"market_id": "m2", "timestamp": "2026-12-29T00:56:00+00:00"}]),
+        encoding="utf-8",
+    )
+
+    report = MonitoringStatusBuilder(
+        now=datetime(2026, 12, 29, 0, 57, 0, tzinfo=timezone.utc)
+    ).build(
+        [
+            {"worker": "comparison_ref", "path": rows_path, "stale_after_seconds": 3600},
+            {"worker": "comparison_ts", "path": rows_ts_path, "stale_after_seconds": 3600},
+        ]
+    )
+
+    assert report["overall_status"] == "healthy"
+    assert report["counts"]["healthy"] == 2
+    assert report["counts"]["warning"] == 0
+    for worker in report["workers"]:
+        assert worker["status"] == "healthy"
+        assert worker["source_status"] == "ok"
+

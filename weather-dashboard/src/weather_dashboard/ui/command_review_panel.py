@@ -179,7 +179,7 @@ def render_command_review_panel() -> None:
     for idx, (label, fn) in enumerate(actions):
         col = action_cols[idx % 3]
         with col:
-            if st.button(label, key=f"pwb06_{label.lower().replace(' ', '_')}", use_container_width=True):
+            if st.button(label, key=f"pwb06_{label.lower().replace(' ', '_')}", width="stretch"):
                 fn(state)
 
     if state.get("message"):
@@ -209,7 +209,7 @@ def render_command_review_panel() -> None:
     st.markdown("#### Recent Command Reviews")
     review_rows = _review_rows(list(cast(list[CommandReviewRecord], state.get("reviews") or [])))
     if review_rows:
-        st.dataframe(review_rows, use_container_width=True, hide_index=True)
+        st.dataframe(review_rows, width="stretch", hide_index=True)
     else:
         st.caption("No command reviews loaded.")
 
@@ -217,7 +217,7 @@ def render_command_review_panel() -> None:
     bundle = cast(CommandReviewBundle | None, state.get("bundle"))
     st.caption(_bundle_summary(bundle))
     if bundle:
-        st.dataframe(_review_rows(list(bundle.get("command_reviews") or [])), use_container_width=True, hide_index=True)
+        st.dataframe(_review_rows(list(bundle.get("command_reviews") or [])), width="stretch", hide_index=True)
 
     st.markdown("#### Raw JSON State")
     st.json(state.get("raw_state") or {})

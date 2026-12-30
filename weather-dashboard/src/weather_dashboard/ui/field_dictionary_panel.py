@@ -26,4 +26,4 @@ def render_field_dictionary_panel() -> None:
         st.info("No fields found for the selected group.")
         return
     frame = pd.DataFrame(rows)
-    st.dataframe(frame, use_container_width=True, hide_index=True)
+    st.dataframe(frame, width="stretch", hide_index=True)

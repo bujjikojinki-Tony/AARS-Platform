@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 from collections import Counter
 from datetime import datetime, timezone
@@ -11,6 +12,7 @@ from weather_comparison_engine.settings import (
     COMPARISON_HISTORY_JSON,
     LATEST_DASHBOARD_ROWS_JSON,
     MARKET_ALERT_EVENTS_DIR,
+    MARKET_ALERT_EVENTS_JSON,
     MARKET_ANOMALY_EVENTS_DIR,
     OFFICIAL_HISTORY_JSONL,
     REALTIME_FORECAST_JSON,
@@ -107,7 +109,9 @@ class SourcePolicyStatusBuilder:
         out = Path(path or SOURCE_POLICY_STATUS_JSON)
         out.parent.mkdir(parents=True, exist_ok=True)
         payload = self.build()
-        out.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+        tmp = out.with_name(f".{out.name}.{os.getpid()}.tmp")
+        tmp.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+        os.replace(tmp, out)
         return out
 
 
@@ -153,30 +157,32 @@ def _default_source_inputs() -> dict[str, dict[str, Any]]:
         },
         "wunderground_station": {
             "path": WORKSPACE_DIR / "weather-dashboard" / "data" / "outputs" / "wunderground_shanghai_snapshot.json",
-            "timestamp_keys": ("updated_at", "generated_at", "timestamp", "observed_at"),
+            "timestamp_keys": ("observed_at", "updated_at", "generated_at", "timestamp", "fetched_at"),
         },
         "metar": {
             "path": WORKSPACE_DIR / "weather-dashboard" / "data" / "outputs" / "wunderground_shanghai_snapshot.json",
-            "timestamp_keys": ("updated_at", "generated_at", "timestamp", "observed_at"),
+            "timestamp_keys": ("observed_at", "observed_valid_time", "updated_at", "generated_at", "timestamp"),
         },
         "official_obs": {
             "path": OFFICIAL_HISTORY_JSONL,
-            "timestamp_keys": ("generated_at", "timestamp", "updated_at", "observed_at"),
+            "timestamp_keys": ("updated_at", "generated_at", "timestamp", "observed_at", "source_timestamp"),
         },
         "climate_index_source": {
-            "path": None,
+            "path": WORKSPACE_DIR / "weather-rules-research" / "data" / "outputs" / "global_temperature_index_snapshot.json",
             "timestamp_keys": ("generated_at", "timestamp", "updated_at"),
         },
         "sea_ice_dataset": {
-            "path": None,
+            "path": WORKSPACE_DIR / "weather-rules-research" / "data" / "outputs" / "sea_ice_extent_snapshot.json",
             "timestamp_keys": ("generated_at", "timestamp", "updated_at"),
         },
         "comparison_engine": {
             "path": LATEST_DASHBOARD_ROWS_JSON,
-            "timestamp_keys": ("generated_at", "timestamp", "updated_at"),
+            "timestamp_keys": ("generated_at", "timestamp", "updated_at", "forecast_snapshot_ref", "market_snapshot_ref"),
         },
         "observation_alert_layer": {
-            "path": MARKET_ALERT_EVENTS_DIR,
+            "path": MARKET_ALERT_EVENTS_JSON.parent,
+            "glob": "market_alert_*.json",
+            "fallback_path": MARKET_ALERT_EVENTS_DIR,
             "timestamp_keys": ("generated_at", "timestamp", "updated_at"),
         },
         "family_scanner": {
@@ -194,17 +200,36 @@ def _default_source_inputs() -> dict[str, dict[str, Any]]:
     }
 
 
+def _select_latest_non_empty(path: Path, glob_pattern: str | None) -> Path | None:
+    if not path.exists() or not path.is_dir():
+        return None
+    entries = path.glob(glob_pattern) if glob_pattern else path.iterdir()
+    candidates = sorted(
+        [item for item in entries if item.is_file() and item.stat().st_size > 0],
+        key=lambda item: item.stat().st_mtime,
+        reverse=True,
+    )
+    return candidates[0] if candidates else None
+
+
 def _load_source_payload(source_input: dict[str, Any]) -> tuple[Any, Path | None]:
     path = source_input.get("path")
     if not isinstance(path, Path):
         path = Path(str(path)) if path else None
     if path is None:
         return None, None
-    if path.is_dir():
-        candidates = sorted([item for item in path.iterdir() if item.is_file()], key=lambda item: item.stat().st_mtime, reverse=True)
-        if not candidates:
+    if path.is_dir() or source_input.get("fallback_path") is not None:
+        glob_pattern = source_input.get("glob")
+        selected = _select_latest_non_empty(path, str(glob_pattern) if glob_pattern else None)
+        if selected is None and source_input.get("fallback_path") is not None:
+            fallback = source_input.get("fallback_path")
+            fallback_path = fallback if isinstance(fallback, Path) else Path(str(fallback))
+            selected = _select_latest_non_empty(fallback_path, str(glob_pattern) if glob_pattern else None)
+            if selected is None and glob_pattern:
+                selected = _select_latest_non_empty(fallback_path, None)
+        if selected is None:
             return None, path
-        path = candidates[0]
+        path = selected
     if not path.exists():
         return None, path
     try:

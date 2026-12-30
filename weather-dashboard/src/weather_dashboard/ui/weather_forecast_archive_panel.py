@@ -214,7 +214,7 @@ def render_weather_forecast_archive_panel() -> None:
     ]
     for col, (label, action) in zip(action_cols, actions):
         with col:
-            if st.button(label, key=f"pwb04f_{label.lower().replace(' ', '_')}", use_container_width=True):
+            if st.button(label, key=f"pwb04f_{label.lower().replace(' ', '_')}", width="stretch"):
                 action(state)
 
     lookup_cols = st.columns([2, 1], gap="small")
@@ -227,7 +227,7 @@ def render_weather_forecast_archive_panel() -> None:
     with lookup_cols[1]:
         st.write("")
         st.write("")
-        if st.button("Archive Latest Weather View", key="pwb04f_archive_latest", use_container_width=True):
+        if st.button("Archive Latest Weather View", key="pwb04f_archive_latest", width="stretch"):
             archive_latest_weather_view(state)
 
     if state.get("message"):
@@ -253,21 +253,21 @@ def render_weather_forecast_archive_panel() -> None:
     st.markdown("#### Recent Forecasts")
     forecast_rows = _forecast_rows(list(cast(list[WeatherForecastArchiveRecord], state.get("forecasts") or [])))
     if forecast_rows:
-        st.dataframe(forecast_rows, use_container_width=True, hide_index=True)
+        st.dataframe(forecast_rows, width="stretch", hide_index=True)
     else:
         st.caption("No recent forecasts loaded.")
 
     st.markdown("#### Recent Evidence")
     evidence_rows = _evidence_rows(list(cast(list[WeatherEvidenceArchiveRecord], state.get("evidence") or [])))
     if evidence_rows:
-        st.dataframe(evidence_rows, use_container_width=True, hide_index=True)
+        st.dataframe(evidence_rows, width="stretch", hide_index=True)
     else:
         st.caption("No recent evidence loaded.")
 
     st.markdown("#### Recent Weather Views")
     weather_view_rows = _weather_view_rows(list(cast(list[WeatherViewArchiveRecord], state.get("weather_views") or [])))
     if weather_view_rows:
-        st.dataframe(weather_view_rows, use_container_width=True, hide_index=True)
+        st.dataframe(weather_view_rows, width="stretch", hide_index=True)
     else:
         st.caption("No recent weather views loaded.")
 
@@ -276,11 +276,11 @@ def render_weather_forecast_archive_panel() -> None:
     st.write(_bundle_summary(bundle))
     if bundle:
         st.caption("Forecasts")
-        st.dataframe(_forecast_rows(list(bundle.get("forecasts") or [])), use_container_width=True, hide_index=True)
+        st.dataframe(_forecast_rows(list(bundle.get("forecasts") or [])), width="stretch", hide_index=True)
         st.caption("Evidence")
-        st.dataframe(_evidence_rows(list(bundle.get("evidence") or [])), use_container_width=True, hide_index=True)
+        st.dataframe(_evidence_rows(list(bundle.get("evidence") or [])), width="stretch", hide_index=True)
         st.caption("Weather Views")
-        st.dataframe(_weather_view_rows(list(bundle.get("weather_views") or [])), use_container_width=True, hide_index=True)
+        st.dataframe(_weather_view_rows(list(bundle.get("weather_views") or [])), width="stretch", hide_index=True)
 
     warnings = list(cast(list[str], state.get("warnings") or []))
     if warnings:

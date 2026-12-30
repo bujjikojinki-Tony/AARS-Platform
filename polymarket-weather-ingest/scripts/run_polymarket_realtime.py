@@ -6,6 +6,8 @@ import os
 from datetime import datetime, timezone
 from pathlib import Path
 
+import httpx
+
 from polymarket_weather_ingest.discovery.weather_filter import WeatherFilter
 from polymarket_weather_ingest.ingest.gamma_client import GammaClient
 from polymarket_weather_ingest.ingest.market_snapshot_builder import MarketSnapshotBuilder
@@ -28,14 +30,20 @@ PINNED_MARKET_FAMILY = os.getenv("PINNED_MARKET_FAMILY") or None
 if PINNED_MARKET_FAMILY == "all":
     PINNED_MARKET_FAMILY = None
 USE_DISCOVERY_CACHE_FALLBACK = os.getenv("USE_DISCOVERY_CACHE_FALLBACK", "1") != "0"
+# Must stay below the polymarket_clob fresh threshold (30s) in the source policy
+# registry; quiet markets emit no WS events, so this real Gamma refresh is what
+# keeps updated_at honest and prevents healthy/degraded flapping.
+GAMMA_FALLBACK_REFRESH_SECONDS = int(os.getenv("GAMMA_FALLBACK_REFRESH_SECONDS", "20"))
 
 
 def write_json(path: Path, payload) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(
+    tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
+    tmp.write_text(
         json.dumps(payload, indent=2, ensure_ascii=False),
         encoding="utf-8",
     )
+    os.replace(tmp, path)
 
 
 def read_json(path: Path) -> object | None:
@@ -103,6 +111,98 @@ def select_preferred_market(
     return sorted(selected_pool, key=market_priority)[0]
 
 
+def _parse_iso_ts(value: object) -> float | None:
+    if not value or not isinstance(value, str):
+        return None
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return parsed.astimezone(timezone.utc).timestamp()
+
+
+def _write_json_if_not_older(path: Path, payload: dict) -> bool:
+    existing = read_json(path)
+    if isinstance(existing, dict) and str(existing.get("market_id") or "") == str(payload.get("market_id") or ""):
+        existing_ts = _parse_iso_ts(existing.get("updated_at"))
+        incoming_ts = _parse_iso_ts(payload.get("updated_at"))
+        if existing_ts is not None and incoming_ts is not None and incoming_ts < existing_ts:
+            return False
+    write_json(path, payload)
+    return True
+
+
+def select_fallback_candidates(
+    initial_family_snapshots: dict[str, dict],
+    current_snapshot: dict | None,
+    registry_rows: list[dict],
+    pinned_market_id: str | None = None,
+    pinned_family: str | None = None,
+) -> list[dict]:
+    valid_market_ids = {
+        str(row.get("market_id") or "")
+        for row in registry_rows
+        if row.get("market_id") is not None
+    }
+    valid_market_ids.update(
+        str(snap.get("market_id") or "")
+        for snap in initial_family_snapshots.values()
+        if isinstance(snap, dict) and snap.get("market_id") is not None
+    )
+
+    candidates: list[dict] = []
+    seen_ids: set[str] = set()
+
+    def _add(row: dict | None) -> None:
+        if not isinstance(row, dict):
+            return
+        mid = str(row.get("market_id") or "").strip()
+        if not mid or mid in seen_ids:
+            return
+        seen_ids.add(mid)
+        candidates.append(row)
+
+    if isinstance(current_snapshot, dict):
+        current_id = str(current_snapshot.get("market_id") or "").strip()
+        current_family = current_snapshot.get("market_family") or "unknown"
+        if (
+            current_id
+            and current_id in valid_market_ids
+            and not (current_family == "unknown" and "unknown" not in initial_family_snapshots)
+        ):
+            _add(current_snapshot)
+
+    remaining = [snap for snap in initial_family_snapshots.values() if isinstance(snap, dict)]
+    if pinned_market_id:
+        for row in remaining:
+            if str(row.get("market_id") or "") == str(pinned_market_id):
+                _add(row)
+    if pinned_family:
+        for row in remaining:
+            if (row.get("market_family") or "unknown") == pinned_family:
+                _add(row)
+
+    family_rank = {
+        "global_temperature_index": 0,
+        "station_temperature": 1,
+        "sea_ice_extent": 2,
+        "weather_metric": 3,
+        "unknown": 9,
+    }
+    for row in sorted(
+        remaining,
+        key=lambda item: (
+            family_rank.get(str(item.get("market_family") or "unknown"), 9),
+            market_priority(item),
+        ),
+    ):
+        _add(row)
+
+    return candidates
+
+
 def write_family_simple_snapshots(rows: list[dict]) -> dict[str, dict]:
     selected_by_family: dict[str, dict] = {}
     grouped: dict[str, list[dict]] = {}
@@ -120,7 +220,7 @@ def write_family_simple_snapshots(rows: list[dict]) -> dict[str, dict]:
         if selected is None:
             continue
         selected_by_family[family] = selected
-        write_json(family_simple_path(family), selected)
+        _write_json_if_not_older(family_simple_path(family), selected)
 
     return selected_by_family
 
@@ -262,13 +362,19 @@ def extract_location_name(question: str | None) -> str:
         return "UNKNOWN"
 
     lower = question.lower()
-    if " in " in lower and " on " in lower:
-        try:
-            start = lower.index(" in ") + 4
-            end = lower.index(" on ")
-            return question[start:end].strip()
-        except ValueError:
-            return "UNKNOWN"
+    if " in " in lower:
+        start = lower.index(" in ") + 4
+        tail = question[start:]
+        tail_lower = tail.lower()
+        stop_tokens = (" be ", " reach ", " exceed ", " drop ", " fall ", " rise ", " on ", " before ", "?")
+        end = len(tail)
+        for token in stop_tokens:
+            idx = tail_lower.find(token)
+            if idx != -1 and idx < end:
+                end = idx
+        candidate = tail[:end].strip(" ,.?")
+        if candidate:
+            return candidate
 
     return "UNKNOWN"
 
@@ -363,31 +469,33 @@ def aggregate_market_simple(
     simplified: list[dict] = []
 
     for market_id, row in grouped.items():
-        yes_price = row.get("yes_price")
-        no_price = row.get("no_price")
+        yes_raw = row.get("yes_price")
+        no_raw = row.get("no_price")
+        try:
+            yes_price = float(yes_raw) if yes_raw not in (None, "") else None
+        except (TypeError, ValueError):
+            yes_price = None
+        try:
+            no_price = float(no_raw) if no_raw not in (None, "") else None
+        except (TypeError, ValueError):
+            no_price = None
 
         favored_side = None
         market_probability = None
 
         if yes_price is not None and no_price is not None:
-            try:
-                yes_price = float(yes_price)
-                no_price = float(no_price)
-                if yes_price >= no_price:
-                    favored_side = "yes"
-                    market_probability = yes_price
-                else:
-                    favored_side = "no"
-                    market_probability = no_price
-            except Exception:
-                favored_side = None
-                market_probability = None
+            if yes_price >= no_price:
+                favored_side = "yes"
+                market_probability = yes_price
+            else:
+                favored_side = "no"
+                market_probability = no_price
         elif yes_price is not None:
             favored_side = "yes"
-            market_probability = float(yes_price)
+            market_probability = yes_price
         elif no_price is not None:
             favored_side = "no"
-            market_probability = float(no_price)
+            market_probability = no_price
 
         spec = derive_market_band_spec(row.get("market_question"), market_probability)
 
@@ -440,12 +548,38 @@ async def discover_weather_registry() -> tuple[list[dict], list[dict]]:
     snapshot_builder = MarketSnapshotBuilder()
 
     events: list[dict] = []
+    seen_event_ids: set[str] = set()
+
+    def _extend_unique(batch: list[dict]) -> None:
+        for ev in batch:
+            ev_id = str(ev.get("id") or "")
+            if ev_id and ev_id in seen_event_ids:
+                continue
+            if ev_id:
+                seen_event_ids.add(ev_id)
+            events.append(ev)
+
     try:
+        # Weather-tagged active markets (captures live daily Shanghai/HK/NYC station temperature markets)
+        for order_field in ("volume24hr", "id"):
+            try:
+                tagged = gamma.fetch_active_events_sync(
+                    limit=50,
+                    offset=0,
+                    tag_slug="weather",
+                    order=order_field,
+                    ascending=False,
+                )
+                if isinstance(tagged, list):
+                    _extend_unique(tagged)
+            except Exception as tag_exc:
+                print(f"[discovery] weather-tag ({order_field}) warn: {tag_exc}")
+
         for offset in range(0, DISCOVERY_MAX_OFFSET, DISCOVERY_PAGE_SIZE):
             page = gamma.fetch_active_events_sync(limit=DISCOVERY_PAGE_SIZE, offset=offset)
             if not page:
                 break
-            events.extend(page)
+            _extend_unique(page)
     except Exception as exc:
         if not USE_DISCOVERY_CACHE_FALLBACK:
             raise
@@ -497,10 +631,198 @@ async def run_market_stream(asset_ids: list[str], asset_lookup: dict[str, dict])
             )
             if selected is None:
                 return
-            write_json(SIMPLE_PATH, selected)
+            _write_json_if_not_older(SIMPLE_PATH, selected)
 
     stream = PolymarketMarketStream(asset_ids=asset_ids)
     await stream.run(on_event)
+
+
+def _snapshot_age_seconds(path: Path) -> float | None:
+    payload = read_json(path)
+    if not isinstance(payload, dict):
+        return None
+    updated_at = payload.get("updated_at")
+    if not updated_at or not isinstance(updated_at, str):
+        return None
+    try:
+        parsed = datetime.fromisoformat(updated_at.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return max((datetime.now(timezone.utc) - parsed.astimezone(timezone.utc)).total_seconds(), 0.0)
+
+
+def _is_market_closed(market_payload: dict) -> bool:
+    closed = market_payload.get("closed")
+    if isinstance(closed, bool):
+        return closed
+    if isinstance(closed, str):
+        return closed.strip().lower() == "true"
+    return bool(closed)
+
+
+def _fetch_gamma_market_snapshot(base_row: dict) -> dict | None:
+    market_id = str(base_row.get("market_id") or "").strip()
+    if not market_id:
+        return None
+    url = f"https://gamma-api.polymarket.com/markets/{market_id}"
+    with httpx.Client(timeout=15) as client:
+        resp = client.get(url)
+        resp.raise_for_status()
+        market_payload = resp.json()
+    if not isinstance(market_payload, dict):
+        return None
+    if _is_market_closed(market_payload):
+        return None
+
+    outcome_prices_raw = market_payload.get("outcomePrices")
+    if isinstance(outcome_prices_raw, str):
+        try:
+            outcome_prices = json.loads(outcome_prices_raw)
+        except json.JSONDecodeError:
+            outcome_prices = []
+    elif isinstance(outcome_prices_raw, list):
+        outcome_prices = outcome_prices_raw
+    else:
+        outcome_prices = []
+
+    yes_price: float | None = None
+    no_price: float | None = None
+    try:
+        if len(outcome_prices) >= 1 and outcome_prices[0] not in (None, ""):
+            yes_price = float(outcome_prices[0])
+        if len(outcome_prices) >= 2 and outcome_prices[1] not in (None, ""):
+            no_price = float(outcome_prices[1])
+    except (TypeError, ValueError):
+        yes_price = None
+        no_price = None
+
+    favored_side = None
+    market_probability = None
+    if yes_price is not None and no_price is not None:
+        if yes_price >= no_price:
+            favored_side = "yes"
+            market_probability = yes_price
+        else:
+            favored_side = "no"
+            market_probability = no_price
+    elif yes_price is not None:
+        favored_side = "yes"
+        market_probability = yes_price
+    elif no_price is not None:
+        favored_side = "no"
+        market_probability = no_price
+
+    question = market_payload.get("question") or base_row.get("market_question")
+    family = classify_market_family(question)
+    spec = derive_market_band_spec(question, market_probability)
+    return {
+        "market_id": market_id,
+        "market_question": question,
+        "location_name": extract_location_name(question),
+        "updated_at": datetime.now(timezone.utc).isoformat(),
+        "favored_side": favored_side,
+        "market_probability": market_probability,
+        "market_family": family,
+        "market_band": spec.band,
+        "market_band_scheme": spec.scheme,
+        "market_band_label": spec.label,
+        "market_band_lower": spec.lower_threshold,
+        "market_band_upper": spec.upper_threshold,
+        "market_band_unit": spec.unit,
+        "yes_price": yes_price,
+        "no_price": no_price,
+    }
+
+
+async def _fetch_first_open_gamma_snapshot(
+    candidates: list[dict],
+    *,
+    log_prefix: str = "[gamma-fallback]",
+) -> dict | None:
+    for candidate in candidates:
+        market_id = candidate.get("market_id")
+        try:
+            fetched = await asyncio.to_thread(_fetch_gamma_market_snapshot, candidate)
+        except Exception as exc:
+            print(f"{log_prefix} market_id={market_id} fetch warn: {exc}")
+            continue
+        if fetched is not None and has_price_payload(fetched):
+            return fetched
+    return None
+
+
+async def gamma_fallback_loop(
+    initial_family_snapshots: dict[str, dict],
+    registry_rows: list[dict] | None = None,
+    interval_seconds: int = GAMMA_FALLBACK_REFRESH_SECONDS,
+) -> None:
+    if interval_seconds <= 0:
+        return
+    rows = registry_rows or []
+    while True:
+        await asyncio.sleep(interval_seconds)
+        try:
+            age = _snapshot_age_seconds(SIMPLE_PATH)
+            current = read_json(SIMPLE_PATH)
+            is_stale_unknown = (
+                isinstance(current, dict)
+                and (current.get("market_family") or "unknown") == "unknown"
+                and "unknown" not in initial_family_snapshots
+            )
+            if age is not None and age < interval_seconds and not is_stale_unknown:
+                continue
+
+            candidates = select_fallback_candidates(
+                initial_family_snapshots=initial_family_snapshots,
+                current_snapshot=current if isinstance(current, dict) else None,
+                registry_rows=rows,
+                pinned_market_id=PINNED_MARKET_ID,
+                pinned_family=PINNED_MARKET_FAMILY,
+            )
+            refreshed = await _fetch_first_open_gamma_snapshot(candidates)
+            if refreshed is not None:
+                _write_json_if_not_older(family_simple_path(refreshed["market_family"]), refreshed)
+                _write_json_if_not_older(SIMPLE_PATH, refreshed)
+                print(
+                    f"[gamma-fallback] refreshed market_id={refreshed['market_id']} "
+                    f"family={refreshed['market_family']} prob={refreshed['market_probability']}"
+                )
+
+            # Also keep station_temperature family snapshot priced & fresh when available
+            station_path = family_simple_path("station_temperature")
+            station_cur = read_json(station_path)
+            station_needs_refresh = (
+                not isinstance(station_cur, dict)
+                or not has_price_payload(station_cur)
+                or (_snapshot_age_seconds(station_path) or 9999) >= max(interval_seconds * 3, 60)
+            )
+            if station_needs_refresh:
+                station_candidates = [
+                    c
+                    for c in select_fallback_candidates(
+                        initial_family_snapshots=initial_family_snapshots,
+                        current_snapshot=station_cur if isinstance(station_cur, dict) else None,
+                        registry_rows=rows,
+                        pinned_family="station_temperature",
+                    )[:6]
+                    if c.get("market_family") == "station_temperature"
+                ]
+                fetched_st = await _fetch_first_open_gamma_snapshot(
+                    station_candidates,
+                    log_prefix="[gamma-fallback:station_temperature]",
+                )
+                if fetched_st is not None:
+                    _write_json_if_not_older(station_path, fetched_st)
+                    print(
+                        f"[gamma-fallback] refreshed station_temperature "
+                        f"market_id={fetched_st['market_id']} prob={fetched_st['market_probability']}"
+                    )
+        except asyncio.CancelledError:
+            raise
+        except Exception as exc:
+            print(f"[gamma-fallback] warn: {exc}")
 
 
 async def main() -> None:
@@ -517,6 +839,11 @@ async def main() -> None:
     print("=" * 80)
 
     initial_family_snapshots = build_initial_family_snapshots(bundles)
+    unknown_path = family_simple_path("unknown")
+    if "unknown" not in initial_family_snapshots and unknown_path.exists():
+        unknown_path.unlink()
+        print(f"[cleanup] removed stale {unknown_path.name}")
+
     if initial_family_snapshots:
         for family, snapshot in initial_family_snapshots.items():
             existing_family_snapshot = read_json(family_simple_path(family))
@@ -533,6 +860,29 @@ async def main() -> None:
             pinned_market_id=PINNED_MARKET_ID,
             pinned_family=PINNED_MARKET_FAMILY,
         )
+        if (
+            initial_simple is None
+            or (
+                (initial_simple.get("market_family") or "unknown") == "unknown"
+                and "unknown" not in initial_family_snapshots
+            )
+        ):
+            candidates = select_fallback_candidates(
+                initial_family_snapshots=initial_family_snapshots,
+                current_snapshot=None,
+                registry_rows=registry_rows,
+                pinned_market_id=PINNED_MARKET_ID,
+                pinned_family=PINNED_MARKET_FAMILY,
+            )
+            for candidate in candidates:
+                try:
+                    fetched = await asyncio.to_thread(_fetch_gamma_market_snapshot, candidate)
+                    if fetched is not None and has_price_payload(fetched):
+                        initial_simple = fetched
+                        write_json(family_simple_path(fetched["market_family"]), fetched)
+                        break
+                except Exception as exc:
+                    print(f"[startup] gamma market price fetch warn: {exc}")
         if initial_simple is not None:
             write_json(SIMPLE_PATH, initial_simple)
 
@@ -546,9 +896,13 @@ async def main() -> None:
     print(f"Subscribed asset_ids : {len(asset_ids)}")
     print(f"Full snapshot output : {SNAPSHOT_PATH}")
     print(f"Simple state output  : {SIMPLE_PATH}")
+    print(f"Gamma fallback (s)   : {GAMMA_FALLBACK_REFRESH_SECONDS}")
     print("=" * 80)
 
-    await run_market_stream(asset_ids, asset_lookup)
+    await asyncio.gather(
+        run_market_stream(asset_ids, asset_lookup),
+        gamma_fallback_loop(initial_family_snapshots, registry_rows, GAMMA_FALLBACK_REFRESH_SECONDS),
+    )
 
 
 if __name__ == "__main__":

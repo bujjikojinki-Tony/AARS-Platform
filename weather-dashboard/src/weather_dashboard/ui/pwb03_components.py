@@ -18,7 +18,7 @@ def render_probability_comparison_panel(comparison: ProbabilityComparison | None
     if not comparison:
         st.info("No comparison found. Run comparison after a WeatherView exists.")
         if on_compare:
-            st.button("Run Compare", on_click=on_compare, use_container_width=True)
+            st.button("Run Compare", on_click=on_compare, width="stretch")
         return
     st.caption("Active probability remains governed by the accepted PRIMARY engine.")
     badge_cols = st.columns([1, 1, 2])
@@ -28,7 +28,7 @@ def render_probability_comparison_panel(comparison: ProbabilityComparison | None
         render_status_badge(f"Disagreement: {comparison['disagreement_level']}")
     with badge_cols[2]:
         if on_compare:
-            st.button("Re-run Compare", on_click=on_compare, use_container_width=True)
+            st.button("Re-run Compare", on_click=on_compare, width="stretch")
     metric_cols = st.columns(4)
     metric_cols[0].metric("Active Probability", f"{comparison['active_probability'] * 100:.1f}%")
     metric_cols[1].metric("Engine Spread", f"{comparison['spread_between_engines'] * 100:.2f}%")
@@ -46,7 +46,7 @@ def render_probability_comparison_panel(comparison: ProbabilityComparison | None
             }
             for run in comparison["engine_runs"]
         ],
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
     )
     st.markdown(f"**Selection reason:** {comparison['selection_reason']}")
@@ -96,10 +96,10 @@ def render_calibration_history_panel() -> None:
         st.session_state["pwb03_calibration_items"] = res.get("results") or []
         st.session_state["pwb03_calibration_message"] = "Calibration results created."
 
-    col_a.button("Load by Engine", use_container_width=True, on_click=_load_by_engine)
-    col_b.button("Load by Market", use_container_width=True, on_click=_load_by_market)
-    col_c.button("Record Hit", use_container_width=True, on_click=_record_hit)
-    col_d.button("Calibrate", use_container_width=True, on_click=_calibrate)
+    col_a.button("Load by Engine", width="stretch", on_click=_load_by_engine)
+    col_b.button("Load by Market", width="stretch", on_click=_load_by_market)
+    col_c.button("Record Hit", width="stretch", on_click=_record_hit)
+    col_d.button("Calibrate", width="stretch", on_click=_calibrate)
 
     if st.session_state.get("pwb03_calibration_message"):
         st.info(str(st.session_state["pwb03_calibration_message"]))
@@ -119,7 +119,7 @@ def render_calibration_history_panel() -> None:
             }
             for item in items
         ],
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
     )
 
@@ -127,7 +127,7 @@ def render_calibration_history_panel() -> None:
 def render_probability_engine_registry_table() -> None:
     st.markdown("### Probability Engine Registry")
     st.caption("Active and shadow probability engines. Shadow engines cannot drive trading.")
-    if st.button("Load Engines", use_container_width=True):
+    if st.button("Load Engines", width="stretch"):
         st.session_state["pwb03_engines_payload"] = apiGet("/api/probability/engines")
     payload = cast(dict | None, st.session_state.get("pwb03_engines_payload"))
     if not payload:
@@ -147,13 +147,13 @@ def render_probability_engine_registry_table() -> None:
             }
             for engine in engines
         ],
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
     )
     st.caption(f"Primary: {(payload.get('primary') or {}).get('engine_id') or '-'}")
     if engines:
         target_engine = st.selectbox("Promotion target", [engine["engine_id"] for engine in engines], key="pwb03_promotion_target")
-        if st.button("Evaluate", use_container_width=True):
+        if st.button("Evaluate", width="stretch"):
             result = apiPost(f"/api/probability/promotion/{target_engine}")
             if result.get("status") == "ok" and result.get("decision"):
                 decision = result["decision"]

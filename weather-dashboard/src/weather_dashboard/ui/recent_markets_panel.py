@@ -114,7 +114,7 @@ def render_recent_markets_panel(recent_markets: list[dict]) -> None:
                 if st.button(
                     pin_label,
                     key=f"recent_pin_{idx}_{item.get('market_id')}",
-                    use_container_width=True,
+                    width="stretch",
                 ):
                     if is_pinned:
                         _clear_recent_pin()

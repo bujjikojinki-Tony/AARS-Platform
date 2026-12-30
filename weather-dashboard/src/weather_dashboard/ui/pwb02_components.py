@@ -47,7 +47,7 @@ def render_weather_sources_table(sources: list[dict] | None) -> None:
             }
             for item in items
         ],
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
     )
 

@@ -154,7 +154,7 @@ def render_activation_readiness_review_panel() -> None:
     for idx, (label, fn) in enumerate(actions):
         col = action_cols[idx % 3]
         with col:
-            if st.button(label, key=f"pwb10_{label.lower().replace(' ', '_')}", use_container_width=True):
+            if st.button(label, key=f"pwb10_{label.lower().replace(' ', '_')}", width="stretch"):
                 fn(state)
 
     if state.get("message"):
@@ -177,7 +177,7 @@ def render_activation_readiness_review_panel() -> None:
     st.markdown("#### Recent Activation Readiness Reviews")
     review_rows = _review_rows(list(cast(list[ActivationReadinessReviewRecord], state.get("reviews") or [])))
     if review_rows:
-        st.dataframe(review_rows, use_container_width=True, hide_index=True)
+        st.dataframe(review_rows, width="stretch", hide_index=True)
     else:
         st.caption("No activation readiness reviews loaded.")
 
@@ -187,7 +187,7 @@ def render_activation_readiness_review_panel() -> None:
     if bundle:
         st.dataframe(
             _review_rows(list(bundle.get("activation_readiness_reviews") or [])),
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
 

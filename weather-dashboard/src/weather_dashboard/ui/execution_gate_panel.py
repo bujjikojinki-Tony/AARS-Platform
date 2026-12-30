@@ -76,7 +76,7 @@ def render_execution_gate_panel(
         if st.button(
             "Write Pending Intent",
             key=f"{key_prefix}_write_execution_intent_{gate['market_id'] or 'none'}",
-            use_container_width=True,
+            width="stretch",
             disabled=not gate["can_write_intent"],
             help="Writes a dry-run order intent for the execution gateway. It does not place a trade.",
         ):
@@ -866,7 +866,7 @@ def _render_readiness_checklist(groups: dict) -> None:
             if not rows:
                 render_compact_note(empty_text, tone="info")
             else:
-                st.dataframe(rows, use_container_width=True, hide_index=True)
+                st.dataframe(rows, width="stretch", hide_index=True)
 
 
 def _readiness_check_rows(checks: list[dict]) -> list[dict]:
@@ -926,7 +926,7 @@ def _render_dev_execution_harness(
             if st.button(
                 "DEV: Add Market To Whitelist",
                 key=f"{key_prefix}_dev_whitelist_{market_id or 'none'}",
-                use_container_width=True,
+                width="stretch",
                 disabled=not bool(market_id),
             ):
                 added = ensure_market_in_dev_whitelist(whitelist_path, market_id)
@@ -945,7 +945,7 @@ def _render_dev_execution_harness(
             if st.button(
                 "DEV: Create Local Approval",
                 key=f"{key_prefix}_dev_approval_{intent.get('intent_id', 'none')}",
-                use_container_width=True,
+                width="stretch",
                 disabled=not bool(intent.get("intent_id")),
             ):
                 approval = create_local_test_approval(
@@ -970,7 +970,7 @@ def _render_gateway_dry_run_control(last_intent: dict, gateway_dir: Path, *, key
         if st.button(
             "Run Gateway Dry-Run Check",
             key=f"{key_prefix}_gateway_dry_run_{intent_path.name}",
-            use_container_width=True,
+            width="stretch",
             disabled=not intent_path.exists(),
             help="Validate this exact pending intent through execution-gateway without consuming the pending file.",
         ):

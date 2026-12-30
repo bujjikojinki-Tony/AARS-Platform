@@ -369,7 +369,7 @@ def render_model_validation_panel(
                 for item in family_scan_rows
                 if isinstance(item, dict)
             ]
-            st.dataframe(rows, use_container_width=True, hide_index=True)
+            st.dataframe(rows, width="stretch", hide_index=True)
         else:
             st.info("No family anomaly scan available yet.")
 
@@ -407,7 +407,7 @@ def render_model_validation_panel(
                 for item in rollout.get("family_summaries") or []
                 if isinstance(item, dict)
             ]
-            st.dataframe(rows, use_container_width=True, hide_index=True)
+            st.dataframe(rows, width="stretch", hide_index=True)
         else:
             st.info("No family rollout breakdown available yet.")
 
@@ -441,7 +441,7 @@ def render_model_validation_panel(
                 for item in trend_windows
                 if isinstance(item, dict)
             ]
-            st.dataframe(rows, use_container_width=True, hide_index=True)
+            st.dataframe(rows, width="stretch", hide_index=True)
         else:
             st.info("No family rollout trend available yet.")
 
@@ -478,7 +478,7 @@ def render_model_validation_panel(
                 for item in watchlist_rows
                 if isinstance(item, dict)
             ]
-            st.dataframe(rows, use_container_width=True, hide_index=True)
+            st.dataframe(rows, width="stretch", hide_index=True)
         else:
             st.info("No family rollout watchlist available yet.")
 
@@ -530,7 +530,7 @@ def _render_validation_diagnostics(
         if family_validation:
             st.markdown("**Family Validation**")
             rows = [{"family": family, **payload} for family, payload in family_validation.items()]
-            st.dataframe(rows, use_container_width=True, hide_index=True)
+            st.dataframe(rows, width="stretch", hide_index=True)
         else:
             st.info("No family validation breakdown available yet.")
 
@@ -541,7 +541,7 @@ def _render_validation_diagnostics(
         ) or []
         if model_curve:
             st.markdown("**Calibration Curve**")
-            st.dataframe(model_curve, use_container_width=True, hide_index=True)
+            st.dataframe(model_curve, width="stretch", hide_index=True)
         else:
             st.info("No calibration curve available yet.")
     with lower2:
@@ -565,7 +565,7 @@ def _render_validation_diagnostics(
             if family_breakdown:
                 st.markdown("**Backtest Family Breakdown**")
                 rows = [{"family": family, **payload} for family, payload in family_breakdown.items()]
-                st.dataframe(rows, use_container_width=True, hide_index=True)
+                st.dataframe(rows, width="stretch", hide_index=True)
         else:
             st.info("No backtest report available yet.")
 
@@ -589,7 +589,7 @@ def _render_validation_diagnostics(
                 st.markdown("**Resolver Status Counts**")
                 st.dataframe(
                     [{"status": status, "count": count} for status, count in status_counts.items()],
-                    use_container_width=True,
+                    width="stretch",
                     hide_index=True,
                 )
         else:
@@ -598,7 +598,7 @@ def _render_validation_diagnostics(
         edge_deciles = model_validation_report.get("edge_deciles") or []
         if edge_deciles:
             st.markdown("**Edge Deciles**")
-            st.dataframe(edge_deciles, use_container_width=True, hide_index=True)
+            st.dataframe(edge_deciles, width="stretch", hide_index=True)
         else:
             st.info("No edge decile breakdown available yet.")
 

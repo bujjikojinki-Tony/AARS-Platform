@@ -68,7 +68,7 @@ def render_timeline_panel(
     st.caption("Showing the latest 5 timeline rows by default. Enable full rows only when auditing history.")
     st.dataframe(
         preview.head(5),
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
     )
     if len(preview) > 5 and st.checkbox(
@@ -78,6 +78,6 @@ def render_timeline_panel(
     ):
         st.dataframe(
             preview,
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )

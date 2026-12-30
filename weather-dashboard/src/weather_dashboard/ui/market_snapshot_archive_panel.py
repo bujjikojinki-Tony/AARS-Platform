@@ -152,7 +152,7 @@ def render_market_snapshot_archive_panel() -> None:
         with col:
             if label == "Load Market Series":
                 continue
-            if st.button(label, use_container_width=True):
+            if st.button(label, width="stretch"):
                 action(state)
 
     lookup_cols = st.columns([2, 1], gap="small")
@@ -165,7 +165,7 @@ def render_market_snapshot_archive_panel() -> None:
     with lookup_cols[1]:
         st.write("")
         st.write("")
-        if st.button("Load Market Series", key="pwb04e_load_market_series", use_container_width=True):
+        if st.button("Load Market Series", key="pwb04e_load_market_series", width="stretch"):
             load_market_series(state)
 
     if state.get("message"):
@@ -192,7 +192,7 @@ def render_market_snapshot_archive_panel() -> None:
         list(cast(list[MarketSnapshotArchiveRecord], state.get("recent_snapshots") or []))
     )
     if recent_rows:
-        st.dataframe(recent_rows, use_container_width=True, hide_index=True)
+        st.dataframe(recent_rows, width="stretch", hide_index=True)
     else:
         st.caption("No recent snapshots loaded.")
 
@@ -203,7 +203,7 @@ def render_market_snapshot_archive_panel() -> None:
             f"Market `{series['market_id']}` with {series['count']} snapshots from "
             f"`{series.get('first_archived_at') or '—'}` to `{series.get('last_archived_at') or '—'}`."
         )
-        st.dataframe(_series_rows(series), use_container_width=True, hide_index=True)
+        st.dataframe(_series_rows(series), width="stretch", hide_index=True)
     else:
         st.caption("No market series loaded.")
 

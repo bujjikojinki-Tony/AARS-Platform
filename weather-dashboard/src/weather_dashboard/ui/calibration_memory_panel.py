@@ -201,7 +201,7 @@ def render_calibration_memory_panel() -> None:
     for idx, (label, fn) in enumerate(action_rows):
         col = action_cols[idx % 4]
         with col:
-            if st.button(label, key=f"pwb05_{label.lower().replace(' ', '_')}", use_container_width=True):
+            if st.button(label, key=f"pwb05_{label.lower().replace(' ', '_')}", width="stretch"):
                 fn(state)
 
     if state.get("message"):
@@ -229,14 +229,14 @@ def render_calibration_memory_panel() -> None:
     st.markdown("#### Recent Calibration Samples")
     sample_rows = _sample_rows(list(cast(list[CalibrationSample], state.get("samples") or [])))
     if sample_rows:
-        st.dataframe(sample_rows, use_container_width=True, hide_index=True)
+        st.dataframe(sample_rows, width="stretch", hide_index=True)
     else:
         st.caption("No calibration samples loaded.")
 
     st.markdown("#### Recent Backtest Memory Records")
     backtest_rows = _backtest_rows(list(cast(list[BacktestMemoryRecord], state.get("backtests") or [])))
     if backtest_rows:
-        st.dataframe(backtest_rows, use_container_width=True, hide_index=True)
+        st.dataframe(backtest_rows, width="stretch", hide_index=True)
     else:
         st.caption("No backtest memory records loaded.")
 
@@ -250,12 +250,12 @@ def render_calibration_memory_panel() -> None:
         )
         st.dataframe(
             _sample_rows(list(bundle.get("calibration_samples") or [])),
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
         st.dataframe(
             _backtest_rows(list(bundle.get("backtest_memory_records") or [])),
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
     else:

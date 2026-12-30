@@ -155,7 +155,7 @@ def render_execution_queue_review_panel() -> None:
     for idx, (label, fn) in enumerate(actions):
         col = action_cols[idx % 3]
         with col:
-            if st.button(label, key=f"pwb08_{label.lower().replace(' ', '_')}", use_container_width=True):
+            if st.button(label, key=f"pwb08_{label.lower().replace(' ', '_')}", width="stretch"):
                 fn(state)
 
     if state.get("message"):
@@ -181,7 +181,7 @@ def render_execution_queue_review_panel() -> None:
     st.markdown("#### Recent Execution Queue Reviews")
     review_rows = _review_rows(list(cast(list[ExecutionQueueReviewRecord], state.get("reviews") or [])))
     if review_rows:
-        st.dataframe(review_rows, use_container_width=True, hide_index=True)
+        st.dataframe(review_rows, width="stretch", hide_index=True)
     else:
         st.caption("No execution queue reviews loaded.")
 
@@ -191,7 +191,7 @@ def render_execution_queue_review_panel() -> None:
     if bundle:
         st.dataframe(
             _review_rows(list(bundle.get("execution_queue_reviews") or [])),
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
 

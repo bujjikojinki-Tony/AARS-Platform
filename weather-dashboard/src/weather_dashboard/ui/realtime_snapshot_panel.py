@@ -33,4 +33,4 @@ def render_realtime_snapshot_panel(snapshot_payload: dict | None) -> None:
         "last_trade_price",
     ]
     existing = [c for c in display_cols if c in df.columns]
-    st.dataframe(df[existing], use_container_width=True, hide_index=True)
+    st.dataframe(df[existing], width="stretch", hide_index=True)

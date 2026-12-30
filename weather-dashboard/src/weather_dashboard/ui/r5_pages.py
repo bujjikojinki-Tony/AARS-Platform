@@ -193,7 +193,7 @@ def render_r5_command_page(
     if action_cols[0].button(
         "Open Workstation",
         key=f"cmd_open_workstation_{sanitize_text(str(market_id or city))}",
-        use_container_width=True,
+        width="stretch",
     ):
         if on_open_workstation is not None:
             on_open_workstation()
@@ -201,7 +201,7 @@ def render_r5_command_page(
     action_cols[1].button(
         "Command Context",
         key=f"cmd_context_state_{sanitize_text(str(market_id or city))}",
-        use_container_width=True,
+        width="stretch",
         disabled=True,
     )
     action_cols[2].caption(f"Entry Source: {entry_source} · Reason: {entry_reason}")
@@ -210,7 +210,7 @@ def render_r5_command_page(
     if tool_cols[0].button(
         "Refresh",
         key=f"cmd_refresh_{sanitize_text(str(market_id or city))}",
-        use_container_width=True,
+        width="stretch",
     ):
         _write_ui_action_audit("command_refresh", market_id=market_id, page="command", detail={"city": city})
         st.toast("Command context refreshed.", icon="🔄")
@@ -232,13 +232,13 @@ def render_r5_command_page(
         ),
         file_name=f"command_context_{sanitize_text(str(market_id))}.json",
         mime="application/json",
-        use_container_width=True,
+        width="stretch",
         key=f"cmd_export_context_{sanitize_text(str(market_id or city))}",
     )
     if tool_cols[2].button(
         "View History",
         key=f"cmd_view_history_{sanitize_text(str(market_id or city))}",
-        use_container_width=True,
+        width="stretch",
     ):
         _navigate_page(
             source_page="command",
@@ -291,7 +291,7 @@ def render_r5_command_page(
         if st.button(
             "View Gate Detail",
             key=f"cmd_gate_detail_{sanitize_text(str(market_id or city))}",
-            use_container_width=True,
+            width="stretch",
         ):
             st.session_state["r5_last_gate_detail_market"] = market_id
             _write_ui_action_audit("view_gate_detail", market_id=market_id, page="command")
@@ -433,7 +433,7 @@ def render_r5_command_page(
                 if st.button(
                     f"{label}",
                     key=f"cmd_live_{sanitize_text(str(market_id or city))}_{sanitize_text(label)}",
-                    use_container_width=True,
+                    width="stretch",
                     disabled=disabled,
                     help=help_text,
                 ):
@@ -496,7 +496,7 @@ def render_r5_command_page(
         if note_actions[0].button(
             "Save Note",
             key=f"cmd_save_note_{sanitize_text(str(market_id or city))}",
-            use_container_width=True,
+            width="stretch",
         ):
             st.session_state["command_saved_note"] = {
                 "market_id": market_id,
@@ -532,7 +532,7 @@ def render_r5_command_page(
         if auth_actions[0].button(
             "View Gateway Detail",
             key=f"cmd_gateway_detail_{sanitize_text(str(market_id or city))}",
-            use_container_width=True,
+            width="stretch",
         ):
             st.session_state["command_gateway_detail_market"] = market_id
             _write_ui_action_audit("view_gateway_detail", market_id=market_id, page="command")
@@ -540,7 +540,7 @@ def render_r5_command_page(
         auth_actions[1].button(
             "Request Approval",
             key=f"cmd_request_approval_{sanitize_text(str(market_id or city))}",
-            use_container_width=True,
+            width="stretch",
             disabled=request_approval_decision.disabled,
             help=None if request_approval_decision.allowed else request_approval_decision.reason,
         )
@@ -575,7 +575,7 @@ def render_r5_command_page(
         if st.button(
             "Open In Workstation",
             key=f"cmd_context_open_workstation_{sanitize_text(str(market_id or city))}",
-            use_container_width=True,
+            width="stretch",
         ):
             _write_ui_action_audit("open_workstation", market_id=market_id, page="command")
             if on_open_workstation is not None:
@@ -624,7 +624,7 @@ def render_r5_workstation_page(
     if action_cols[0].button(
         "Review in Command",
         key=f"wk_send_to_command_{sanitize_text(str(view.get('selected_market_id') or city))}",
-        use_container_width=True,
+        width="stretch",
     ):
         if on_send_to_command is not None:
             on_send_to_command()
@@ -632,7 +632,7 @@ def render_r5_workstation_page(
     action_cols[1].button(
         "Workstation Context",
         key=f"wk_context_state_{sanitize_text(str(view.get('selected_market_id') or city))}",
-        use_container_width=True,
+        width="stretch",
         disabled=True,
     )
     action_cols[2].caption(f"Entry Source: {entry_source} · Reason: {entry_reason}")
@@ -641,7 +641,7 @@ def render_r5_workstation_page(
     if tool_cols[0].button(
         "Open Charts",
         key=f"wk_open_charts_{sanitize_text(str(view.get('selected_market_id') or city))}",
-        use_container_width=True,
+        width="stretch",
     ):
         _navigate_page(
             source_page="workstation",
@@ -657,13 +657,13 @@ def render_r5_workstation_page(
         data=json.dumps(view, ensure_ascii=False, indent=2),
         file_name=f"workstation_{sanitize_text(str(view.get('selected_market_id') or city))}.json",
         mime="application/json",
-        use_container_width=True,
+        width="stretch",
         key=f"wk_export_{sanitize_text(str(view.get('selected_market_id') or city))}",
     )
     if tool_cols[2].button(
         "Review Evidence",
         key=f"wk_open_evidence_{sanitize_text(str(view.get('selected_market_id') or city))}",
-        use_container_width=True,
+        width="stretch",
     ):
         _navigate_page(
             source_page="workstation",
@@ -726,7 +726,7 @@ def render_r5_workstation_page(
         if st.button(
             "View Gate Detail",
             key=f"wk_gate_detail_{sanitize_text(current_market_id)}",
-            use_container_width=True,
+            width="stretch",
         ):
             st.session_state["workstation_last_gate_detail_market"] = current_market_id
             _write_ui_action_audit("view_gate_detail", market_id=current_market_id, page="workstation")
@@ -778,7 +778,7 @@ def render_r5_workstation_page(
             if st.button(
                 "View Validation Detail",
                 key=f"wk_validation_detail_{sanitize_text(str(view.get('selected_market_id') or city))}",
-                use_container_width=True,
+                width="stretch",
             ):
                 _navigate_page(
                     source_page="workstation",
@@ -853,7 +853,7 @@ def render_r5_workstation_page(
         if st.button(
             "Open Workstation Assistant",
             key=f"wk_assistant_{sanitize_text(str(view.get('selected_market_id') or city))}",
-            use_container_width=True,
+            width="stretch",
         ):
             _write_ui_action_audit("open_workstation_assistant", market_id=current_market_id, page="workstation")
             st.toast("Workstation assistant context prepared.", icon="🤖")
@@ -864,7 +864,7 @@ def render_r5_workstation_page(
     if action_row_one[0].button(
         "Add To Focus" if current_market_id not in focus_ids else "Focused",
         key=f"wk_focus_{sanitize_text(current_market_id)}",
-        use_container_width=True,
+        width="stretch",
         disabled=current_market_id in focus_ids,
     ):
         focus_ids.add(current_market_id)
@@ -874,7 +874,7 @@ def render_r5_workstation_page(
     if action_row_one[1].button(
         "Mute Signal",
         key=f"wk_mute_{sanitize_text(current_market_id)}",
-        use_container_width=True,
+        width="stretch",
     ):
         st.session_state["workstation_last_muted_market"] = current_market_id
         _write_ui_action_audit("mute_signal", market_id=current_market_id, page="workstation")
@@ -882,7 +882,7 @@ def render_r5_workstation_page(
     if action_row_one[2].button(
         "Create Alert Rule",
         key=f"wk_create_rule_{sanitize_text(current_market_id)}",
-        use_container_width=True,
+        width="stretch",
     ):
         _navigate_page(
             source_page="workstation",
@@ -898,14 +898,14 @@ def render_r5_workstation_page(
         data=json.dumps(view, ensure_ascii=False, indent=2),
         file_name=f"workstation_report_{sanitize_text(current_market_id)}.json",
         mime="application/json",
-        use_container_width=True,
+        width="stretch",
         key=f"wk_export_report_{sanitize_text(current_market_id)}",
     )
     action_row_two = st.columns(3, gap="small")
     if action_row_two[0].button(
         "Share Context",
         key=f"wk_share_{sanitize_text(current_market_id)}",
-        use_container_width=True,
+        width="stretch",
     ):
         st.session_state["workstation_last_shared_market"] = current_market_id
         _write_ui_action_audit("share_context", market_id=current_market_id, page="workstation")
@@ -913,7 +913,7 @@ def render_r5_workstation_page(
     if action_row_two[1].button(
         "Open History",
         key=f"wk_history_{sanitize_text(current_market_id)}",
-        use_container_width=True,
+        width="stretch",
     ):
         _navigate_page(
             source_page="workstation",
@@ -932,7 +932,7 @@ def render_r5_workstation_page(
     if action_row_two[2].button(
         "Save Note",
         key=f"wk_save_note_{sanitize_text(current_market_id)}",
-        use_container_width=True,
+        width="stretch",
     ):
         st.session_state["workstation_saved_note"] = {
             "market_id": current_market_id,
@@ -953,11 +953,11 @@ def render_r5_pipeline_page() -> None:
     st.html(_page_header("PIPELINE", "数据管道与处理流程", "LIVE"))
     active_tab = _render_live_tabs(["Overview", "Scanner Health", "Data Sources", "Jobs", "Logs"], key="pipeline_active_tab")
     pipeline_actions = st.columns([1, 1, 1, 3], gap="small")
-    if pipeline_actions[0].button("Run Diagnostics", key="pipeline_run_diagnostics", use_container_width=True):
+    if pipeline_actions[0].button("Run Diagnostics", key="pipeline_run_diagnostics", width="stretch"):
         _navigate_page(source_page="pipeline", target_page="system", entry_reason="run_diagnostics")
         st.toast("Opening System diagnostics controls.", icon="🩺")
         st.rerun()
-    if pipeline_actions[1].button("Open Data Sources", key="pipeline_open_data_sources", use_container_width=True):
+    if pipeline_actions[1].button("Open Data Sources", key="pipeline_open_data_sources", width="stretch"):
         _navigate_page(source_page="pipeline", target_page="data_sources", entry_reason="open_data_sources")
         st.toast("Opening Data & Sources from Pipeline.", icon="🧰")
         st.rerun()
@@ -966,7 +966,7 @@ def render_r5_pipeline_page() -> None:
         data=json.dumps({"page": "pipeline", "exported_at": datetime.now(timezone.utc).isoformat()}, ensure_ascii=False, indent=2),
         file_name="pipeline_snapshot.json",
         mime="application/json",
-        use_container_width=True,
+        width="stretch",
         key="pipeline_export_snapshot",
     )
     pipeline_actions[3].caption("Pipeline controls are now live and route into System / Data & Sources instead of decorative chrome.")
@@ -1143,10 +1143,10 @@ def render_r5_markets_page(df: pd.DataFrame | None) -> None:
     )
     total_pages = max(1, (total_rows + int(page_size) - 1) // int(page_size)) if total_rows else 1
     current_page = max(1, min(int(st.session_state.get("markets_current_page", 1)), total_pages))
-    if paging_cols[1].button("‹ Prev", key="markets_page_prev", use_container_width=True, disabled=current_page <= 1):
+    if paging_cols[1].button("‹ Prev", key="markets_page_prev", width="stretch", disabled=current_page <= 1):
         st.session_state["markets_current_page"] = current_page - 1
         st.rerun()
-    if paging_cols[2].button("Next ›", key="markets_page_next", use_container_width=True, disabled=current_page >= total_pages):
+    if paging_cols[2].button("Next ›", key="markets_page_next", width="stretch", disabled=current_page >= total_pages):
         st.session_state["markets_current_page"] = current_page + 1
         st.rerun()
     selected_page = paging_cols[3].selectbox(
@@ -1243,7 +1243,7 @@ def render_r5_markets_page(df: pd.DataFrame | None) -> None:
             ),
         )
         market_actions = st.columns(2, gap="small")
-        if market_actions[0].button("View Workstation", key=f"markets_view_ws_{sanitize_text(selected['market'])}", use_container_width=True):
+        if market_actions[0].button("View Workstation", key=f"markets_view_ws_{sanitize_text(selected['market'])}", width="stretch"):
             _set_markets_result(
                 "Workstation opened",
                 f"Handed {selected['market']} to Workstation with inventory context.",
@@ -1258,7 +1258,7 @@ def render_r5_markets_page(df: pd.DataFrame | None) -> None:
             )
             st.toast(f"Opening workstation for {selected['market']}.", icon="🔎")
             st.rerun()
-        if market_actions[1].button("Open Evidence", key=f"markets_open_ev_{sanitize_text(selected['market'])}", use_container_width=True):
+        if market_actions[1].button("Open Evidence", key=f"markets_open_ev_{sanitize_text(selected['market'])}", width="stretch"):
             _set_markets_result(
                 "Evidence opened",
                 f"Handed {selected['market']} to Evidence / Raw with inventory context.",
@@ -1274,7 +1274,7 @@ def render_r5_markets_page(df: pd.DataFrame | None) -> None:
             st.toast(f"Opening evidence for {selected['market']}.", icon="🧾")
             st.rerun()
         market_actions_2 = st.columns(2, gap="small")
-        if market_actions_2[0].button("Add / Remove Focus", key=f"markets_focus_toggle_{sanitize_text(selected['market'])}", use_container_width=True):
+        if market_actions_2[0].button("Add / Remove Focus", key=f"markets_focus_toggle_{sanitize_text(selected['market'])}", width="stretch"):
             focus_key = "r5_focus_market_ids"
             current = {str(item) for item in st.session_state.get(focus_key, []) if str(item).strip()}
             market_key = selected.get("market_id") or sanitize_text(selected["market"])
@@ -1305,7 +1305,7 @@ def render_r5_markets_page(df: pd.DataFrame | None) -> None:
             if isinstance(item, dict)
         }
         hide_label = "Restore Market" if selected_market_id in removed_ids else "Hide Market"
-        if market_actions_2[1].button(hide_label, key=f"markets_hide_{sanitize_text(selected['market'])}", use_container_width=True):
+        if market_actions_2[1].button(hide_label, key=f"markets_hide_{sanitize_text(selected['market'])}", width="stretch"):
             if selected_market_id in removed_ids:
                 removed_rows[:] = [
                     item
@@ -1441,7 +1441,7 @@ def render_r5_charts_page(df: pd.DataFrame | None, history_df: pd.DataFrame | No
     active_preset = preset_cols[0].selectbox("Preset", presets, index=presets.index(default_preset), key="charts_active_preset")
     market_scope = preset_cols[1].selectbox("Market", ["All", "Current Context", "New York, US", "Houston, US", "London, UK"], key="charts_market_scope")
     time_window = preset_cols[2].selectbox("Window", ["Last 7 Days", "Last 24 Hours", "Last 30 Days"], key="charts_time_window")
-    if preset_cols[3].button("Apply Chart View", key="charts_apply_view", use_container_width=True):
+    if preset_cols[3].button("Apply Chart View", key="charts_apply_view", width="stretch"):
         _write_ui_action_audit(
             "apply_chart_view",
             page="charts",
@@ -1465,21 +1465,21 @@ def render_r5_charts_page(df: pd.DataFrame | None, history_df: pd.DataFrame | No
             items=default_market_evidence_curve_legend_items(),
         )
     _panel("Market Evidence Timeline (同轴证据图)", "")
-    st.plotly_chart(_market_evidence_timeline_chart(), use_container_width=True, config={"displayModeBar": False})
+    st.plotly_chart(_market_evidence_timeline_chart(), width="stretch", config={"displayModeBar": False})
     c1, c2 = st.columns(2, gap="small")
     with c1:
         _panel("Anomaly Score Over Time (风险总趋势)", "")
-        st.plotly_chart(_line_chart(["New York, US", "Houston, US", "London, UK", "São Paulo, BR"]), use_container_width=True, config={"displayModeBar": False})
+        st.plotly_chart(_line_chart(["New York, US", "Houston, US", "London, UK", "São Paulo, BR"]), width="stretch", config={"displayModeBar": False})
         _panel("Forecast vs Observation Bias (预报与观测偏差)", "")
-        st.plotly_chart(_bar_line_chart(), use_container_width=True, config={"displayModeBar": False})
+        st.plotly_chart(_bar_line_chart(), width="stretch", config={"displayModeBar": False})
         _panel("Market Alerts Over Time (市场告警趋势)", "")
-        st.plotly_chart(_stacked_bar_chart(), use_container_width=True, config={"displayModeBar": False})
+        st.plotly_chart(_stacked_bar_chart(), width="stretch", config={"displayModeBar": False})
     with c2:
         _panel("Opportunity Score Distribution (机会分数分布)", "")
-        st.plotly_chart(_hist_chart(), use_container_width=True, config={"displayModeBar": False})
+        st.plotly_chart(_hist_chart(), width="stretch", config={"displayModeBar": False})
         _panel("Data Freshness by Source (数据新鲜度 - 技术源)", _freshness_heatmap())
         _panel("Validation Coverage (验证覆盖率均值)", "")
-        st.plotly_chart(_validation_line_chart(), use_container_width=True, config={"displayModeBar": False})
+        st.plotly_chart(_validation_line_chart(), width="stretch", config={"displayModeBar": False})
 
 
 def render_r5_history_page(history_df: pd.DataFrame | None) -> None:
@@ -1493,7 +1493,7 @@ def render_r5_history_page(history_df: pd.DataFrame | None) -> None:
     market_filter = history_filters[1].selectbox("Market", ["All", *sorted({row[1] for row in rows + ui_audit_rows})], key="history_market_filter")
     event_filter = history_filters[2].selectbox("Event Type", ["All", *sorted({row[2] for row in rows + ui_audit_rows})], key="history_event_filter")
     severity_filter = history_filters[3].selectbox("Severity", ["All", *sorted({row[3] for row in rows + ui_audit_rows})], key="history_severity_filter")
-    if history_filters[4].button("Open Replay", key="history_open_replay", use_container_width=True):
+    if history_filters[4].button("Open Replay", key="history_open_replay", width="stretch"):
         _write_ui_action_audit("open_replay", page="history")
         st.toast("Replay context opened from History.", icon="🎞️")
     history_filters[5].download_button(
@@ -1501,7 +1501,7 @@ def render_r5_history_page(history_df: pd.DataFrame | None) -> None:
         data=json.dumps(rows, ensure_ascii=False, indent=2),
         file_name="history_rows.json",
         mime="application/json",
-        use_container_width=True,
+        width="stretch",
         key="history_export_rows",
     )
     combined_rows = rows + ui_audit_rows
@@ -1558,7 +1558,7 @@ def render_r5_history_page(history_df: pd.DataFrame | None) -> None:
                 ]
             ),
         )
-        if st.button("Open Replay", key="history_open_replay_side", use_container_width=True):
+        if st.button("Open Replay", key="history_open_replay_side", width="stretch"):
             _write_ui_action_audit("open_replay", page="history", detail={"selected_event": "market_anomaly_event.v2"})
             st.toast("Replay detail opened.", icon="🎞️")
 
@@ -1615,13 +1615,13 @@ def render_r5_evidence_page(df: pd.DataFrame | None) -> None:
         type_options = ["All", "Scanner", "Router", "Gateway"]
     type_choice = evidence_filters[2].selectbox("Data Type", type_options, key=f"evidence_type_filter_{sanitize_text(active_tab)}")
     time_choice = evidence_filters[3].selectbox("Window", ["Last 24 Hours", "Last 12 Hours", "Last 6 Hours"], key="evidence_window_filter")
-    preview_clicked = evidence_filters[4].button("Preview", key="evidence_preview", use_container_width=True)
+    preview_clicked = evidence_filters[4].button("Preview", key="evidence_preview", width="stretch")
     export_clicked = evidence_filters[5].download_button(
         "Download",
         data=json.dumps({"market": market_choice, "source": source_choice, "type": type_choice, "window": time_choice}, ensure_ascii=False, indent=2),
         file_name="evidence_filter_export.json",
         mime="application/json",
-        use_container_width=True,
+        width="stretch",
         key="evidence_download",
     )
     if preview_clicked:
@@ -1675,7 +1675,7 @@ def render_r5_evidence_page(df: pd.DataFrame | None) -> None:
             ),
         )
         evidence_actions = st.columns(2, gap="small")
-        if evidence_actions[0].button("Open Workstation", key="evidence_open_workstation", use_container_width=True):
+        if evidence_actions[0].button("Open Workstation", key="evidence_open_workstation", width="stretch"):
             _navigate_page(
                 source_page="evidence_raw",
                 target_page="workstation",
@@ -1685,7 +1685,7 @@ def render_r5_evidence_page(df: pd.DataFrame | None) -> None:
             )
             st.toast("Opening Workstation from Evidence / Raw.", icon="🔎")
             st.rerun()
-        if evidence_actions[1].button("Open History", key="evidence_open_history", use_container_width=True):
+        if evidence_actions[1].button("Open History", key="evidence_open_history", width="stretch"):
             _navigate_page(
                 source_page="evidence_raw",
                 target_page="history",
@@ -1814,10 +1814,10 @@ def _render_workstation_secondary_tab(tab: str, *, current_market_id: str, city:
     rows = panels.get(tab, panels["Observations"])
     _panel(f"{tab} Detail", _html_table(["Field", "Value"], rows))
     action_cols = st.columns([1, 1, 4], gap="small")
-    if action_cols[0].button("Review Evidence", key=f"wk_tab_evidence_{sanitize_text(tab)}_{sanitize_text(current_market_id)}", use_container_width=True):
+    if action_cols[0].button("Review Evidence", key=f"wk_tab_evidence_{sanitize_text(tab)}_{sanitize_text(current_market_id)}", width="stretch"):
         _navigate_page(source_page="workstation", target_page="evidence_raw", selected_market_id=current_market_id, entry_reason="review_evidence", entry_context={"tab": tab, "city": city, "question": question})
         st.rerun()
-    if action_cols[1].button("Send to Command", key=f"wk_tab_command_{sanitize_text(tab)}_{sanitize_text(current_market_id)}", use_container_width=True):
+    if action_cols[1].button("Send to Command", key=f"wk_tab_command_{sanitize_text(tab)}_{sanitize_text(current_market_id)}", width="stretch"):
         _navigate_page(source_page="workstation", target_page="command", selected_market_id=current_market_id, entry_reason="send_to_command", entry_context={"tab": tab, "city": city, "question": question})
         st.rerun()
     action_cols[2].caption(f"Active Workstation tab: {tab}. This tab changes visible content and preserves context.")
@@ -1985,7 +1985,7 @@ def _render_forecast_chart() -> None:
         fig.add_trace(go.Scatter(x=days, y=vals, name=name, mode="lines+markers", line=dict(color=color, width=2)))
     fig.add_trace(go.Bar(x=days, y=[18, 26, 24, 32, 36, 28, 24, 22], name="Rain", marker_color="rgba(47,155,255,.45)"))
     _style_fig(fig, height=255)
-    st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
+    st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
 
 
 def _market_evidence_timeline_chart() -> go.Figure:

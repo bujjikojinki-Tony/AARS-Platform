@@ -23,7 +23,7 @@ def test_pwb01_runtime_scan_and_simulate(tmp_path, monkeypatch) -> None:
 
 
 def test_app_routes_pwb01_views_from_runtime_profile() -> None:
-    source = Path("src/weather_dashboard/app.py").read_text(encoding="utf-8")
+    source = (Path(__file__).resolve().parents[1] / "src/weather_dashboard/app.py").read_text(encoding="utf-8")
 
     assert 'runtime_profile == "pwb01"' in source
     assert "render_pwb01_opportunity_board_page()" in source
@@ -33,7 +33,7 @@ def test_app_routes_pwb01_views_from_runtime_profile() -> None:
 
 
 def test_app_persists_runtime_profile_selection() -> None:
-    source = Path("src/weather_dashboard/app.py").read_text(encoding="utf-8")
+    source = (Path(__file__).resolve().parents[1] / "src/weather_dashboard/app.py").read_text(encoding="utf-8")
 
     assert "OUTPUT_DIR" in source
     assert 'RUNTIME_PROFILE_JSON = OUTPUT_DIR / "runtime_profile.json"' in source

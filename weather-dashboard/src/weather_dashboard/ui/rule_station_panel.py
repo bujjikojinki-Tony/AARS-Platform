@@ -52,7 +52,7 @@ def render_rule_station_panel(
                     }
                     for rule in rules[:20]
                 ],
-                use_container_width=True,
+                width="stretch",
                 hide_index=True,
             )
         return

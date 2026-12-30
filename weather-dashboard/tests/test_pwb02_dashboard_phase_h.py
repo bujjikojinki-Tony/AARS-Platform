@@ -18,7 +18,7 @@ def test_pwb02_ui_modules_import() -> None:
 
 
 def test_app_routes_pwb02_views_from_runtime_profile() -> None:
-    source = Path("src/weather_dashboard/app.py").read_text(encoding="utf-8")
+    source = (Path(__file__).resolve().parents[1] / "src/weather_dashboard/app.py").read_text(encoding="utf-8")
 
     assert '"pwb02"' in source
     assert "PWB-02 Weather Intelligence" in source

@@ -5,7 +5,7 @@ from pathlib import Path
 
 
 def test_buy_sell_decision_policy_exists_and_respects_gate_boundary() -> None:
-    path = Path("weather-comparison-engine/data/registries/opportunity_policy_registry/buy_sell_decision_policy.json")
+    path = Path(__file__).resolve().parents[1] / "data/registries/opportunity_policy_registry/buy_sell_decision_policy.json"
     payload = json.loads(path.read_text(encoding="utf-8"))
 
     assert payload["policy_id"] == "buy_sell_decision_policy.v1"

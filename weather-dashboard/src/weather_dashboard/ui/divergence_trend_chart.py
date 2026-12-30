@@ -22,7 +22,7 @@ def render_divergence_trend_chart(history_df: pd.DataFrame, selected_market_id: 
 
     if {"timestamp", "confidence_adjusted_gap"}.issubset(working.columns):
         chart_df = working[["timestamp", "confidence_adjusted_gap"]].set_index("timestamp")
-        st.line_chart(chart_df, use_container_width=True)
+        st.line_chart(chart_df, width="stretch")
     else:
         st.info("Missing required columns for divergence trend chart.")
         return

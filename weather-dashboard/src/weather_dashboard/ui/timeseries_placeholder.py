@@ -19,6 +19,6 @@ def render_timeseries_placeholder(df: pd.DataFrame) -> None:
         "confidence_adjusted_gap": df["confidence_adjusted_gap"].tolist(),
     }).set_index("step")
 
-    st.line_chart(series_df, use_container_width=True)
+    st.line_chart(series_df, width="stretch")
     st.caption("Placeholder only. Replace with real Polymarket / forecast time-series later.")
 

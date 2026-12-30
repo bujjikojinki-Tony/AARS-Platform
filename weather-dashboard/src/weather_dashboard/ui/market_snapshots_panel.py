@@ -147,7 +147,7 @@ def _render_watchlist_card(
         if st.button(
             "Focus",
             key=f"watchlist_focus_{idx}_{market_id}",
-            use_container_width=True,
+            width="stretch",
         ):
             return {"action": "focus", "market_id": market_id}
     with c2:
@@ -155,20 +155,20 @@ def _render_watchlist_card(
             if st.button(
                 "Unpin",
                 key=f"watchlist_unpin_{idx}_{market_id}",
-                use_container_width=True,
+                width="stretch",
             ):
                 return {"action": "unpin", "market_id": market_id}
         elif st.button(
             "Pin",
             key=f"watchlist_pin_{idx}_{market_id}",
-            use_container_width=True,
+            width="stretch",
         ):
             return {"action": "pin", "market_id": market_id}
     with c3:
         if st.button(
             "Remove",
             key=f"watchlist_remove_{idx}_{market_id}",
-            use_container_width=True,
+            width="stretch",
         ):
             return {"action": "remove", "market_id": market_id}
     with c4:

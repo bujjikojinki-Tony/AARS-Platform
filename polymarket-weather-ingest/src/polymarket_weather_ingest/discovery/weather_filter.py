@@ -17,6 +17,16 @@ class WeatherFilter:
         "thunderstorm",
         "heat index",
         "heat advisory",
+        "hottest",
+        "warmest",
+        "coldest",
+        "sea ice",
+        "heatwave",
+        "cyclone",
+        "typhoon",
+        "tornado",
+        "blizzard",
+        "drought",
     ]
 
     EXCLUDED_KEYWORDS = [
@@ -42,6 +52,15 @@ class WeatherFilter:
         "meteor",
         "natural disaster",
         "banks will fail",
+        "ebola",
+        "hantavirus",
+        "pandemic",
+        "vaccine",
+        "data center",
+        "blue origin",
+        "new glenn",
+        "spacex",
+        "rocket",
     ]
 
     EXCLUDED_TAGS = [
@@ -50,45 +69,50 @@ class WeatherFilter:
         "soccer",
         "nhl",
         "bundesliga",
+        "pandemics",
+        "ebola",
+        "hantavirus",
+        "big tech",
+        "spacex",
+        "rocket",
     ]
 
     def is_weather_event(self, event_payload: dict) -> bool:
-        text_parts = []
+        content_parts = []
         tags_text = []
 
         title = event_payload.get("title") or event_payload.get("name")
         if isinstance(title, str):
-            text_parts.append(title.lower())
+            content_parts.append(title.lower())
 
         category = event_payload.get("category")
         if isinstance(category, str):
-            text_parts.append(category.lower())
+            content_parts.append(category.lower())
 
         for market in event_payload.get("markets") or []:
             question = market.get("question") or market.get("title")
             if isinstance(question, str):
-                text_parts.append(question.lower())
+                content_parts.append(question.lower())
 
         tags = event_payload.get("tags") or []
         for tag in tags:
             if isinstance(tag, str):
-                text_parts.append(tag.lower())
                 tags_text.append(tag.lower())
             elif isinstance(tag, dict):
                 label = tag.get("label") or tag.get("name") or tag.get("slug")
                 if isinstance(label, str):
-                    text_parts.append(label.lower())
                     tags_text.append(label.lower())
 
-        merged = " ".join(text_parts)
+        merged_for_exclusion = " ".join([*content_parts, *tags_text])
 
-        if any(keyword in merged for keyword in self.EXCLUDED_KEYWORDS):
+        if any(keyword in merged_for_exclusion for keyword in self.EXCLUDED_KEYWORDS):
             return False
 
         if any(tag in tags_text for tag in self.EXCLUDED_TAGS):
             return False
 
-        return any(self._contains_keyword(merged, keyword) for keyword in self.WEATHER_KEYWORDS)
+        content_merged = " ".join(content_parts)
+        return any(self._contains_keyword(content_merged, keyword) for keyword in self.WEATHER_KEYWORDS)
 
     @staticmethod
     def _contains_keyword(text: str, keyword: str) -> bool:

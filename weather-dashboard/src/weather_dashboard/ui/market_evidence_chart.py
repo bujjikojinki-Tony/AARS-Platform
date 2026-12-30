@@ -205,23 +205,23 @@ def render_market_evidence_chart(
         if context["price_chart_df"].empty:
             st.info("No probability or pricing series available yet.")
         else:
-            st.line_chart(context["price_chart_df"], use_container_width=True)
+            st.line_chart(context["price_chart_df"], width="stretch")
     with chart_col2:
         st.markdown("**Forecast / Settlement Value**")
         if context["value_chart_df"].empty:
             st.info("No forecast or official settlement value series available yet.")
         else:
-            st.line_chart(context["value_chart_df"], use_container_width=True)
+            st.line_chart(context["value_chart_df"], width="stretch")
 
     approval_markers = context["approval_markers"]
     if approval_markers:
         st.markdown("**Approval / Advisory Markers**")
-        st.dataframe(pd.DataFrame(approval_markers), use_container_width=True, hide_index=True)
+        st.dataframe(pd.DataFrame(approval_markers), width="stretch", hide_index=True)
     else:
         st.caption("No manual advisory or operator acknowledgement markers recorded for this market yet.")
 
     with st.expander("Evidence Rows", expanded=False):
-        st.dataframe(context["preview_df"], use_container_width=True, hide_index=True)
+        st.dataframe(context["preview_df"], width="stretch", hide_index=True)
 
 
 def _build_chart_df(working: pd.DataFrame, columns: list[str]) -> pd.DataFrame:

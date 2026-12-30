@@ -100,7 +100,7 @@ def render_probability_shadow_report_panel(report: dict | None) -> None:
     top_edges = report.get("top_edges") or []
     if top_edges:
         st.markdown("**Top Shadow Edges**")
-        st.dataframe(top_edges, use_container_width=True, hide_index=True)
+        st.dataframe(top_edges, width="stretch", hide_index=True)
     else:
         st.info("No active shadow edges yet.")
 

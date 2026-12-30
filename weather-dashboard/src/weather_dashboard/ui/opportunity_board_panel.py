@@ -56,7 +56,7 @@ def render_opportunity_board_panel(
         return
 
     top_actions = st.columns([0.88, 1.05, 0.9, 3.17], gap="small")
-    if top_actions[0].button("Reset Filters", key="opp_reset_filters", use_container_width=True):
+    if top_actions[0].button("Reset Filters", key="opp_reset_filters", width="stretch"):
         for key in (
             "opp_city_filter",
             "opp_family_filter",
@@ -76,10 +76,10 @@ def render_opportunity_board_panel(
         data=json.dumps(board, ensure_ascii=False, indent=2),
         file_name="opportunity_board_view.json",
         mime="application/json",
-        use_container_width=True,
+        width="stretch",
         key="opp_export_board",
     )
-    if top_actions[2].button("Save View", key="opp_save_view", use_container_width=True):
+    if top_actions[2].button("Save View", key="opp_save_view", width="stretch"):
         st.session_state["opportunity_saved_view"] = {
             "saved_at": refresh_tick,
             "filters": {
@@ -186,10 +186,10 @@ def render_opportunity_board_panel(
     )
     total_pages = max(1, (total_rows + int(page_size) - 1) // int(page_size))
     current_page = max(1, min(int(st.session_state.get("opp_current_page", 1)), total_pages))
-    if page_cols[1].button("‹ Prev", key="opp_page_prev", use_container_width=True, disabled=current_page <= 1):
+    if page_cols[1].button("‹ Prev", key="opp_page_prev", width="stretch", disabled=current_page <= 1):
         st.session_state["opp_current_page"] = current_page - 1
         st.rerun()
-    if page_cols[2].button("Next ›", key="opp_page_next", use_container_width=True, disabled=current_page >= total_pages):
+    if page_cols[2].button("Next ›", key="opp_page_next", width="stretch", disabled=current_page >= total_pages):
         st.session_state["opp_current_page"] = current_page + 1
         st.rerun()
     selected_page = page_cols[3].selectbox(
@@ -444,7 +444,7 @@ def _render_opportunity_actions(
     if action_cols[0].button(
         "Add To Focus" if market_id not in focus_ids else "Focused",
         key=f"opportunity_add_focus_{sanitize_text(market_id)}",
-        use_container_width=True,
+        width="stretch",
         disabled=market_id in focus_ids,
     ):
         focus_ids.add(market_id)
@@ -454,7 +454,7 @@ def _render_opportunity_actions(
     if action_cols[1].button(
         "Open Workstation",
         key=f"opportunity_open_market_{sanitize_text(market_id)}",
-        use_container_width=True,
+        width="stretch",
     ):
         if on_open_market is not None:
             on_open_market(market_id, row)
@@ -463,7 +463,7 @@ def _render_opportunity_actions(
     if action_cols_2[0].button(
         "Review Evidence",
         key=f"opportunity_review_evidence_{sanitize_text(market_id)}",
-        use_container_width=True,
+        width="stretch",
     ):
         st.session_state["dashboard_active_view"] = "evidence_raw"
         st.session_state["opportunity_review_market_id"] = market_id
@@ -473,7 +473,7 @@ def _render_opportunity_actions(
     if action_cols_2[1].button(
         "Send to Command",
         key=f"opportunity_send_command_{sanitize_text(market_id)}",
-        use_container_width=True,
+        width="stretch",
     ):
         if on_send_to_command is not None:
             on_send_to_command(market_id, row)
@@ -482,7 +482,7 @@ def _render_opportunity_actions(
     if action_cols_3[0].button(
         "Watch Only",
         key=f"opportunity_watch_only_{sanitize_text(market_id)}",
-        use_container_width=True,
+        width="stretch",
     ):
         st.session_state["opportunity_watch_only_market_id"] = market_id
         _write_ui_action_audit("watch_only", page="opportunity_board", market_id=market_id)
@@ -500,7 +500,7 @@ def _render_opp_chart(fig: object | None) -> None:
     if fig is None:
         render_compact_note("Opportunity chart unavailable because Plotly is not installed.", tone="info")
         return
-    st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
+    st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
 
 
 def _opportunity_distribution_chart(rows: list[dict]) -> object | None:
@@ -832,7 +832,7 @@ def _render_workstation_hint(row: dict, *, on_open_market: Callable[[str, dict],
         if action_cols[0].button(
             "Open Workstation",
             key=f"opportunity_open_market_{sanitize_text(market_id)}",
-            use_container_width=True,
+            width="stretch",
         ):
             if on_open_market is not None:
                 on_open_market(market_id, row)

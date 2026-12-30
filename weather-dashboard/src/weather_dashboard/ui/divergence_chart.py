@@ -23,6 +23,6 @@ def render_divergence_chart(df: pd.DataFrame) -> None:
 
     st.bar_chart(
         chart_df.set_index("location_name"),
-        use_container_width=True,
+        width="stretch",
     )
 

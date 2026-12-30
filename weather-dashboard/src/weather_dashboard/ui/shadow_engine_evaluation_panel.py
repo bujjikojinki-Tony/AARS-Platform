@@ -141,7 +141,7 @@ def render_shadow_engine_evaluation_panel() -> None:
     for idx, (label, fn) in enumerate(actions):
         col = action_cols[idx % 2]
         with col:
-            if st.button(label, key=f"pwb05c_{label.lower().replace(' ', '_')}", use_container_width=True):
+            if st.button(label, key=f"pwb05c_{label.lower().replace(' ', '_')}", width="stretch"):
                 fn(state)
 
     if state.get("message"):
@@ -161,7 +161,7 @@ def render_shadow_engine_evaluation_panel() -> None:
     st.markdown("#### Recent Shadow Evaluation Rows")
     rows = _evaluation_rows(list(cast(list[ShadowEngineEvaluationRecord], state.get("evaluations") or [])))
     if rows:
-        st.dataframe(rows, use_container_width=True, hide_index=True)
+        st.dataframe(rows, width="stretch", hide_index=True)
     else:
         st.caption("No shadow evaluation rows loaded.")
 
@@ -171,7 +171,7 @@ def render_shadow_engine_evaluation_panel() -> None:
     if bundle:
         st.dataframe(
             _evaluation_rows(list(bundle.get("evaluations") or [])),
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
 

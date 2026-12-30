@@ -74,7 +74,7 @@ def test_unified_status_builder_marks_guarded_when_probability_not_live() -> Non
     assert "validation_freshness:warning" in payload["block_reasons"]
     assert "label_coverage:blocked" in payload["block_reasons"]
     assert payload["current_market"]["market_id"] == "m1"
-    assert payload["top_parameter_view"]["schema_version"] == "top_parameter_view.v1"
+    assert payload["top_parameter_view"]["schema_version"] == "top_parameter_view.v2"
     assert payload["probability"]["contract_version"] == "probability_contract.v1"
     assert payload["probability"]["probability_contract"]["execution_constraint"] == "manual_advisory_only"
     assert payload["validation"]["promotion_state"]["probability_mode"] == "heuristic_not_calibrated"
@@ -158,7 +158,7 @@ def test_unified_status_builder_marks_live_ready_when_all_green() -> None:
     assert payload["gate_stack"]["probability_gate"] == "pass"
     assert payload["gate_stack"]["authorization_gate"] == "pass"
     assert payload["validation"]["promotion_state"]["probability_mode"] == "live_approved"
-    assert payload["top_parameter_view"]["schema_version"] == "top_parameter_view.v1"
+    assert payload["top_parameter_view"]["schema_version"] == "top_parameter_view.v2"
 
 
 def test_unified_status_builder_includes_source_policy() -> None:

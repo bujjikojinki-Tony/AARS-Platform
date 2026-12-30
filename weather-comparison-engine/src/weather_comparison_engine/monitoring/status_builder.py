@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -24,10 +25,12 @@ class MonitoringStatusBuilder:
     def write(self, path: str | Path, worker_specs: list[dict]) -> Path:
         out = Path(path)
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(
+        tmp = out.with_name(f".{out.name}.{os.getpid()}.tmp")
+        tmp.write_text(
             json.dumps(self.build(worker_specs), indent=2, ensure_ascii=False),
             encoding="utf-8",
         )
+        os.replace(tmp, out)
         return out
 
     def _build_worker_status(self, spec: dict) -> dict:
@@ -97,12 +100,23 @@ def _extract_timestamp(payload: Any) -> datetime | None:
             if parsed is not None:
                 return parsed
     if isinstance(payload, list):
-        parsed_rows = [
-            _parse_iso(item.get("timestamp"))
-            for item in payload
-            if isinstance(item, dict)
-        ]
-        parsed_rows = [row for row in parsed_rows if row is not None]
+        parsed_rows: list[datetime] = []
+        for item in payload:
+            if not isinstance(item, dict):
+                continue
+            for key in (
+                "updated_at",
+                "timestamp",
+                "generated_at",
+                "created_at",
+                "computed_at",
+                "forecast_snapshot_ref",
+                "market_snapshot_ref",
+            ):
+                parsed = _parse_iso(item.get(key))
+                if parsed is not None:
+                    parsed_rows.append(parsed)
+                    break
         if parsed_rows:
             return max(parsed_rows)
     return None

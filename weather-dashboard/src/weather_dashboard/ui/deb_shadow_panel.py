@@ -174,7 +174,7 @@ def render_deb_shadow_panel() -> None:
     for idx, (label, fn) in enumerate(actions):
         col = action_cols[idx % 3]
         with col:
-            if st.button(label, key=f"pwb05a_{label.lower().replace(' ', '_')}", use_container_width=True):
+            if st.button(label, key=f"pwb05a_{label.lower().replace(' ', '_')}", width="stretch"):
                 fn(state)
 
     if state.get("message"):
@@ -193,14 +193,14 @@ def render_deb_shadow_panel() -> None:
     st.markdown("#### Recent DEB Shadow Runs")
     run_rows = _run_rows(list(cast(list[DebShadowRunRecord], state.get("runs") or [])))
     if run_rows:
-        st.dataframe(run_rows, use_container_width=True, hide_index=True)
+        st.dataframe(run_rows, width="stretch", hide_index=True)
     else:
         st.caption("No DEB shadow runs loaded.")
 
     st.markdown("#### Recent DEB Shadow Diagnostics")
     diagnostic_rows = _diagnostic_rows(list(cast(list[DebShadowDiagnosticRecord], state.get("diagnostics") or [])))
     if diagnostic_rows:
-        st.dataframe(diagnostic_rows, use_container_width=True, hide_index=True)
+        st.dataframe(diagnostic_rows, width="stretch", hide_index=True)
     else:
         st.caption("No DEB shadow diagnostics loaded.")
 
@@ -208,10 +208,10 @@ def render_deb_shadow_panel() -> None:
     bundle = cast(DebShadowMarketBundle | None, state.get("bundle"))
     st.caption(_bundle_summary(bundle))
     if bundle:
-        st.dataframe(_run_rows(list(bundle.get("runs") or [])), use_container_width=True, hide_index=True)
+        st.dataframe(_run_rows(list(bundle.get("runs") or [])), width="stretch", hide_index=True)
         st.dataframe(
             _diagnostic_rows(list(bundle.get("diagnostics") or [])),
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
 

@@ -237,7 +237,7 @@ def render_outcome_resolver_panel() -> None:
     ]
     for col, (label, fn) in zip(top_actions, actions):
         with col:
-            if st.button(label, key=f"pwb04g_{label.lower().replace(' ', '_')}", use_container_width=True):
+            if st.button(label, key=f"pwb04g_{label.lower().replace(' ', '_')}", width="stretch"):
                 fn(state)
 
     st.text_input("Bundle Market ID", value=st.session_state.get(MARKET_KEY, "tokyo_weather_market"), key=MARKET_KEY)
@@ -265,7 +265,7 @@ def render_outcome_resolver_panel() -> None:
     form_cols2[0].selectbox("Resolution Status", ["UNKNOWN", "PENDING", "RESOLVED", "INSUFFICIENT_EVIDENCE"], key="pwb04g_market_status")
     form_cols2[1].number_input("Resolved Value", value=31.2, key="pwb04g_market_value")
     form_cols2[2].text_input("Notes", value="Manual operator outcome record.", key="pwb04g_market_notes")
-    if st.button("Save Manual Market Outcome", key="pwb04g_save_market_outcome", use_container_width=True):
+    if st.button("Save Manual Market Outcome", key="pwb04g_save_market_outcome", width="stretch"):
         submit_manual_market_outcome(state)
 
     st.markdown("#### Manual Weather Actual")
@@ -278,7 +278,7 @@ def render_outcome_resolver_panel() -> None:
     actual_cols2[0].selectbox("Metric", ["temperature_high", "temperature_low", "rainfall", "snowfall", "wind", "unknown"], key="pwb04g_actual_metric")
     actual_cols2[1].selectbox("Unit", ["C", "F", "MM", "INCH", "MPS", "UNKNOWN"], key="pwb04g_actual_unit")
     actual_cols2[2].number_input("Actual Value", value=31.2, key="pwb04g_actual_value")
-    if st.button("Save Manual Weather Actual", key="pwb04g_save_weather_actual", use_container_width=True):
+    if st.button("Save Manual Weather Actual", key="pwb04g_save_weather_actual", width="stretch"):
         submit_manual_weather_actual(state)
 
     st.markdown("#### Resolve From Weather Actual")
@@ -287,27 +287,27 @@ def render_outcome_resolver_panel() -> None:
     resolve_cols[1].number_input("Threshold Override", value=30.0, key="pwb04g_resolve_threshold")
     resolve_cols[2].selectbox("Direction", ["UNKNOWN", "ABOVE", "BELOW"], key="pwb04g_resolve_direction")
     resolve_cols[3].text_input("Resolution Notes", value="Manual read-only resolution from weather actual.", key="pwb04g_resolve_notes")
-    if st.button("Resolve From Weather Actual", key="pwb04g_resolve_from_weather", use_container_width=True):
+    if st.button("Resolve From Weather Actual", key="pwb04g_resolve_from_weather", width="stretch"):
         submit_resolution(state)
 
     st.markdown("#### Recent Market Outcomes")
     market_rows = _market_rows(list(cast(list[MarketOutcomeRecordV2], state.get("markets") or [])))
     if market_rows:
-        st.dataframe(market_rows, use_container_width=True, hide_index=True)
+        st.dataframe(market_rows, width="stretch", hide_index=True)
     else:
         st.caption("No market outcomes loaded.")
 
     st.markdown("#### Recent Weather Actuals")
     actual_rows = _actual_rows(list(cast(list[WeatherActualRecordV2], state.get("weather_actuals") or [])))
     if actual_rows:
-        st.dataframe(actual_rows, use_container_width=True, hide_index=True)
+        st.dataframe(actual_rows, width="stretch", hide_index=True)
     else:
         st.caption("No weather actuals loaded.")
 
     st.markdown("#### Recent Resolutions")
     resolution_rows = _resolution_rows(list(cast(list[OutcomeResolutionRecordV2], state.get("resolutions") or [])))
     if resolution_rows:
-        st.dataframe(resolution_rows, use_container_width=True, hide_index=True)
+        st.dataframe(resolution_rows, width="stretch", hide_index=True)
     else:
         st.caption("No resolutions loaded.")
 
@@ -318,8 +318,8 @@ def render_outcome_resolver_panel() -> None:
             f"Market `{bundle['market_id']}` with {len(bundle.get('markets') or [])} market outcomes, "
             f"{len(bundle.get('weather_actuals') or [])} weather actuals, and {len(bundle.get('resolutions') or [])} resolutions."
         )
-        st.dataframe(_market_rows(list(bundle.get("markets") or [])), use_container_width=True, hide_index=True)
-        st.dataframe(_actual_rows(list(bundle.get("weather_actuals") or [])), use_container_width=True, hide_index=True)
-        st.dataframe(_resolution_rows(list(bundle.get("resolutions") or [])), use_container_width=True, hide_index=True)
+        st.dataframe(_market_rows(list(bundle.get("markets") or [])), width="stretch", hide_index=True)
+        st.dataframe(_actual_rows(list(bundle.get("weather_actuals") or [])), width="stretch", hide_index=True)
+        st.dataframe(_resolution_rows(list(bundle.get("resolutions") or [])), width="stretch", hide_index=True)
     else:
         st.caption("No market outcome bundle loaded.")

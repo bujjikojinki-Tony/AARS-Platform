@@ -991,7 +991,7 @@ def _render_pipeline_sync_panel(
         run_sync = st.button(
             "Activate & Run Pipeline",
             key=f"{key_prefix}_pipeline_sync_{market_id}",
-            use_container_width=True,
+            width="stretch",
             help="Use the selected market as current realtime input and refresh resolver/probability/comparison outputs.",
         )
     with c2:
@@ -1412,6 +1412,7 @@ def _load_wunderground_cache() -> dict | None:
 def _refresh_wunderground_cache(target_date: str | None) -> dict:
     payload = _cached_wunderground_shanghai(target_date)
     payload["fetched_at"] = datetime.now(timezone.utc).isoformat()
+    payload["updated_at"] = payload["fetched_at"]
     payload["source_mode"] = "Manual refresh"
     _save_json_payload(WUNDERGROUND_SHANGHAI_CACHE_JSON, payload)
     return payload
@@ -1511,7 +1512,7 @@ def _render_search_preview(snapshots: list[dict], query: str, key_prefix: str = 
             if st.button(
                 "Add to list",
                 key=f"{key_prefix}_add_{idx}_{market_id}",
-                use_container_width=True,
+                width="stretch",
             ):
                 _add_market_to_watchlist(snapshot)
                 _promote_market_to_recent(
@@ -1711,6 +1712,8 @@ def _persist_runtime_profile(profile: str) -> None:
 
 persisted_runtime_profile = _load_runtime_profile()
 st.session_state.setdefault("dashboard_runtime_profile", persisted_runtime_profile)
+if st.session_state.get("dashboard_runtime_profile") not in {"weather_console", "pwb01", "pwb02"}:
+    st.session_state["dashboard_runtime_profile"] = "weather_console"
 
 
 def _on_runtime_profile_change() -> None:
@@ -1764,7 +1767,7 @@ if df is not None:
             if st.button(
                 label,
                 key=f"sidebar_nav_{view_id}",
-                use_container_width=True,
+                width="stretch",
                 type="primary" if is_active else "secondary",
             ):
                 _set_dashboard_view(view_id)
@@ -1873,7 +1876,6 @@ if df is not None:
         selected_runtime_profile = st.selectbox(
             "Runtime Profile",
             ["weather_console", "pwb01", "pwb02"],
-            index={"weather_console": 0, "pwb01": 1, "pwb02": 2}.get(runtime_profile, 0),
             format_func=lambda value: (
                 "Weather Console"
                 if value == "weather_console"
@@ -1902,7 +1904,7 @@ if df is not None:
         _render_sidebar_nav_button("Data & Sources", "data_sources")
         _render_sidebar_nav_button("Probability Governance", "probability_governance")
         _render_sidebar_nav_button("System", "system")
-        components.html(
+        st.iframe(
             """
             <style>
               body {
@@ -2067,7 +2069,7 @@ if df is not None:
         with st.expander("Control", expanded=False):
             refresh_data = st.button(
                 "Refresh Data",
-                use_container_width=True,
+                width="stretch",
                 help="Reload local realtime files and clear cached Gamma/Wunderground lookups without auto-refreshing the whole page.",
             )
             if refresh_data:
@@ -2091,11 +2093,11 @@ if df is not None:
             )
             pin_current_market = st.button(
                 "Pin Current Market",
-                use_container_width=True,
+                width="stretch",
             )
             clear_pinned_market = st.button(
                 "Clear Pin",
-                use_container_width=True,
+                width="stretch",
                 disabled=not bool(st.session_state.get("pinned_market_override") or PINNED_MARKET_ID),
             )
 

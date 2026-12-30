@@ -419,10 +419,8 @@ def run_scan_pipeline_command() -> None:
     typer.echo(f"Operations monitor exported to {operations_monitor_artifacts['view']}")
 
 
-@app.command()
-def build_monitoring_status() -> None:
-    _write_source_policy_status()
-    worker_specs = [
+def build_monitoring_worker_specs() -> list[dict]:
+    return [
         {
             "worker": "market_realtime",
             "label": "Market",
@@ -500,6 +498,12 @@ def build_monitoring_status() -> None:
             "stale_after_seconds": VALIDATION_MONITOR_STALE_AFTER_SECONDS,
         },
     ]
+
+
+@app.command()
+def build_monitoring_status() -> None:
+    _write_source_policy_status()
+    worker_specs = build_monitoring_worker_specs()
     out = MonitoringStatusBuilder().write(MONITORING_STATUS_JSON, worker_specs)
     typer.echo(out.read_text(encoding="utf-8"))
     typer.echo(f"Monitoring status exported to {out}")
